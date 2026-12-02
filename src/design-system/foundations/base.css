@@ -1,0 +1,31 @@
+.uiux-theme {
+  color-scheme: light;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.uiux-theme :focus-visible {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiux-theme *,
+  .uiux-theme *::before,
+  .uiux-theme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.uiux-theme {
+  background: var(--background);
+}
+.uiux-container {
+  container-type: inline-size;
+  container-name: uiux;
+}

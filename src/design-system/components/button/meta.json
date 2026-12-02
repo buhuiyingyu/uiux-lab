@@ -1,0 +1,14 @@
+{
+  "id": "button",
+  "name": "按钮",
+  "description": "基础操作，支持主要、次级、描边、透明、危险和禁用状态。",
+  "kind": "primitive",
+  "keywords": ["按钮", "button"],
+  "entry": "button.tsx",
+  "exports": ["Button", "buttonVariants"],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

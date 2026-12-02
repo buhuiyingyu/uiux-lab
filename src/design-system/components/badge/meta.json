@@ -1,0 +1,14 @@
+{
+  "id": "badge",
+  "name": "徽标",
+  "description": "呈现状态或简短分类。",
+  "kind": "primitive",
+  "keywords": ["徽标", "badge"],
+  "entry": "badge.tsx",
+  "exports": ["Badge", "badgeVariants"],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

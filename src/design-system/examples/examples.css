@@ -1,0 +1,112 @@
+.uiux-theme[data-preview-stage] {
+  background: var(--background);
+  padding: var(--space-6);
+  container-type: inline-size;
+  container-name: uiux preview;
+}
+
+.uiux-theme .preview-section + .preview-section {
+  margin-top: var(--space-6);
+}
+
+.uiux-theme .preview-heading {
+  font-size: var(--text-heading-2);
+  line-height: 1.4;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.uiux-theme .preview-copy {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.uiux-theme .preview-muted {
+  color: var(--muted-foreground);
+}
+
+.uiux-theme .preview-label {
+  font-size: var(--text-ui);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.6;
+}
+
+.uiux-theme .preview-gap {
+  gap: var(--space-2);
+}
+
+.uiux-theme .preview-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.uiux-theme .preview-columns {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@container preview (min-width: 560px) {
+  .uiux-theme .preview-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.uiux-theme .preview-swatch {
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.uiux-theme .preview-state {
+  font-size: var(--text-ui);
+  line-height: 1.6;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+}
+
+.uiux-theme .preview-success {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.uiux-theme .preview-warning {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.uiux-theme .preview-error {
+  color: var(--destructive);
+}
+
+.uiux-theme .preview-sidebar-layout {
+  min-height: 360px;
+}
+
+.uiux-theme .preview-launcher {
+  display: flex;
+  min-height: 380px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.uiux-theme .preview-launch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--primary);
+}
+
+@container preview (max-width: 440px) {
+  .uiux-theme .preview-sidebar-detail {
+    display: none;
+  }
+}

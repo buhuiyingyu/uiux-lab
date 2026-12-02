@@ -1,0 +1,29 @@
+.uiux-theme [data-slot='dialog-description'] {
+  color: var(--muted-foreground);
+  font-size: var(--text-ui);
+  line-height: 1.6;
+}
+.uiux-theme [data-slot='dialog-content'] {
+  width: min(var(--dialog-width), calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: var(--space-6);
+  border-radius: var(--dialog-radius);
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--foreground);
+  box-shadow: var(--dialog-shadow);
+  gap: var(--space-4);
+  animation-duration: var(--duration-base);
+}
+
+.uiux-theme [data-slot='dialog-title'] {
+  font-size: var(--text-heading-3);
+  line-height: 1.4;
+}
+
+.uiux-theme [data-slot='dialog-overlay'] {
+  background: var(--overlay-scrim);
+  animation-duration: var(--duration-base);
+}

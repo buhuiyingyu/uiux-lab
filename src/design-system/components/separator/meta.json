@@ -1,0 +1,14 @@
+{
+  "id": "separator",
+  "name": "分隔线",
+  "description": "分隔相邻内容区域，支持横向和纵向。",
+  "kind": "primitive",
+  "keywords": ["分隔线", "separator"],
+  "entry": "separator.tsx",
+  "exports": ["Separator"],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

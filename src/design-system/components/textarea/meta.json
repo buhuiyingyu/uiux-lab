@@ -1,0 +1,14 @@
+{
+  "id": "textarea",
+  "name": "多行输入",
+  "description": "支持多行文本、禁用和原生长度限制。",
+  "kind": "primitive",
+  "keywords": ["多行输入", "textarea"],
+  "entry": "textarea.tsx",
+  "exports": ["Textarea"],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

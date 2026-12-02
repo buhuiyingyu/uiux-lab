@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/design-system/components/button/button'
 export default function NotFound() {
   return (
     <div className="flex min-h-[55vh] flex-col items-center justify-center text-center">

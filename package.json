@@ -9,13 +9,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "pnpm registry:check && tsc -b && vite build",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --experimental-strip-types scripts/theme.test.mjs && node --experimental-strip-types scripts/design-system.test.mjs"
+    "test": "node --experimental-strip-types scripts/theme.test.mjs && node --experimental-strip-types scripts/design-system.test.mjs && node --experimental-strip-types scripts/assets.test.mjs",
+    "registry:build": "node --experimental-strip-types scripts/build-registry.mjs",
+    "registry:check": "node --experimental-strip-types scripts/build-registry.mjs --check",
+    "assets": "node --experimental-strip-types scripts/component-assets.mjs",
+    "test:consumer": "node --experimental-strip-types scripts/consumer-smoke.mjs && tsc -p .tmp/consumer/tsconfig.json"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

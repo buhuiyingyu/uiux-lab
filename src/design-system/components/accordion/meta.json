@@ -1,0 +1,19 @@
+{
+  "id": "accordion",
+  "name": "折叠面板",
+  "description": "组织可展开内容，支持单项或多项展开。",
+  "kind": "primitive",
+  "keywords": ["折叠面板", "accordion"],
+  "entry": "accordion.tsx",
+  "exports": [
+    "Accordion",
+    "AccordionItem",
+    "AccordionTrigger",
+    "AccordionContent"
+  ],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

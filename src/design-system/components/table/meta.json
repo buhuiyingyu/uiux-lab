@@ -1,0 +1,23 @@
+{
+  "id": "table",
+  "name": "表格",
+  "description": "提供表头、行、单元格等语义化表格结构。",
+  "kind": "primitive",
+  "keywords": ["表格", "table"],
+  "entry": "table.tsx",
+  "exports": [
+    "Table",
+    "TableHeader",
+    "TableBody",
+    "TableFooter",
+    "TableHead",
+    "TableRow",
+    "TableCell",
+    "TableCaption"
+  ],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

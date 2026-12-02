@@ -1,0 +1,5 @@
+.uiux-theme [data-slot='sidebar-menu-button'] {
+  height: var(--menu-row-height);
+  border-radius: var(--radius);
+  font-size: var(--text-ui);
+}

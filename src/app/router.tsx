@@ -1,7 +1,22 @@
 import { createHashRouter, Navigate } from 'react-router'
-import { AppLayout } from '@/components/layout/app-layout'
+import { AppLayout } from '@/studio/layout/app-layout'
 import { RouteError } from '@/pages/route-error'
 export const router = createHashRouter([
+  {
+    path: '/demos/project-management',
+    ErrorBoundary: RouteError,
+    hydrateFallbackElement: (
+      <div
+        role="status"
+        className="flex min-h-svh items-center justify-center text-sm text-muted-foreground"
+      >
+        正在加载演示…
+      </div>
+    ),
+    lazy: async () => ({
+      Component: (await import('@/demos/project-management/demo')).default,
+    }),
+  },
   {
     Component: AppLayout,
     hydrateFallbackElement: (

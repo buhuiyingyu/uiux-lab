@@ -1,11 +1,6 @@
-/* 唯一样式入口：公共规则与可配置视觉分目录维护。 */
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-@import './common/tailwind.css';
-@import './configurable/theme.css';
+/* 工作台样式入口；消费方只需 design-system/styles.css。 */
+@import '../design-system/styles.css';
+@import './studio-theme.css';
 @import './common/base.css';
-@import './common/components.css';
-@import './configurable/preview.css';
-
+@import '../design-system/examples/examples.css';
 @custom-variant dark (&:is(.dark *));

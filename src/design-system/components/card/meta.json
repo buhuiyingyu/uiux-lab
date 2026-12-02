@@ -1,0 +1,22 @@
+{
+  "id": "card",
+  "name": "卡片",
+  "description": "可组合标题、描述、内容、底部操作的内容容器。",
+  "kind": "primitive",
+  "keywords": ["卡片", "card"],
+  "entry": "card.tsx",
+  "exports": [
+    "Card",
+    "CardHeader",
+    "CardFooter",
+    "CardTitle",
+    "CardAction",
+    "CardDescription",
+    "CardContent"
+  ],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

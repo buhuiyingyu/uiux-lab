@@ -1,0 +1,14 @@
+{
+  "id": "tooltip",
+  "name": "悬浮提示",
+  "description": "为控件提供补充说明。",
+  "kind": "primitive",
+  "keywords": ["悬浮提示", "tooltip"],
+  "entry": "tooltip.tsx",
+  "exports": ["Tooltip", "TooltipTrigger", "TooltipContent", "TooltipProvider"],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "agent-input",
+  "name": "智能体输入框",
+  "description": "受控文本输入、快捷提示、字数限制和发送操作。",
+  "kind": "composite",
+  "keywords": ["智能体输入框", "agent-input"],
+  "entry": "agent-input.tsx",
+  "exports": ["AgentInputProps", "AgentInput"],
+  "dependencies": ["button", "label", "textarea"],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

@@ -64,9 +64,9 @@ const reference = {
     ...section,
   })),
 }
-mkdirSync('src/design-system', { recursive: true })
+mkdirSync('references', { recursive: true })
 writeFileSync(
-  'src/design-system/reference.json',
+  'references/visual-system.json',
   JSON.stringify(reference, null, 2) + '\n',
 )
 console.log(

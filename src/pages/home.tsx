@@ -8,14 +8,14 @@ import {
   IconTerminal2,
 } from '@tabler/icons-react'
 import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/design-system/components/button/button'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card'
+} from '@/design-system/components/card/card'
 
 const foundations = [
   {
@@ -175,7 +175,7 @@ export default function Home() {
               {[
                 ['体验组件交互', '按钮、输入框、对话框和表单反馈。'],
                 ['创建第一个页面', '在 pages 中新增页面，并注册路由。'],
-                ['调整产品主题', '修改 globals.css 中的语义化变量。'],
+                ['调整产品主题', '在工作台调整参数，导出主题快照供页面复用。'],
               ].map(([title, detail]) => (
                 <li key={title} className="flex gap-3">
                   <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">

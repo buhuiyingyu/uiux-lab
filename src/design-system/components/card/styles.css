@@ -1,0 +1,26 @@
+.uiux-theme [data-slot='card'] {
+  border-radius: var(--card-radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  border-color: var(--border);
+  box-shadow: var(--card-shadow);
+  padding-block: var(--card-padding);
+  gap: var(--space-4);
+}
+
+.uiux-theme [data-slot='card-header'],
+.uiux-theme [data-slot='card-content'],
+.uiux-theme [data-slot='card-footer'] {
+  padding-inline: var(--card-padding);
+}
+
+.uiux-theme [data-slot='card-title'] {
+  font-size: var(--text-heading-3);
+  line-height: 1.4;
+}
+
+.uiux-theme [data-slot='card-description'] {
+  color: var(--muted-foreground);
+  font-size: var(--text-ui);
+  line-height: 1.6;
+}

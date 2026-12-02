@@ -5,11 +5,16 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion'
-import { Badge } from '@/components/ui/badge'
-import { Input } from '@/components/ui/input'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { definitions, reference } from '@/styles/configurable/tokens'
+} from '@/design-system/components/accordion/accordion'
+import { Badge } from '@/design-system/components/badge/badge'
+import { Input } from '@/design-system/components/input/input'
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/design-system/components/tabs/tabs'
+import { definitions, reference } from '@/design-system/foundations/config'
 
 const adoption = [
   [
@@ -18,7 +23,7 @@ const adoption = [
   ],
   [
     '原生交互',
-    '按钮、输入、滑块、选择器、页签、手风琴、菜单、弹窗沿用 shadcn/ui（Radix）。保留默认键盘和焦点行为。',
+    '按钮、输入、滑块、选择器、页签、手风琴、菜单、弹窗沿用 shadcn/ui（Base UI / Nova）。保留默认键盘和焦点行为。',
   ],
   [
     '预览边界',

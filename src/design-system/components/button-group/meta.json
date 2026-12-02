@@ -1,0 +1,19 @@
+{
+  "id": "button-group",
+  "name": "按钮组",
+  "description": "组合相关按钮，支持横向或纵向排列。",
+  "kind": "primitive",
+  "keywords": ["按钮组", "button-group"],
+  "entry": "button-group.tsx",
+  "exports": [
+    "ButtonGroup",
+    "ButtonGroupSeparator",
+    "ButtonGroupText",
+    "buttonGroupVariants"
+  ],
+  "dependencies": ["separator"],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

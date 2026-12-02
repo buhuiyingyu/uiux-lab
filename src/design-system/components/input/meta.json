@@ -1,0 +1,14 @@
+{
+  "id": "input",
+  "name": "输入框",
+  "description": "带原生输入语义的单行文本控件。",
+  "kind": "primitive",
+  "keywords": ["输入框", "input"],
+  "entry": "input.tsx",
+  "exports": ["Input"],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

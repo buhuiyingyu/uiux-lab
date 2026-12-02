@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './foundations/tailwind.css';
+@import './foundations/common.css';
+@import './foundations/base.css';
+@import './components/agent-input/styles.css';
+@import './components/button/styles.css';
+@import './components/button-group/styles.css';
+@import './components/card/styles.css';
+@import './components/card-list/styles.css';
+@import './components/dialog/styles.css';
+@import './components/drawer/styles.css';
+@import './components/input/styles.css';
+@import './components/label/styles.css';
+@import './components/sidebar/styles.css';
+@import './components/table/styles.css';
+/* Scan component classes even when this source library lives outside the host app. */
+@source './components';

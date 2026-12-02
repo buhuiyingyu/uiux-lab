@@ -7,7 +7,7 @@ import {
   IconAdjustmentsHorizontal,
   IconDeviceMobile,
 } from '@tabler/icons-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/design-system/components/button/button'
 import {
   Sheet,
   SheetContent,
@@ -15,8 +15,13 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+} from '@/design-system/components/drawer/drawer'
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/design-system/components/tabs/tabs'
 import {
   Table,
   TableBody,
@@ -24,12 +29,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { ComponentPreview } from '@/design-system/component-preview'
-import { ParameterPanel } from '@/design-system/parameter-panel'
-import { useDesignSystem } from '@/design-system/context'
-import { componentDefinitions, findComponent } from '@/design-system/catalog'
-import { resolvedValue } from '@/styles/configurable/tokens'
+} from '@/design-system/components/table/table'
+import { ComponentPreview } from '@/studio/preview/component-preview'
+import { ParameterPanel } from '@/studio/parameter-panel/parameter-panel'
+import { useDesignSystem } from '@/studio/context'
+import { componentDefinitions, findComponent } from '@/studio/catalog'
+import { resolvedValue } from '@/design-system/foundations/config'
 import NotFound from './not-found'
 import { cn } from '@/lib/utils'
 

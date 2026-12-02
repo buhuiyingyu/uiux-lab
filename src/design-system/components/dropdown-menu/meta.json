@@ -1,0 +1,30 @@
+{
+  "id": "dropdown-menu",
+  "name": "下拉菜单",
+  "description": "展示上下文操作、选择项及子菜单。",
+  "kind": "primitive",
+  "keywords": ["下拉菜单", "dropdown-menu"],
+  "entry": "dropdown-menu.tsx",
+  "exports": [
+    "DropdownMenu",
+    "DropdownMenuPortal",
+    "DropdownMenuTrigger",
+    "DropdownMenuContent",
+    "DropdownMenuGroup",
+    "DropdownMenuLabel",
+    "DropdownMenuItem",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuSeparator",
+    "DropdownMenuShortcut",
+    "DropdownMenuSub",
+    "DropdownMenuSubTrigger",
+    "DropdownMenuSubContent"
+  ],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

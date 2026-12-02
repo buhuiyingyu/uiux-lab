@@ -1,0 +1,14 @@
+{
+  "id": "slider",
+  "name": "滑块",
+  "description": "用于有上下限与步长的数字调节。",
+  "kind": "primitive",
+  "keywords": ["滑块", "slider"],
+  "entry": "slider.tsx",
+  "exports": ["Slider"],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "label",
+  "name": "表单标签",
+  "description": "为输入控件提供可见名称。",
+  "kind": "primitive",
+  "keywords": ["表单标签", "label"],
+  "entry": "label.tsx",
+  "exports": ["Label"],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

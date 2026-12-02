@@ -1,0 +1,23 @@
+{
+  "id": "drawer",
+  "name": "抽屉",
+  "description": "沿用 Sheet 导出名称，支持四个方向展开的上下文面板。",
+  "kind": "primitive",
+  "keywords": ["抽屉", "drawer", "sheet", "侧滑面板"],
+  "entry": "drawer.tsx",
+  "exports": [
+    "Sheet",
+    "SheetTrigger",
+    "SheetClose",
+    "SheetContent",
+    "SheetHeader",
+    "SheetFooter",
+    "SheetTitle",
+    "SheetDescription"
+  ],
+  "dependencies": ["button"],
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

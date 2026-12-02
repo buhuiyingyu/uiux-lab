@@ -1,0 +1,26 @@
+.uiux-theme [data-slot='input'] {
+  height: var(--input-height);
+  border-radius: var(--input-radius);
+  padding-inline: var(--space-3);
+  font-size: var(--text-ui);
+  color: var(--foreground);
+  background: var(--card);
+  border-color: var(--input);
+  transition-duration: var(--duration-base);
+}
+
+.uiux-theme [data-slot='input'][aria-invalid='true'] {
+  border-color: var(--destructive);
+}
+
+.uiux-theme [data-slot='input']:disabled {
+  background: var(--disabled);
+  color: var(--disabled-foreground);
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .uiux-theme [data-slot='input'] {
+    font-size: max(16px, var(--text-ui));
+  }
+}

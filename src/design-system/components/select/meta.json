@@ -1,0 +1,25 @@
+{
+  "id": "select",
+  "name": "选择器",
+  "description": "单选下拉框，支持分组、占位和禁用。",
+  "kind": "primitive",
+  "keywords": ["选择器", "select"],
+  "entry": "select.tsx",
+  "exports": [
+    "Select",
+    "SelectContent",
+    "SelectGroup",
+    "SelectItem",
+    "SelectLabel",
+    "SelectScrollDownButton",
+    "SelectScrollUpButton",
+    "SelectSeparator",
+    "SelectTrigger",
+    "SelectValue"
+  ],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

@@ -1,0 +1,18 @@
+.uiux-theme [data-slot='table-row'] {
+  height: var(--table-row-height);
+  border-color: var(--border);
+}
+
+.uiux-theme [data-slot='table-head'],
+.uiux-theme [data-slot='table-cell'] {
+  padding-inline: var(--space-4);
+  font-size: var(--text-ui);
+}
+
+.uiux-theme [data-slot='table-header'] {
+  background: var(--secondary);
+}
+
+.uiux-theme [data-slot='table-head'] {
+  color: var(--muted-foreground);
+}

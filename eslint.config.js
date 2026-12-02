@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import prettier from 'eslint-config-prettier'
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', '.tmp'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -19,7 +19,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/components/ui/**/*.tsx'],
+    files: ['src/design-system/components/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   prettier,

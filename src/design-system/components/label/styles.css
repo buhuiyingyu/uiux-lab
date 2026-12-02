@@ -1,0 +1,4 @@
+.uiux-theme [data-slot='label'] {
+  font-size: var(--text-ui);
+  font-weight: var(--font-weight-medium);
+}

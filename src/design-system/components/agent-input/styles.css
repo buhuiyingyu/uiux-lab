@@ -1,0 +1,29 @@
+.uiux-theme [data-slot='agent-input'] {
+  overflow: hidden;
+  border: 1px solid var(--input);
+  border-radius: var(--input-radius);
+  background: var(--card);
+}
+
+.uiux-theme [data-slot='agent-input'] [data-slot='textarea'] {
+  min-height: var(--composer-height);
+  padding: var(--space-4);
+  border-radius: var(--input-radius);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--foreground);
+  background: var(--card);
+  border: 0;
+  box-shadow: none;
+  resize: vertical;
+}
+
+.uiux-theme [data-slot='agent-input']:focus-within {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+}
+
+.uiux-theme [data-slot='agent-input'] textarea:focus-visible {
+  outline: none;
+}

@@ -7,7 +7,7 @@ import {
   parseWorkbench,
   presetConfig,
   presets,
-} from '../src/styles/configurable/presets.ts'
+} from '../src/design-system/foundations/presets.ts'
 import {
   defaultConfig,
   parseConfig,
@@ -17,7 +17,7 @@ import {
   contrastRatio,
   definitions,
   reference,
-} from '../src/styles/configurable/tokens.ts'
+} from '../src/design-system/foundations/config.ts'
 
 test('platform palette is the default in the workbench, preview and light theme', () => {
   const workbench = defaultWorkbench()
@@ -25,7 +25,7 @@ test('platform palette is the default in the workbench, preview and light theme'
   assert.equal(presets.find((preset) => preset.id === 'muse').label, '平台默认')
   const variables = cssVariables(workbench.schemes.muse)
   const theme = readFileSync(
-    new URL('../src/styles/configurable/theme.css', import.meta.url),
+    new URL('../src/styles/studio-theme.css', import.meta.url),
     'utf8',
   ).split('.dark {')[0]
   const resolve = (value) =>
@@ -102,10 +102,23 @@ test('CSS export uses the same variables and scoped bindings as the preview', ()
   const config = defaultConfig()
   config.values['button-height'] = 48
   const variables = cssVariables(config)
-  const bindings = readFileSync(
-    new URL('../src/styles/configurable/preview.css', import.meta.url),
+  const bindingSource = readFileSync(
+    new URL(
+      '../src/design-system/foundations/style-bindings.ts',
+      import.meta.url,
+    ),
     'utf8',
   )
+  const bindings = [
+    ...bindingSource.matchAll(/from ['"]\.\.\/([^'"]+)\?raw['"]/g),
+  ]
+    .map((match) =>
+      readFileSync(
+        new URL('../src/design-system/' + match[1], import.meta.url),
+        'utf8',
+      ),
+    )
+    .join('\n')
   const css = exportCss(config, bindings)
   for (const [key, value] of Object.entries(variables))
     assert.ok(css.includes(`${key}: ${value};`))

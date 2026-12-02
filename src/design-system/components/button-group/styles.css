@@ -1,0 +1,31 @@
+.uiux-theme [data-slot='button-group'] {
+  gap: var(--group-gap);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.uiux-theme
+  [data-slot='button-group'][data-separated='false']
+  > [data-slot='button']:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.uiux-theme
+  [data-slot='button-group'][data-separated='false']
+  > [data-slot='button']:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.uiux-theme
+  [data-slot='button-group'][data-separated='true']
+  > [data-slot='button'] {
+  border-radius: var(--button-radius);
+}
+
+.uiux-theme
+  [data-slot='button-group'][data-separated='true']
+  > [data-variant='outline'] {
+  border-left-width: 1px;
+}

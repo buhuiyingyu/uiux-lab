@@ -1,0 +1,20 @@
+{
+  "id": "tabs",
+  "name": "页签",
+  "description": "在同一上下文内切换内容区域。",
+  "kind": "primitive",
+  "keywords": ["页签", "tabs"],
+  "entry": "tabs.tsx",
+  "exports": [
+    "Tabs",
+    "TabsList",
+    "TabsTrigger",
+    "TabsContent",
+    "tabsListVariants"
+  ],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

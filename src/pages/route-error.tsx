@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import { Button } from '@/design-system/components/button/button'
 export function RouteError() {
   return (
     <main className="flex min-h-svh flex-col items-center justify-center px-6 text-center">

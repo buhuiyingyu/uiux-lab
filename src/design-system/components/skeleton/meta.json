@@ -1,0 +1,14 @@
+{
+  "id": "skeleton",
+  "name": "加载占位",
+  "description": "等待内容时的结构占位。",
+  "kind": "primitive",
+  "keywords": ["加载占位", "skeleton"],
+  "entry": "skeleton.tsx",
+  "exports": ["Skeleton"],
+  "dependencies": [],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

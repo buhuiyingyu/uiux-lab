@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { readTheme, ThemeContext, themeStorageKey } from '@/lib/theme'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { TooltipProvider } from '@/design-system/components/tooltip/tooltip'
 export function Providers({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState(readTheme)
   useEffect(() => {

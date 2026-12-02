@@ -1,0 +1,16 @@
+.uiux-theme [data-slot='card-list'] {
+  display: grid;
+  gap: var(--list-gap);
+}
+
+@container uiux (min-width: 560px) {
+  .uiux-theme [data-slot='card-list'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container uiux (min-width: 900px) {
+  .uiux-theme [data-slot='card-list'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

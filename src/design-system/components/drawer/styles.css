@@ -1,0 +1,26 @@
+.uiux-theme [data-slot='sheet-content'][data-side='left'],
+.uiux-theme [data-slot='sheet-content'][data-side='right'] {
+  width: min(var(--drawer-width), calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+.uiux-theme [data-slot='sheet-content'] {
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border);
+  box-shadow: var(--dialog-shadow);
+  animation-duration: var(--duration-base);
+}
+
+.uiux-theme [data-slot='sheet-overlay'] {
+  background: var(--overlay-scrim);
+  animation-duration: var(--duration-base);
+}
+
+.uiux-theme [data-slot='sheet-title'] {
+  font-size: var(--text-heading-3);
+}
+
+.uiux-theme [data-slot='sheet-description'] {
+  color: var(--muted-foreground);
+  font-size: var(--text-ui);
+}
