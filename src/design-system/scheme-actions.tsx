@@ -1,5 +1,11 @@
 import { useRef } from 'react'
-import { ChevronDown, Download, RotateCcw, Save, Upload } from 'lucide-react'
+import {
+  IconChevronDown,
+  IconDownload,
+  IconRotate2,
+  IconDeviceFloppy,
+  IconUpload,
+} from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -76,12 +82,12 @@ export function SchemeActions() {
           size="sm"
           onClick={() => fileInput.current?.click()}
         >
-          <Upload aria-hidden="true" />
+          <IconUpload aria-hidden="true" />
           导入
         </Button>
         <Dialog>
           <DialogTrigger render={<Button variant="ghost" size="sm" />}>
-            <RotateCcw aria-hidden="true" />
+            <IconRotate2 aria-hidden="true" />
             重置
           </DialogTrigger>
           <DialogContent>
@@ -103,9 +109,9 @@ export function SchemeActions() {
         </Dialog>
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
-            <Download aria-hidden="true" />
+            <IconDownload aria-hidden="true" />
             导出
-            <ChevronDown aria-hidden="true" />
+            <IconChevronDown aria-hidden="true" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem
@@ -135,7 +141,7 @@ export function SchemeActions() {
           </DropdownMenuContent>
         </DropdownMenu>
         <Button size="sm" onClick={save}>
-          <Save aria-hidden="true" />
+          <IconDeviceFloppy aria-hidden="true" />
           保存方案
         </Button>
       </div>

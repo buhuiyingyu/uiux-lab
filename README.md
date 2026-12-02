@@ -118,7 +118,7 @@ pnpm dlx shadcn@latest add checkbox
 
 配置位于 `components.json`，采用 `base-nova`（Base UI / Nova），组件源码放入 `src/components/ui/`。已引入 Button、ButtonGroup、Sidebar、Card、Input、Textarea、Label、Dialog、Sheet、Table、Select、Slider、Tabs、Accordion、Badge、DropdownMenu 及其依赖组件；组件组合使用 `render`，链接按钮额外设置 `nativeButton={false}`。
 
-基础组件保持通用，业务逻辑放在页面或业务组件中。图标统一使用 `lucide-react`。
+基础组件保持通用，业务逻辑放在页面或业务组件中。图标统一使用 `@tabler/icons-react`。
 
 ## 主题与样式
 

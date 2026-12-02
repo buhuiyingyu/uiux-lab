@@ -1,12 +1,12 @@
 import {
-  Boxes,
-  Check,
-  CodeXml,
-  Component,
-  Layers,
-  Palette,
-  Terminal,
-} from 'lucide-react'
+  IconPackages,
+  IconCheck,
+  IconCode,
+  IconComponents,
+  IconLayersIntersect,
+  IconPalette,
+  IconTerminal2,
+} from '@tabler/icons-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,19 +19,19 @@ import {
 
 const foundations = [
   {
-    icon: Layers,
+    icon: IconLayersIntersect,
     title: '清晰的工程结构',
     description: '页面、布局与基础组件各司其职，让每一次开发都有迹可循。',
     detail: 'TypeScript 严格模式 · 路径别名',
   },
   {
-    icon: Component,
+    icon: IconComponents,
     title: '可组合的基础组件',
     description: '从按钮到对话框，基于 shadcn/ui 自由组合，源码由你掌握。',
     detail: '按需引入 · 无障碍交互',
   },
   {
-    icon: Palette,
+    icon: IconPalette,
     title: '一致的视觉语言',
     description: '统一颜色、圆角与间距，浅色和深色模式自然衔接。',
     detail: '语义化变量 · 响应式布局',
@@ -58,7 +58,7 @@ export default function Home() {
       >
         <div className="relative z-10 max-w-xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-card/70 px-3 py-1 text-xs font-medium text-primary">
-            <Check className="size-3.5" aria-hidden="true" />
+            <IconCheck className="size-3.5" aria-hidden="true" />
             开发基础已就绪
           </span>
           <h2
@@ -74,7 +74,7 @@ export default function Home() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button render={<Link to="/components" />} nativeButton={false}>
-              <Component aria-hidden="true" />
+              <IconComponents aria-hidden="true" />
               探索组件
             </Button>
             <Button
@@ -97,10 +97,10 @@ export default function Home() {
           className="absolute top-1/2 right-12 hidden -translate-y-1/2 xl:block"
         >
           <div className="flex size-48 items-center justify-center rounded-[2.5rem] border border-primary/15 bg-card/70 shadow-sm">
-            <Boxes className="size-24 stroke-1 text-primary/70" />
+            <IconPackages className="size-24 stroke-1 text-primary/70" />
           </div>
           <div className="absolute -top-5 -right-5 rounded-2xl border bg-card p-4">
-            <CodeXml className="size-7 text-primary" />
+            <IconCode className="size-7 text-primary" />
           </div>
           <div className="absolute -bottom-4 -left-7 rounded-xl border bg-card px-4 py-3 font-mono text-xs text-muted-foreground">
             build something good.
@@ -139,7 +139,10 @@ export default function Home() {
         <Card className="shadow-none">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Terminal className="size-4 text-primary" aria-hidden="true" />
+              <IconTerminal2
+                className="size-4 text-primary"
+                aria-hidden="true"
+              />
               日常开发
             </CardTitle>
             <CardDescription>在项目目录中运行这些命令。</CardDescription>
@@ -176,7 +179,7 @@ export default function Home() {
               ].map(([title, detail]) => (
                 <li key={title} className="flex gap-3">
                   <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                    <Check className="size-3" aria-hidden="true" />
+                    <IconCheck className="size-3" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-sm font-medium">{title}</p>

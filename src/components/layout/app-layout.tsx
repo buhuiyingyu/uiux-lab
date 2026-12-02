@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  BookOpen,
-  Box,
-  ChevronRight,
-  Menu,
-  Moon,
-  Palette,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Sun,
-} from 'lucide-react'
+  IconBook,
+  IconBox,
+  IconChevronLeft,
+  IconChevronRight,
+  IconMenu2,
+  IconMoon,
+  IconPalette,
+  IconSun,
+} from '@tabler/icons-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
@@ -92,7 +91,7 @@ function ShadcnPresetLink({ collapsed = false }: { collapsed?: boolean }) {
         />
       }
     >
-      <Palette aria-hidden="true" />
+      <IconPalette aria-hidden="true" />
       <span className={collapsed ? 'sr-only' : undefined}>shadcn 预设</span>
       <span className="sr-only">（新标签页打开）</span>
     </Button>
@@ -152,7 +151,7 @@ export function AppLayout() {
         <Button
           variant="outline"
           size="icon-xs"
-          className="absolute top-20 -right-3 z-30 rounded-full bg-card shadow-sm"
+          className="absolute top-20 -right-3 z-30 rounded-full bg-card shadow-sm aria-expanded:bg-card"
           aria-label={sidebarCollapsed ? '展开左侧菜单' : '收起左侧菜单'}
           title={sidebarCollapsed ? '展开左侧菜单' : '收起左侧菜单'}
           aria-expanded={!sidebarCollapsed}
@@ -160,9 +159,9 @@ export function AppLayout() {
           onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
         >
           {sidebarCollapsed ? (
-            <PanelLeftOpen aria-hidden="true" />
+            <IconChevronRight aria-hidden="true" />
           ) : (
-            <PanelLeftClose aria-hidden="true" />
+            <IconChevronLeft aria-hidden="true" />
           )}
         </Button>
         <Link
@@ -174,7 +173,7 @@ export function AppLayout() {
           )}
         >
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Box className="size-4" aria-hidden="true" />
+            <IconBox className="size-4" aria-hidden="true" />
           </span>
           <span
             className={cn(
@@ -193,20 +192,6 @@ export function AppLayout() {
             STUDIO
           </span>
         </Link>
-        <div
-          className={cn(
-            'flex items-center justify-between px-6 pt-6 pb-2',
-            sidebarCollapsed &&
-              'invisible h-12 shrink-0 overflow-hidden px-0 py-0',
-          )}
-        >
-          <span className="text-xs font-medium text-muted-foreground">
-            组件列表
-          </span>
-          <span className="font-mono text-xs text-muted-foreground">
-            {componentCatalog.length.toString().padStart(2, '0')}
-          </span>
-        </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <ComponentMenu collapsed={sidebarCollapsed} />
         </div>
@@ -221,7 +206,7 @@ export function AppLayout() {
             )}
             title={sidebarCollapsed ? '查看规范文档' : undefined}
           >
-            <BookOpen aria-hidden="true" />
+            <IconBook aria-hidden="true" />
             <span className={sidebarCollapsed ? 'sr-only' : undefined}>
               查看规范文档
             </span>
@@ -245,7 +230,7 @@ export function AppLayout() {
                   />
                 }
               >
-                <Menu aria-hidden="true" />
+                <IconMenu2 aria-hidden="true" />
               </SheetTrigger>
               <SheetContent side="left" className="w-72">
                 <SheetHeader>
@@ -274,7 +259,7 @@ export function AppLayout() {
             <span className="hidden text-sm text-muted-foreground sm:inline">
               组件实验室
             </span>
-            <ChevronRight
+            <IconChevronRight
               className="hidden size-3 text-muted-foreground sm:block"
               aria-hidden="true"
             />
@@ -328,9 +313,9 @@ export function AppLayout() {
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               >
                 {theme === 'dark' ? (
-                  <Sun aria-hidden="true" />
+                  <IconSun aria-hidden="true" />
                 ) : (
-                  <Moon aria-hidden="true" />
+                  <IconMoon aria-hidden="true" />
                 )}
               </Button>
             </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Search } from 'lucide-react'
+import { IconBook, IconSearch } from '@tabler/icons-react'
 import {
   Accordion,
   AccordionContent,
@@ -50,7 +50,7 @@ export default function Specifications() {
     <div className="space-y-7">
       <div>
         <div className="mb-2 flex items-center gap-2 text-xs tracking-wider text-muted-foreground">
-          <BookOpen className="size-4" aria-hidden="true" />
+          <IconBook className="size-4" aria-hidden="true" />
           REFERENCE LIBRARY
         </div>
         <h1 className="text-3xl font-semibold tracking-tight">
@@ -103,7 +103,7 @@ export default function Specifications() {
             <TabsTrigger value="tokens">原始变量</TabsTrigger>
           </TabsList>
           <div className="relative w-full sm:w-72">
-            <Search
+            <IconSearch
               aria-hidden="true"
               className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
             />

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Check, LoaderCircle, Plus } from 'lucide-react'
+import { IconCheck, IconLoader2, IconPlus } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -86,7 +86,7 @@ export default function ComponentsDemo() {
             <div className="flex flex-wrap gap-3">
               <Button disabled>禁用状态</Button>
               <Button disabled variant="outline">
-                <LoaderCircle className="animate-spin" aria-hidden="true" />
+                <IconLoader2 className="animate-spin" aria-hidden="true" />
                 加载状态
               </Button>
             </div>
@@ -131,7 +131,7 @@ export default function ComponentsDemo() {
           <CardContent>
             <div className="rounded-xl border border-dashed bg-muted/40 px-5 py-9 text-center">
               <div className="mx-auto mb-4 flex size-11 items-center justify-center rounded-xl bg-card text-primary shadow-sm">
-                <Plus aria-hidden="true" />
+                <IconPlus aria-hidden="true" />
               </div>
               <h2 className="text-sm font-medium">给你的新想法起个名字</h2>
               <p className="mt-2 mb-5 text-sm text-muted-foreground">
@@ -148,7 +148,7 @@ export default function ComponentsDemo() {
                 }}
               >
                 <DialogTrigger render={<Button />}>
-                  <Plus aria-hidden="true" />
+                  <IconPlus aria-hidden="true" />
                   创建项目示例
                 </DialogTrigger>
                 <DialogContent>
@@ -213,7 +213,7 @@ export default function ComponentsDemo() {
             <div role="status" className="mt-4 min-h-6 text-sm text-primary">
               {feedback && (
                 <span className="flex items-start gap-2">
-                  <Check
+                  <IconCheck
                     className="mt-0.5 size-4 shrink-0"
                     aria-hidden="true"
                   />

@@ -1,17 +1,17 @@
 import { useState, type CSSProperties } from 'react'
 import {
-  ArrowDownAZ,
-  ArrowUp,
-  Bot,
-  Check,
-  FileText,
-  Folder,
-  House,
-  LayoutGrid,
-  Plus,
-  Settings,
-  Star,
-} from 'lucide-react'
+  IconSortAscendingLetters,
+  IconArrowUp,
+  IconRobot,
+  IconCheck,
+  IconFileText,
+  IconFolder,
+  IconHome,
+  IconLayoutGrid,
+  IconPlus,
+  IconSettings,
+  IconStar,
+} from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { Input } from '@/components/ui/input'
@@ -114,14 +114,14 @@ function ButtonGroupPreview() {
             variant="outline"
             onClick={() => setMessage('已保存本地演示草稿。')}
           >
-            <Check />
+            <IconCheck />
             保存
           </Button>
           <Button
             variant="outline"
             onClick={() => setMessage('已收藏演示内容。')}
           >
-            <Star />
+            <IconStar />
             收藏
           </Button>
           <Button variant="outline" disabled>
@@ -138,10 +138,10 @@ function SidebarPreview() {
   const [active, setActive] = useState('概览')
   const { config } = useDesignSystem()
   const items = [
-    { label: '概览', icon: House },
-    { label: '项目空间', icon: LayoutGrid },
-    { label: '我的文档', icon: FileText },
-    { label: '收藏', icon: Star },
+    { label: '概览', icon: IconHome },
+    { label: '项目空间', icon: IconLayoutGrid },
+    { label: '我的文档', icon: IconFileText },
+    { label: '收藏', icon: IconStar },
   ]
   return (
     <>
@@ -188,7 +188,7 @@ function SidebarPreview() {
                   isActive={active === '设置'}
                   onClick={() => setActive('设置')}
                 >
-                  <Settings />
+                  <IconSettings />
                   <span>设置</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -213,7 +213,7 @@ function SidebarPreview() {
   )
 }
 function LayersIcon() {
-  return <LayoutGrid className="size-4" aria-hidden="true" />
+  return <IconLayoutGrid className="size-4" aria-hidden="true" />
 }
 
 function ButtonInputPreview() {
@@ -272,7 +272,7 @@ function ButtonInputPreview() {
             清晰的名称，让内容更易查找。
           </p>
           <Button type="submit" className="mt-2 self-start">
-            <Plus />
+            <IconPlus />
             创建项目
           </Button>
         </form>
@@ -305,7 +305,7 @@ function DialogPreview({ portal }: PreviewProps) {
   return (
     <div className="preview-launcher">
       <div className="preview-launch-icon">
-        <FileText aria-hidden="true" />
+        <IconFileText aria-hidden="true" />
       </div>
       <h3 className="preview-heading">创建新的创意空间</h3>
       <p className="preview-copy preview-muted">
@@ -384,7 +384,7 @@ function DrawerPreview({ portal }: PreviewProps) {
   return (
     <div className="preview-launcher">
       <div className="preview-launch-icon">
-        <Folder aria-hidden="true" />
+        <IconFolder aria-hidden="true" />
       </div>
       <h3 className="preview-heading">项目详情</h3>
       <p className="preview-copy preview-muted">
@@ -460,19 +460,19 @@ function CardListPreview() {
         {[
           {
             title: '产品设计',
-            icon: LayoutGrid,
+            icon: IconLayoutGrid,
             description: '从需求到界面，记录每一步设计决策。',
             count: '12 个文档',
           },
           {
             title: '灵感收藏',
-            icon: Star,
+            icon: IconStar,
             description: '将日常灵感整理为可复用的创意素材。',
             count: '24 个素材',
           },
           {
             title: '团队协作',
-            icon: Folder,
+            icon: IconFolder,
             description: '汇聚团队资料，让每一次协作更清晰。',
             count: '8 位成员',
           },
@@ -514,7 +514,7 @@ function AgentInputPreview() {
     <>
       <div className="mb-6 flex items-center gap-3">
         <div className="preview-launch-icon">
-          <Bot aria-hidden="true" />
+          <IconRobot aria-hidden="true" />
         </div>
         <div>
           <h3 className="preview-heading">有什么想法？</h3>
@@ -545,7 +545,7 @@ function AgentInputPreview() {
             {value.length} / 4000
           </span>
           <Button type="submit" disabled={!value.trim()}>
-            <ArrowUp aria-hidden="true" />
+            <IconArrowUp aria-hidden="true" />
             发送
           </Button>
         </div>
@@ -624,7 +624,7 @@ function TablePreview() {
                   onClick={() => setAscending(!ascending)}
                 >
                   更新日期
-                  <ArrowDownAZ aria-hidden="true" />
+                  <IconSortAscendingLetters aria-hidden="true" />
                 </Button>
               </TableHead>
             </TableRow>

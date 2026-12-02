@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import {
-  Monitor,
-  PanelRightClose,
-  PanelRightOpen,
-  SlidersHorizontal,
-  Smartphone,
-} from 'lucide-react'
+  IconDeviceDesktop,
+  IconChevronRight,
+  IconChevronLeft,
+  IconAdjustmentsHorizontal,
+  IconDeviceMobile,
+} from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -61,9 +61,9 @@ export default function DesignStudio() {
     >
       <Button
         variant="outline"
-        size={panelCollapsed ? 'icon' : 'icon-xs'}
+        size="icon-xs"
         className={cn(
-          'absolute top-5 z-30 hidden rounded-full bg-card lg:inline-flex',
+          'absolute top-5 z-30 hidden rounded-full bg-card aria-expanded:bg-card lg:inline-flex',
           panelCollapsed ? 'right-4 shadow-md' : 'right-[288px] shadow-sm',
         )}
         aria-label={panelCollapsed ? '展开视觉参数面板' : '收起视觉参数面板'}
@@ -73,9 +73,9 @@ export default function DesignStudio() {
         onClick={() => setPanelCollapsed((collapsed) => !collapsed)}
       >
         {panelCollapsed ? (
-          <PanelRightOpen aria-hidden="true" />
+          <IconChevronLeft aria-hidden="true" />
         ) : (
-          <PanelRightClose aria-hidden="true" />
+          <IconChevronRight aria-hidden="true" />
         )}
       </Button>
       <div className="flex h-full min-h-0 min-w-0 flex-col">
@@ -101,7 +101,7 @@ export default function DesignStudio() {
                   />
                 }
               >
-                <SlidersHorizontal />
+                <IconAdjustmentsHorizontal />
               </SheetTrigger>
               <SheetContent className="gap-0 p-0">
                 <SheetHeader className="border-b">
@@ -125,10 +125,10 @@ export default function DesignStudio() {
               <Tabs value={viewport} onValueChange={setViewport}>
                 <TabsList aria-label="预览画布宽度">
                   <TabsTrigger value="fluid" aria-label="自适应画布">
-                    <Monitor className="size-4" />
+                    <IconDeviceDesktop className="size-4" />
                   </TabsTrigger>
                   <TabsTrigger value="mobile" aria-label="375px 画布">
-                    <Smartphone className="size-4" />
+                    <IconDeviceMobile className="size-4" />
                   </TabsTrigger>
                 </TabsList>
               </Tabs>

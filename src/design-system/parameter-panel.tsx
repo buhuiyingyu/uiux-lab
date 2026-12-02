@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { RotateCcw, Search } from 'lucide-react'
+import { IconRotate2, IconSearch } from '@tabler/icons-react'
 import {
   Accordion,
   AccordionContent,
@@ -76,7 +76,7 @@ function ParameterField({ definition: item }: { definition: TokenDefinition }) {
               setDraft(null)
             }}
           >
-            <RotateCcw className="size-3" aria-hidden="true" />
+            <IconRotate2 className="size-3" aria-hidden="true" />
           </Button>
         </div>
       </div>
@@ -206,7 +206,7 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
           </span>
         </div>
         <div className="relative">
-          <Search
+          <IconSearch
             className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
             aria-hidden="true"
           />
