@@ -61,6 +61,28 @@ function ComponentMenu({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
+function ShadcnPresetLink() {
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="w-full justify-start text-muted-foreground"
+      nativeButton={false}
+      render={
+        <a
+          href="https://ui.shadcn.com/create?item=preview&preset=b1YozUMT2"
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+      }
+    >
+      <Palette aria-hidden="true" />
+      shadcn 预设
+      <span className="sr-only">（新标签页打开）</span>
+    </Button>
+  )
+}
+
 export function AppLayout() {
   const { pathname } = useLocation()
   const { config, baseline, preset, switchPreset, dirty } = useDesignSystem()
@@ -139,9 +161,9 @@ export function AppLayout() {
             <BookOpen aria-hidden="true" />
             查看规范文档
           </Button>
-          <p className="mt-2 px-3 text-[11px] text-muted-foreground">
-            React 19 · shadcn/ui
-          </p>
+          <div className="mt-2">
+            <ShadcnPresetLink />
+          </div>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -179,6 +201,9 @@ export function AppLayout() {
                 >
                   规范文档
                 </Button>
+                <div className="px-4">
+                  <ShadcnPresetLink />
+                </div>
               </SheetContent>
             </Sheet>
             <span className="hidden text-sm text-muted-foreground sm:inline">
@@ -189,22 +214,6 @@ export function AppLayout() {
               aria-hidden="true"
             />
             <span className="text-sm font-medium">{title}</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              nativeButton={false}
-              render={
-                <a
-                  href="https://ui.shadcn.com/create?item=preview&preset=b1YozUMT2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              <Palette aria-hidden="true" />
-              shadcn 预设
-              <span className="sr-only">（新标签页打开）</span>
-            </Button>
           </div>
           <div className="contents xl:flex xl:min-w-0 xl:items-center xl:gap-3">
             {studio && component && <SchemeActions />}
