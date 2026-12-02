@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, Box, ChevronRight, Menu, Moon, Sun } from 'lucide-react'
+import {
+  BookOpen,
+  Box,
+  ChevronRight,
+  Menu,
+  Moon,
+  Palette,
+  Sun,
+} from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
@@ -181,6 +189,22 @@ export function AppLayout() {
               aria-hidden="true"
             />
             <span className="text-sm font-medium">{title}</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              nativeButton={false}
+              render={
+                <a
+                  href="https://ui.shadcn.com/create?item=preview&preset=b1YozUMT2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+            >
+              <Palette aria-hidden="true" />
+              shadcn 预设
+              <span className="sr-only">（新标签页打开）</span>
+            </Button>
           </div>
           <div className="contents xl:flex xl:min-w-0 xl:items-center xl:gap-3">
             {studio && component && <SchemeActions />}
