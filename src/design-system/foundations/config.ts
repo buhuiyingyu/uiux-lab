@@ -68,6 +68,20 @@ export function resolvedValue(
   const value = config.values[id]
   if (value !== null) return value
   const inherited = resolvedValue(config, item.inherit!)
+  // The menu's inherited background follows the same brand tint as --accent.
+  if (id === 'menu-active-background') {
+    if (inherited === original.primary) return original.accent
+    const hex = String(inherited)
+    return `#${[1, 3, 5]
+      .map((index) =>
+        Math.round(
+          parseInt(hex.slice(index, index + 2), 16) * 0.08 + 255 * 0.92,
+        )
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')}`
+  }
   return typeof inherited === 'number'
     ? inherited + (item.offset ?? 0)
     : inherited
@@ -81,7 +95,9 @@ export function cssVariables(config: DesignConfig): Record<string, string> {
   for (const item of definitions) {
     const value = config.values[item.id]
     let css: string
-    if (value === null)
+    if (value === null && item.id === 'menu-active-background')
+      css = 'var(--accent)'
+    else if (value === null)
       css = item.offset
         ? `calc(var(--${item.inherit}) + ${item.offset}px)`
         : `var(--${item.inherit})`
@@ -97,6 +113,7 @@ export function cssVariables(config: DesignConfig): Record<string, string> {
   }
   Object.assign(values, {
     '--uiux-sidebar-width': values['--sidebar-width'],
+    '--uiux-sidebar-collapsed-width': values['--sidebar-collapsed-width'],
     '--card-foreground': 'var(--foreground)',
     '--popover': 'var(--card)',
     '--popover-foreground': 'var(--foreground)',

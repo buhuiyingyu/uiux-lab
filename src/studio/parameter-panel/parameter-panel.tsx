@@ -166,7 +166,10 @@ function ParameterField({ definition: item }: { definition: TokenDefinition }) {
         --{item.id}
         {inherited && (
           <span className="block font-sans">
-            继承 {definitions.find((entry) => entry.id === item.inherit)?.label}
+            继承{' '}
+            {item.id === 'menu-active-background'
+              ? '品牌浅色背景'
+              : definitions.find((entry) => entry.id === item.inherit)?.label}
             {item.offset ? ` + ${item.offset}px` : ''}
           </span>
         )}
@@ -183,16 +186,46 @@ function ParameterField({ definition: item }: { definition: TokenDefinition }) {
 
 export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
   const [search, setSearch] = useState('')
-  const [openGroups, setOpenGroups] = useState(['component'])
+  const [openGroups, setOpenGroups] = useState(['menu', 'page', 'component'])
   const relevant = componentDefinitions(componentId)
-  const matches = relevant.filter((item) =>
-    `${item.label} ${item.id} ${item.group} ${item.layer}`
-      .toLowerCase()
-      .includes(search.toLowerCase().trim()),
-  )
-  const shownGroups = groups.filter((group) =>
-    matches.some((item) => item.group === group.id),
-  )
+  const panelGroups =
+    componentId === 'sidebar'
+      ? [
+          {
+            id: 'menu',
+            label: '菜单配置',
+            description: '调整菜单宽度、行高、间距、缩进、图标和各状态颜色。',
+          },
+          {
+            id: 'page',
+            label: '页面配置',
+            description:
+              '调整右侧页面留白、内容宽度、模块与卡片间距，以及表格行高。',
+          },
+          ...groups,
+        ]
+      : groups
+  function groupFor(item: TokenDefinition) {
+    if (componentId === 'sidebar') {
+      if (item.id.startsWith('sidebar-') || item.id.startsWith('menu-'))
+        return 'menu'
+      if (item.id.startsWith('page-') || item.id === 'table-row-height')
+        return 'page'
+    }
+    return item.group
+  }
+  const shownGroups = panelGroups
+    .map((group) => ({
+      ...group,
+      items: relevant.filter(
+        (item) =>
+          groupFor(item) === group.id &&
+          `${item.label} ${item.id} ${item.group} ${item.layer} ${group.label}`
+            .toLowerCase()
+            .includes(search.toLowerCase().trim()),
+      ),
+    }))
+    .filter((group) => group.items.length > 0)
   return (
     <aside
       className="h-full min-h-0 min-w-0 overflow-y-auto bg-card"
@@ -222,7 +255,11 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
       <Accordion
         multiple
         value={
-          search.trim() ? shownGroups.map((group) => group.id) : openGroups
+          search.trim()
+            ? shownGroups.map((group) => group.id)
+            : openGroups.filter((id) =>
+                shownGroups.some((group) => group.id === id),
+              )
         }
         onValueChange={setOpenGroups}
         className="px-5"
@@ -233,7 +270,7 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
               <span className="inline-flex items-center gap-2">
                 {group.label}
                 <span className="font-mono text-xs text-muted-foreground">
-                  {matches.filter((item) => item.group === group.id).length}
+                  {group.items.length}
                 </span>
               </span>
             </AccordionTrigger>
@@ -241,16 +278,14 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
               <p className="pb-2 text-xs leading-5 text-muted-foreground">
                 {group.description}
               </p>
-              {matches
-                .filter((item) => item.group === group.id)
-                .map((item) => (
-                  <ParameterField key={item.id} definition={item} />
-                ))}
+              {group.items.map((item) => (
+                <ParameterField key={item.id} definition={item} />
+              ))}
             </AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
-      {!matches.length && (
+      {!shownGroups.length && (
         <p role="status" className="p-6 text-sm text-muted-foreground">
           没有匹配的参数，试试「圆角」或「primary」。
         </p>

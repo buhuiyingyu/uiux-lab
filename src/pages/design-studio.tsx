@@ -85,11 +85,14 @@ export default function DesignStudio() {
       </Button>
       <div className="flex h-full min-h-0 min-w-0 flex-col">
         <div
-          className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6"
+          className={cn(
+            'min-h-0 flex-1 overflow-y-auto p-4 sm:p-6',
+            component.id === 'sidebar' && 'flex flex-col',
+          )}
           data-workspace-scroll=""
           ref={scrollArea}
         >
-          <div className="mb-6 flex items-start justify-between gap-3">
+          <div className="mb-6 flex shrink-0 items-start justify-between gap-3">
             <div>
               <h1 className="text-2xl font-semibold tracking-tight">
                 {component.label}
@@ -121,8 +124,14 @@ export default function DesignStudio() {
               </SheetContent>
             </Sheet>
           </div>
-          <Tabs defaultValue="preview" className="gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <Tabs
+            defaultValue="preview"
+            className={cn(
+              'gap-4',
+              component.id === 'sidebar' && 'min-h-0 flex-1',
+            )}
+          >
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
               <TabsList aria-label="工作台内容">
                 <TabsTrigger value="preview">实时预览</TabsTrigger>
                 <TabsTrigger value="tokens">参数映射</TabsTrigger>
@@ -138,7 +147,7 @@ export default function DesignStudio() {
                 </TabsList>
               </Tabs>
             </div>
-            <TabsContent value="preview" className="m-0 min-w-0">
+            <TabsContent value="preview" className="m-0 min-h-0 min-w-0">
               <ComponentPreview
                 compact={viewport === 'mobile'}
                 componentId={component.id}

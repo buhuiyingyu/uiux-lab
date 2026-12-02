@@ -21,9 +21,9 @@ const menu = [
   },
   {
     id: 'sidebar',
-    label: '左侧菜单',
+    label: '菜单 & 页面',
     icon: IconLayoutSidebar,
-    tokens: ['sidebar-', 'menu-row-height', 'button-'],
+    tokens: ['sidebar-', 'menu-', 'page-', 'table-row-height', 'button-'],
   },
   {
     id: 'button-input',

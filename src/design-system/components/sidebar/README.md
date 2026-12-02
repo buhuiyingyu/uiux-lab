@@ -15,3 +15,7 @@
 [examples.tsx](./examples.tsx) 是可运行用法；其中的演示文案、数据和反馈属于示例，不进入正式组件。依赖清单及资源路径见 [meta.json](./meta.json)，执行 `pnpm assets sidebar` 可获取含传递依赖的文件清单。
 
 专属参数见 [tokens.ts](./tokens.ts)，继承全局颜色、字体和尺寸。 专属样式见 [styles.css](./styles.css)。
+
+菜单参数覆盖展开与收起宽度、统一行高、项间距、层级缩进、图标尺寸，以及默认、悬停、选中与禁用文字颜色。`data-current-ancestor` 标记当前页面的上级菜单，仅应用选中文字颜色，不设置选中背景。菜单选中背景默认继承品牌浅色背景，悬停背景默认继承选中背景；颜色可分别覆盖并恢复继承。
+
+右侧页面通过 `data-slot="sidebar-page"`、`sidebar-page-content`、`sidebar-page-cards` 应用页面内边距、内容最大宽度、模块间距和卡片间距；表格继续复用 `table-row-height`。这些样式与 CSS 导出共用同一份映射。新增参数兼容旧配置导入，未提供的值自动补齐默认值。

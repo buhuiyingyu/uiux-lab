@@ -19,7 +19,7 @@ import {
 } from '../drawer/drawer'
 import { Skeleton } from '../skeleton/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip/tooltip'
-import { IconLayoutSidebar } from '@tabler/icons-react'
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state'
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -129,7 +129,7 @@ function SidebarProvider({
         style={
           {
             '--sidebar-width': `var(--uiux-sidebar-width, ${SIDEBAR_WIDTH})`,
-            '--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
+            '--sidebar-width-icon': `var(--uiux-sidebar-collapsed-width, ${SIDEBAR_WIDTH_ICON})`,
             ...style,
           } as React.CSSProperties
         }
@@ -252,22 +252,30 @@ function SidebarTrigger({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar()
+  const { toggleSidebar, state, isMobile, openMobile } = useSidebar()
+  const expanded = isMobile ? openMobile : state === 'expanded'
 
   return (
     <Button
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      variant="ghost"
-      size="icon-sm"
-      className={cn(className)}
+      variant="outline"
+      size="icon-xs"
+      className={cn(
+        'size-6! min-w-0! rounded-full! p-0! bg-card shadow-sm aria-expanded:bg-card',
+        className,
+      )}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
       }}
       {...props}
     >
-      <IconLayoutSidebar />
+      {expanded ? (
+        <IconChevronLeft className="size-3!" aria-hidden="true" />
+      ) : (
+        <IconChevronRight className="size-3!" aria-hidden="true" />
+      )}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
@@ -453,7 +461,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
     <ul
       data-slot="sidebar-menu"
       data-sidebar="menu"
-      className={cn('flex w-full min-w-0 flex-col gap-0', className)}
+      className={cn('flex w-full min-w-0 flex-col gap-1', className)}
       {...props}
     />
   )

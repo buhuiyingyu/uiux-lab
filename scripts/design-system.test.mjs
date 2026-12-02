@@ -259,3 +259,64 @@ test('existing 43-token exports gain defaults for new component parameters', () 
   assert.equal(migrated.values['table-row-height'], 52)
   assert.equal(Object.keys(migrated.values).length, definitions.length)
 })
+
+test('menu and page settings preserve inheritance, saved overrides and preset isolation', () => {
+  const config = defaultConfig()
+  assert.equal(resolvedValue(config, 'menu-active-background'), '#f0f1ff')
+  assert.equal(resolvedValue(config, 'menu-hover-background'), '#f0f1ff')
+  assert.equal(
+    resolvedValue(presetConfig('forest'), 'menu-active-background'),
+    '#edf3f1',
+  )
+  config.values.primary = '#000000'
+  assert.equal(resolvedValue(config, 'menu-active-background'), '#ebebeb')
+  assert.equal(
+    cssVariables(config)['--menu-active-background'],
+    'var(--accent)',
+  )
+  Object.assign(config.values, {
+    'sidebar-width': 256,
+    'sidebar-collapsed-width': 64,
+    'menu-row-height': 48,
+    'menu-item-gap': 8,
+    'menu-indent': 28,
+    'menu-icon-size': 20,
+    'menu-active-background': '#ddeeff',
+    'menu-active-foreground': '#123456',
+    'page-padding': 32,
+    'page-max-width': 800,
+    'page-section-gap': 36,
+    'page-card-gap': 20,
+    'table-row-height': 60,
+  })
+  assert.equal(resolvedValue(config, 'menu-hover-background'), '#ddeeff')
+  assert.equal(resolvedValue(config, 'menu-hover-foreground'), '#123456')
+  const state = applyConfig(defaultWorkbench(), 'muse', config)
+  assert.deepEqual(parseWorkbench(JSON.parse(JSON.stringify(state))), state)
+  assert.equal(state.schemes.forest.values['page-padding'], 32)
+  assert.equal(
+    resolvedValue(state.schemes.forest, 'menu-active-background'),
+    '#edf3f1',
+  )
+  assert.equal(cssVariables(config)['--uiux-sidebar-collapsed-width'], '64px')
+  assert.equal(cssVariables(config)['--page-max-width'], '800px')
+  assert.equal(
+    cssVariables(config)['--menu-hover-background'],
+    'var(--menu-active-background)',
+  )
+  const restored = applyConfig(state, 'muse', presetConfig('muse'))
+  assert.equal(restored.schemes.muse.values['page-padding'], 24)
+  assert.equal(
+    resolvedValue(restored.schemes.muse, 'menu-active-background'),
+    '#f0f1ff',
+  )
+  for (const [key, value] of [
+    ['page-max-width', 801],
+    ['menu-icon-size', 50],
+    ['menu-active-background', 'transparent'],
+  ]) {
+    assert.throws(() =>
+      parseConfig({ ...config, values: { ...config.values, [key]: value } }),
+    )
+  }
+})

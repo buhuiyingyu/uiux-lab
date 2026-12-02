@@ -79,8 +79,27 @@
   color: var(--destructive);
 }
 
+.uiux-theme[data-preview-stage].preview-sidebar-stage {
+  padding: 0;
+}
+
 .uiux-theme .preview-sidebar-layout {
-  min-height: 360px;
+  height: 100%;
+}
+
+.uiux-theme .preview-sidebar-layout > [data-slot='sidebar'] {
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.uiux-theme .preview-sidebar-layout [data-slot='sidebar-gap'] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiux-theme .preview-sidebar-layout * {
+    transition: none;
+  }
 }
 
 .uiux-theme .preview-launcher {
@@ -103,10 +122,4 @@
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--primary);
-}
-
-@container preview (max-width: 440px) {
-  .uiux-theme .preview-sidebar-detail {
-    display: none;
-  }
 }

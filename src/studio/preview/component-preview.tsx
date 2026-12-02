@@ -13,12 +13,12 @@ export function ComponentPreview({
   const { config } = useDesignSystem()
   return (
     <div
-      className="mx-auto w-full"
+      className={`mx-auto w-full ${componentId === 'sidebar' ? 'h-full' : ''}`}
       style={{ maxWidth: compact ? 375 : '100%' }}
     >
       <ThemeScope
         config={config}
-        className="min-h-[440px] min-w-0 rounded-xl border"
+        className={`min-w-0 ${componentId === 'sidebar' ? 'preview-sidebar-stage h-full min-h-0' : 'min-h-[440px] rounded-xl border'}`}
         data-preview-stage=""
       >
         <PreviewContent

@@ -1,5 +1,86 @@
-.uiux-theme [data-slot='sidebar-menu-button'] {
+.uiux-theme [data-slot='sidebar-menu-button'],
+.uiux-theme [data-slot='sidebar-menu-sub-button'] {
   height: var(--menu-row-height);
   border-radius: var(--radius);
   font-size: var(--text-ui);
+  color: var(--menu-foreground);
+}
+
+.uiux-theme [data-slot='sidebar-menu'],
+.uiux-theme [data-slot='sidebar-menu-sub'] {
+  gap: var(--menu-item-gap);
+}
+
+.uiux-theme [data-slot='sidebar-menu-sub'] {
+  margin-inline: 0;
+  padding: var(--menu-item-gap) 0 var(--menu-item-gap) var(--menu-indent);
+  translate: none;
+}
+
+.uiux-theme [data-slot='sidebar-menu-sub-button'] {
+  translate: none;
+}
+
+.uiux-theme
+  :is([data-slot='sidebar-menu-button'], [data-slot='sidebar-menu-sub-button'])
+  > svg {
+  width: var(--menu-icon-size);
+  height: var(--menu-icon-size);
+  color: inherit;
+}
+
+.uiux-theme
+  :is(
+    [data-slot='sidebar-menu-button'],
+    [data-slot='sidebar-menu-sub-button']
+  ):is(:hover, :focus-visible) {
+  background: var(--menu-hover-background);
+  color: var(--menu-hover-foreground);
+}
+
+.uiux-theme
+  :is(
+    [data-slot='sidebar-menu-button'],
+    [data-slot='sidebar-menu-sub-button']
+  )[data-active] {
+  background: var(--menu-active-background);
+  color: var(--menu-active-foreground);
+}
+
+.uiux-theme [data-current-ancestor] {
+  color: var(--menu-active-foreground);
+}
+
+.uiux-theme
+  :is(
+    [data-slot='sidebar-menu-button'],
+    [data-slot='sidebar-menu-sub-button']
+  ):is(:disabled, [aria-disabled='true']) {
+  color: var(--menu-disabled-foreground);
+}
+
+.uiux-theme [data-collapsible='icon'] [data-slot='sidebar-menu-button'] {
+  width: 100% !important;
+  height: var(--menu-row-height) !important;
+  padding: 4px !important;
+}
+
+.uiux-theme
+  [data-collapsible='icon']
+  [data-slot='sidebar-menu-button']
+  > span:not(:first-child) {
+  display: none;
+}
+
+.uiux-theme [data-slot='sidebar-page'] {
+  padding: var(--page-padding);
+}
+
+.uiux-theme [data-slot='sidebar-page-content'] {
+  max-width: var(--page-max-width);
+  gap: var(--page-section-gap);
+}
+
+.uiux-theme [data-slot='sidebar-page-cards'] {
+  gap: var(--page-card-gap);
 }
