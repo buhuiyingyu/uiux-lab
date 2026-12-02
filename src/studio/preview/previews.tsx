@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 import type { ComponentId } from '../catalog'
 import type { PreviewProps } from '@/design-system/examples/types'
-import { ButtonGroupPreview } from '@/design-system/components/button-group/examples'
+import { ButtonsPreview } from './buttons'
 import { SidebarPreview } from '@/design-system/components/sidebar/examples'
 import { ButtonInputPreview } from './button-input'
 import { DialogPreview } from '@/design-system/components/dialog/examples'
@@ -11,7 +11,7 @@ import { AgentInputPreview } from '@/design-system/components/agent-input/exampl
 import { TablePreview } from '@/design-system/components/table/examples'
 
 const previews: Record<ComponentId, ComponentType<PreviewProps>> = {
-  'button-group': ButtonGroupPreview,
+  button: ButtonsPreview,
   sidebar: SidebarPreview,
   'button-input': ButtonInputPreview,
   dialog: DialogPreview,

@@ -14,7 +14,7 @@ export default function ProjectManagementDemo() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b pb-4 text-sm text-muted-foreground">
           <Link
-            to="/components/button-group"
+            to="/components/button"
             className="text-primary underline-offset-4 hover:underline"
           >
             返回组件工作台

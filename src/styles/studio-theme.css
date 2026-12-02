@@ -1,6 +1,6 @@
 /* 浅色默认值来自平台颜色配置 reference.json；预览参数由 tokens.ts 管理。 */
 :root {
-  --radius: 0.625rem;
+  --radius: 6px;
   --brand-50: #f0f1ff;
   --brand-100: #e5e7ff;
   --brand-200: #cdd1ff;
@@ -11,7 +11,7 @@
   --brand-700: #3b43d4;
   --brand-800: #2f36ad;
   --brand-900: #282e87;
-  --background: #f8f9fc;
+  --background: #ffffff;
   --foreground: #18181b;
   --card: #ffffff;
   --card-foreground: #18181b;

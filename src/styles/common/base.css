@@ -15,10 +15,6 @@
   select {
     -webkit-tap-highlight-color: transparent;
   }
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
-  }
   ::selection {
     background: var(--accent);
     color: var(--accent-foreground);

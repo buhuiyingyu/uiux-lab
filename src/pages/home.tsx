@@ -96,7 +96,7 @@ export default function Home() {
           aria-hidden="true"
           className="absolute top-1/2 right-12 hidden -translate-y-1/2 xl:block"
         >
-          <div className="flex size-48 items-center justify-center rounded-[2.5rem] border border-primary/15 bg-card/70 shadow-sm">
+          <div className="flex size-48 items-center justify-center rounded-lg border border-primary/15 bg-card/70 shadow-sm">
             <IconPackages className="size-24 stroke-1 text-primary/70" />
           </div>
           <div className="absolute -top-5 -right-5 rounded-2xl border bg-card p-4">

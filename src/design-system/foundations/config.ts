@@ -117,10 +117,14 @@ export function cssVariables(config: DesignConfig): Record<string, string> {
     '--sidebar-accent-foreground': 'var(--accent-foreground)',
     '--sidebar-border': 'var(--border)',
     '--sidebar-ring': 'var(--ring)',
-    '--radius-sm': 'max(0px, calc(var(--radius) - 4px))',
-    '--radius-md': 'max(0px, calc(var(--radius) - 2px))',
+    '--radius-xs': 'var(--radius)',
+    '--radius-sm': 'var(--radius)',
+    '--radius-md': 'var(--radius)',
     '--radius-lg': 'var(--radius)',
-    '--radius-xl': 'calc(var(--radius) + 4px)',
+    '--radius-xl': 'var(--radius)',
+    '--radius-2xl': 'var(--radius)',
+    '--radius-3xl': 'var(--radius)',
+    '--radius-4xl': 'var(--radius)',
   })
   return values
 }

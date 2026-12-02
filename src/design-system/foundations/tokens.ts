@@ -41,6 +41,7 @@ export const groups = [
 
 const original = reference.tokens as Record<string, string>
 const novaDefaults: Record<string, number> = {
+  radius: 6,
   'control-default': 32,
   'space-2': 6,
   'space-6': 16,
@@ -96,7 +97,11 @@ export const definitions: TokenDefinition[] = [
   color('primary-active', '主要操作 · 按下', 'brand-800'),
   color('primary-foreground', '主要操作文字'),
   color('ring', '焦点颜色', 'primary'),
-  color('background', '页面背景'),
+  {
+    ...color('background', '页面背景'),
+    default: '#ffffff',
+    source: '用户确认：页面背景使用纯白色',
+  },
   color('card', '卡片背景'),
   color('foreground', '正文颜色'),
   color('muted-foreground', '辅助文字'),

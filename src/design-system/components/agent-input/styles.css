@@ -19,11 +19,6 @@
   resize: vertical;
 }
 
-.uiux-theme [data-slot='agent-input']:focus-within {
-  outline: var(--focus-width) solid var(--ring);
-  outline-offset: var(--focus-offset);
-}
-
-.uiux-theme [data-slot='agent-input'] textarea:focus-visible {
-  outline: none;
+.uiux-theme [data-slot='agent-input'] [data-slot='textarea']:focus-visible {
+  background: var(--accent);
 }

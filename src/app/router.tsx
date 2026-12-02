@@ -31,7 +31,11 @@ export const router = createHashRouter([
     children: [
       {
         index: true,
-        element: <Navigate to="/components/button-group" replace />,
+        element: <Navigate to="/components/button" replace />,
+      },
+      {
+        path: 'components/button-group',
+        element: <Navigate to="/components/button" replace />,
       },
       {
         path: 'components/:componentId',
@@ -53,7 +57,7 @@ export const router = createHashRouter([
       },
       {
         path: 'components',
-        element: <Navigate to="/components/button-group" replace />,
+        element: <Navigate to="/components/button" replace />,
       },
       {
         path: '*',

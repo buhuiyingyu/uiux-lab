@@ -14,8 +14,8 @@ import { definitions } from '@/design-system/foundations/config'
 // 此处只维护菜单展示分组；正式组件身份、依赖和说明由组件 meta.json 维护。
 const menu = [
   {
-    id: 'button-group',
-    label: '按钮组',
+    id: 'button',
+    label: '按钮',
     icon: IconLayersIntersect,
     tokens: ['button-', 'group-gap'],
   },
@@ -77,7 +77,9 @@ export function componentDefinitions(id: ComponentId) {
   const component = findComponent(id)!
   return definitions.filter(
     (item) =>
-      item.layer !== '组件' ||
-      component.tokens.some((prefix) => item.id.startsWith(prefix)),
+      // 旧方案仍可读取焦点参数，但全局无外圈规则不再提供这两个调节项。
+      !['focus-width', 'focus-offset'].includes(item.id) &&
+      (item.layer !== '组件' ||
+        component.tokens.some((prefix) => item.id.startsWith(prefix))),
   )
 }

@@ -7,9 +7,9 @@ export function isTheme(value: unknown): value is Theme {
 export function readTheme(): Theme {
   try {
     const stored = localStorage.getItem(themeStorageKey)
-    return isTheme(stored) ? stored : 'system'
+    return isTheme(stored) ? stored : 'light'
   } catch {
-    return 'system'
+    return 'light'
   }
 }
 export const ThemeContext = createContext<{

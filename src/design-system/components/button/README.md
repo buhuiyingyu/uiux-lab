@@ -12,6 +12,8 @@
 
 ## 示例与依赖
 
+尺寸使用 `size="lg"`（大）、`size="default"`（中，默认）、`size="sm"`（小）。主题内以 `--button-height` 为中按钮高度，大按钮增加 8px，小按钮减少 4px；默认分别为 40px、32px、28px，并随按钮高度参数联动。
+
 [examples.tsx](./examples.tsx) 是可运行用法；其中的演示文案、数据和反馈属于示例，不进入正式组件。依赖清单及资源路径见 [meta.json](./meta.json)，执行 `pnpm assets button` 可获取含传递依赖的文件清单。
 
 专属参数见 [tokens.ts](./tokens.ts)，继承全局颜色、字体和尺寸。 专属样式见 [styles.css](./styles.css)。

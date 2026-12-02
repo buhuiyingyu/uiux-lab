@@ -36,7 +36,7 @@ test('stored preferences, invalid values and blocked storage agree with first pa
       })
       const expected = ['light', 'dark', 'system'].includes(value)
         ? value
-        : 'system'
+        : 'light'
       assert.equal(readTheme(), expected)
       for (const systemDark of [false, true]) {
         let appliedDark

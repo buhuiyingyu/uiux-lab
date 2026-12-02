@@ -13,6 +13,10 @@
   border-color: var(--destructive);
 }
 
+.uiux-theme [data-slot='input']:focus-visible {
+  background: var(--accent);
+}
+
 .uiux-theme [data-slot='input']:disabled {
   background: var(--disabled);
   color: var(--disabled-foreground);

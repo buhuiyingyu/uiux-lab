@@ -6,12 +6,6 @@
   line-height: var(--leading-body);
 }
 
-.uiux-theme :focus-visible {
-  outline: var(--focus-width) solid var(--ring);
-  outline-offset: var(--focus-offset);
-  box-shadow: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .uiux-theme *,
   .uiux-theme *::before,

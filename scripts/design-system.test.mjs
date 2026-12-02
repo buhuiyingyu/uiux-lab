@@ -32,8 +32,9 @@ test('platform palette is the default in the workbench, preview and light theme'
     value.replace(/var\((--[\w-]+)\)/g, (_, key) => resolve(variables[key]))
   for (const [key, value] of Object.entries(reference.tokens)) {
     if (!/^(#|rgba?\()/.test(value)) continue
-    assert.equal(resolve(variables[`--${key}`]), value, key)
-    assert.ok(theme.includes(`--${key}: ${value};`), `light theme: ${key}`)
+    const expected = key === 'background' ? '#ffffff' : value
+    assert.equal(resolve(variables[`--${key}`]), expected, key)
+    assert.ok(theme.includes(`--${key}: ${expected};`), `light theme: ${key}`)
   }
   const custom = presetConfig('muse')
   custom.values['brand-600'] = '#112233'
@@ -54,8 +55,11 @@ test('platform palette is the default in the workbench, preview and light theme'
 test('defaults and JSON round-trip preserve inheritance', () => {
   const config = defaultConfig()
   assert.deepEqual(parseConfig(JSON.parse(JSON.stringify(config))), config)
-  assert.equal(resolvedValue(config, 'radius'), 10)
-  assert.equal(resolvedValue(config, 'card-radius'), 14)
+  assert.equal(resolvedValue(config, 'radius'), 6)
+  assert.equal(resolvedValue(config, 'button-radius'), 6)
+  assert.equal(resolvedValue(config, 'input-radius'), 6)
+  assert.equal(resolvedValue(config, 'card-radius'), 6)
+  assert.equal(resolvedValue(config, 'dialog-radius'), 6)
   assert.equal(resolvedValue(config, 'button-height'), 32)
   assert.equal(resolvedValue(config, 'input-height'), 32)
   assert.equal(resolvedValue(config, 'button-padding-x'), 10)
@@ -64,14 +68,31 @@ test('defaults and JSON round-trip preserve inheritance', () => {
   assert.equal(resolvedValue(config, 'primary'), '#112233')
   assert.equal(resolvedValue(config, 'ring'), '#112233')
   config.values.radius = 20
-  assert.equal(resolvedValue(config, 'card-radius'), 24)
+  assert.equal(resolvedValue(config, 'card-radius'), 20)
   config.values['card-radius'] = 8
   config.values.radius = 4
   assert.equal(resolvedValue(config, 'card-radius'), 8)
   config.values['card-radius'] = null
-  assert.equal(resolvedValue(config, 'card-radius'), 8)
+  assert.equal(resolvedValue(config, 'card-radius'), 4)
   config.values.radius = 10
-  assert.equal(resolvedValue(config, 'card-radius'), 14)
+  assert.equal(resolvedValue(config, 'card-radius'), 10)
+})
+
+test('all presets share a white default background without changing button colors', () => {
+  const primaryColors = { muse: '#4953f8', forest: '#216b50', mono: '#27272a' }
+  for (const { id } of presets) {
+    const config = presetConfig(id)
+    const variables = cssVariables(config)
+    assert.equal(variables['--background'], '#ffffff', id)
+    assert.equal(resolvedValue(config, 'primary'), primaryColors[id], id)
+    assert.equal(
+      variables['--secondary'],
+      id === 'forest'
+        ? 'color-mix(in srgb, var(--foreground) 5%, white)'
+        : '#f4f4f5',
+      id,
+    )
+  }
 })
 
 test('invalid imports are rejected without modifying defaults', () => {
@@ -95,7 +116,7 @@ test('invalid imports are rejected without modifying defaults', () => {
   const incomplete = defaultConfig()
   delete incomplete.values.radius
   assert.throws(() => parseConfig(incomplete))
-  assert.equal(defaultConfig().values.radius, 10)
+  assert.equal(defaultConfig().values.radius, 6)
 })
 
 test('CSS export uses the same variables and scoped bindings as the preview', () => {
@@ -124,7 +145,10 @@ test('CSS export uses the same variables and scoped bindings as the preview', ()
     assert.ok(css.includes(`${key}: ${value};`))
   assert.equal(variables['--button-height'], '48px')
   assert.equal(variables['--primary'], 'var(--brand-600)')
-  assert.equal(variables['--card-radius'], 'calc(var(--radius) + 4px)')
+  assert.equal(variables['--card-radius'], 'var(--radius)')
+  assert.equal(variables['--dialog-radius'], 'var(--radius)')
+  for (const size of ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'])
+    assert.equal(variables[`--radius-${size}`], 'var(--radius)')
   assert.ok(css.includes("[data-slot='dialog-content']"))
   assert.ok(!css.includes(':root {'))
   assert.equal(
@@ -194,11 +218,11 @@ test('visual schemes share non-color parameters while preserving separate colors
   }
   const reset = applyConfig(inherited, 'muse', presetConfig('muse'))
   for (const config of Object.values(reset.schemes))
-    assert.equal(config.values.radius, 10)
+    assert.equal(config.values.radius, 6)
   assert.equal(resolvedValue(reset.schemes.forest, 'primary'), '#123456')
   // Shared edits do not mutate prior state or defaults.
   assert.equal(state.schemes.muse.values['button-height'], 52)
-  assert.equal(defaultWorkbench().schemes.forest.values.radius, 10)
+  assert.equal(defaultWorkbench().schemes.forest.values.radius, 6)
   assert.throws(() => parseWorkbench({ ...state, active: 'unknown' }))
   assert.throws(() =>
     parseWorkbench({ ...state, schemes: { muse: state.schemes.muse } }),

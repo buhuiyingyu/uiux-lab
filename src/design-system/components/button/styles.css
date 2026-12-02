@@ -11,16 +11,38 @@
   transition-timing-function: var(--ease-out);
 }
 
+.uiux-theme [data-slot='button'][data-size='lg'] {
+  height: calc(var(--button-height) + 8px);
+  min-width: calc(var(--button-height) + 8px);
+  padding-inline: calc(var(--button-padding-x) + 4px);
+}
+
+.uiux-theme [data-slot='button'][data-size='sm'] {
+  height: calc(var(--button-height) - 4px);
+  min-width: calc(var(--button-height) - 4px);
+  padding-inline: calc(var(--button-padding-x) - 2px);
+}
+
 .uiux-theme [data-slot='button'][data-variant='default'] {
   background: var(--primary);
   color: var(--primary-foreground);
 }
 
-.uiux-theme [data-slot='button'][data-variant='default']:hover:not(:disabled) {
+.uiux-theme
+  [data-slot='button'][data-variant='default']:is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled) {
   background: var(--primary-hover);
 }
 
-.uiux-theme [data-slot='button'][data-variant='default']:active:not(:disabled) {
+.uiux-theme
+  [data-slot='button'][data-variant='default']:is(
+    :active,
+    [data-preview-state='active']
+  ):not(:disabled) {
   background: var(--primary-active);
 }
 
@@ -35,11 +57,66 @@
   color: var(--secondary-foreground);
 }
 
-.uiux-theme [data-slot='button'][data-variant='outline']:hover:not(:disabled),
 .uiux-theme
-  [data-slot='button'][data-variant='secondary']:hover:not(:disabled) {
+  [data-slot='button']:is(
+    [data-variant='outline'],
+    [data-variant='secondary'],
+    [data-variant='ghost']
+  ):is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled) {
   background: var(--accent);
   color: var(--accent-foreground);
+}
+
+.uiux-theme
+  [data-slot='button']:is(
+    [data-variant='outline'],
+    [data-variant='secondary'],
+    [data-variant='ghost']
+  ):is(:active, [data-preview-state='active']):not(:disabled) {
+  background: color-mix(in oklab, var(--accent), var(--foreground) 10%);
+  color: var(--accent-foreground);
+}
+
+.uiux-theme
+  [data-slot='button'][data-variant='destructive']:is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled) {
+  background: color-mix(in oklab, var(--destructive) 20%, transparent);
+}
+
+.uiux-theme
+  [data-slot='button'][data-variant='destructive']:is(
+    :active,
+    [data-preview-state='active']
+  ):not(:disabled) {
+  background: color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.uiux-theme
+  [data-slot='button'][data-variant='link']:is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled) {
+  text-decoration-line: underline;
+}
+
+.uiux-theme
+  [data-slot='button'][data-variant='link']:is(
+    :active,
+    [data-preview-state='active']
+  ):not(:disabled) {
+  color: var(--primary-active);
+  text-decoration-line: underline;
 }
 
 .uiux-theme [data-slot='button']:disabled {
