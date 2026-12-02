@@ -1,0 +1,5 @@
+/* 公共组件规则：所有页面和视觉方案共用，不由参数面板覆盖。 */
+[data-slot='tabs-trigger'] {
+  /* Tab 不使用投影；键盘焦点仍由组件的 outline 表示。 */
+  box-shadow: none;
+}

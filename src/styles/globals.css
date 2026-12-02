@@ -1,0 +1,11 @@
+/* 唯一样式入口：公共规则与可配置视觉分目录维护。 */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './common/tailwind.css';
+@import './configurable/theme.css';
+@import './common/base.css';
+@import './common/components.css';
+@import './configurable/preview.css';
+
+@custom-variant dark (&:is(.dark *));
