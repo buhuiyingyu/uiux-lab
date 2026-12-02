@@ -1,7 +1,7 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createHashRouter, Navigate } from 'react-router'
 import { AppLayout } from '@/components/layout/app-layout'
 import { RouteError } from '@/pages/route-error'
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     Component: AppLayout,
     hydrateFallbackElement: (

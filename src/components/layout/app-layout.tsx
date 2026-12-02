@@ -86,6 +86,10 @@ export function AppLayout() {
     <div className="flex h-svh min-h-0 overflow-hidden bg-background">
       <a
         href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          mainRef.current?.focus()
+        }}
         className="sr-only fixed top-2 left-2 z-50 rounded bg-primary p-3 text-primary-foreground focus:not-sr-only"
       >
         跳到主要内容

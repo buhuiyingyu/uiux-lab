@@ -1,6 +1,6 @@
 # UIUX Design Studio
 
-React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui 设计系统配置台，使用 pnpm。交互沿用 shadcn/ui（Radix），通过 CSS 变量调整视觉。
+React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui 设计系统配置台，使用 pnpm。交互沿用 shadcn/ui（Base UI / Nova），通过 CSS 变量调整视觉。
 
 ## 启动
 
@@ -148,15 +148,17 @@ pnpm format:check
 pnpm build
 ```
 
-将 `dist/` 部署到静态服务器。当前默认部署到域名根路径，使用浏览器 History 路由；服务器需将非静态资源的页面请求回退到 `index.html`。例如 Nginx：
+### GitHub Pages 自动部署
 
-```nginx
-location / {
-  try_files $uri $uri/ /index.html;
-}
-```
+网站地址：https://buhuiyingyu.github.io/uiux-lab/
 
-部署到子目录时，需同步设置 Vite `base`、路由 `basename` 以及首页链接和资源地址。`pnpm preview` 用于本地检查，不作为生产服务器。
+`.github/workflows/deploy-pages.yml` 在每次推送到 `main` 时自动执行依赖安装、Lint、测试、格式检查和构建，通过后发布 `dist/`。也可在 GitHub Actions 的 **Deploy to GitHub Pages → Run workflow** 手动部署。提交到本地后还需执行 `git push` 才会触发更新；部署记录及失败原因见仓库 Actions 页面。
+
+仓库 **Settings → Pages → Source** 必须设为 **GitHub Actions**。私有仓库需要支持 Pages 的 GitHub 套餐；配置工作流不会自动改变仓库可见性或升级套餐。部署使用内置 `GITHUB_TOKEN`，无需添加个人 Token。
+
+Vite `base` 为 `/uiux-lab/`，路由采用 Hash 模式，例如 `/uiux-lab/#/components/dialog`。直接访问和刷新子页面均不需要服务器重写规则。改用其他仓库名或自定义域名时，需同步修改 `vite.config.ts` 的 `base`。
+
+本地开发地址为 `http://localhost:5173/uiux-lab/`；`pnpm build` 后可用 `pnpm preview` 检查生产构建，默认地址为 `http://localhost:4173/uiux-lab/`。`pnpm preview` 不作为生产服务器。
 
 ## 手动验收
 
@@ -165,7 +167,7 @@ location / {
 - 保存刷新恢复，导入无效文件保留当前方案，导出值与当前参数一致。
 - 预览弹窗继承主题；规范搜索可找到原始规则。
 
-- 首页与组件页导航、浏览器前进后退、直接刷新 `/components`。
+- 首页与组件页导航、浏览器前进后退、直接刷新 `/uiux-lab/#/components/dialog`。
 - 访问不存在的路径，确认 404 可返回首页。
 - 浅色、深色、跟随系统切换，刷新后选择保留。
 - 对话框自动聚焦、Tab 焦点限制、Escape 关闭并回到触发按钮。

@@ -8,7 +8,11 @@ export function RouteError() {
       </p>
       <div className="flex gap-3">
         <Button onClick={() => window.location.reload()}>刷新重试</Button>
-        <Button variant="outline" render={<a href="/" />} nativeButton={false}>
+        <Button
+          variant="outline"
+          render={<a href={import.meta.env.BASE_URL} />}
+          nativeButton={false}
+        >
           返回首页
         </Button>
       </div>
