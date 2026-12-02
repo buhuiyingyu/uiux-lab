@@ -65,7 +65,6 @@ function ShadcnPresetLink() {
   return (
     <Button
       variant="ghost"
-      size="sm"
       className="w-full justify-start text-muted-foreground"
       nativeButton={false}
       render={
