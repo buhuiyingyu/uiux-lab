@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
-import { Monitor, SlidersHorizontal, Smartphone } from 'lucide-react'
+import {
+  Monitor,
+  PanelRightClose,
+  PanelRightOpen,
+  SlidersHorizontal,
+  Smartphone,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -25,12 +31,14 @@ import { useDesignSystem } from '@/design-system/context'
 import { componentDefinitions, findComponent } from '@/design-system/catalog'
 import { resolvedValue } from '@/styles/configurable/tokens'
 import NotFound from './not-found'
+import { cn } from '@/lib/utils'
 
 export default function DesignStudio() {
   const { componentId } = useParams()
   const component = findComponent(componentId)
   const { config, message } = useDesignSystem()
   const [viewport, setViewport] = useState('fluid')
+  const [panelCollapsed, setPanelCollapsed] = useState(false)
   const scrollArea = useRef<HTMLDivElement>(null)
   useEffect(() => {
     scrollArea.current?.scrollTo(0, 0)
@@ -43,7 +51,33 @@ export default function DesignStudio() {
     )
   const relevant = componentDefinitions(component.id)
   return (
-    <div className="h-full min-h-0 lg:grid lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div
+      className={cn(
+        'relative h-full min-h-0 lg:grid',
+        panelCollapsed
+          ? 'lg:grid-cols-[minmax(0,1fr)]'
+          : 'lg:grid-cols-[minmax(0,1fr)_300px]',
+      )}
+    >
+      <Button
+        variant="outline"
+        size={panelCollapsed ? 'icon' : 'icon-xs'}
+        className={cn(
+          'absolute top-5 z-30 hidden rounded-full bg-card lg:inline-flex',
+          panelCollapsed ? 'right-4 shadow-md' : 'right-[288px] shadow-sm',
+        )}
+        aria-label={panelCollapsed ? '展开视觉参数面板' : '收起视觉参数面板'}
+        title={panelCollapsed ? '展开视觉参数面板' : '收起视觉参数面板'}
+        aria-expanded={!panelCollapsed}
+        aria-controls="desktop-parameter-panel"
+        onClick={() => setPanelCollapsed((collapsed) => !collapsed)}
+      >
+        {panelCollapsed ? (
+          <PanelRightOpen aria-hidden="true" />
+        ) : (
+          <PanelRightClose aria-hidden="true" />
+        )}
+      </Button>
       <div className="flex h-full min-h-0 min-w-0 flex-col">
         <div
           className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6"
@@ -149,7 +183,10 @@ export default function DesignStudio() {
           {message}
         </div>
       </div>
-      <div className="hidden min-h-0 border-l lg:block">
+      <div
+        id="desktop-parameter-panel"
+        className={cn('hidden min-h-0 border-l', !panelCollapsed && 'lg:block')}
+      >
         <ParameterPanel componentId={component.id} />
       </div>
     </div>

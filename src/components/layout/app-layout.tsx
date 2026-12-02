@@ -6,6 +6,8 @@ import {
   Menu,
   Moon,
   Palette,
+  PanelLeftClose,
+  PanelLeftOpen,
   Sun,
 } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -36,36 +38,51 @@ import { isPresetId, presets } from '@/styles/configurable/presets'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
-function ComponentMenu({ onNavigate }: { onNavigate?: () => void }) {
+function ComponentMenu({
+  onNavigate,
+  collapsed = false,
+}: {
+  onNavigate?: () => void
+  collapsed?: boolean
+}) {
   const { pathname } = useLocation()
   return (
-    <nav aria-label="组件列表" className="space-y-1 p-3">
+    <nav
+      aria-label="组件列表"
+      className={cn('space-y-1', collapsed ? 'p-2' : 'p-3')}
+    >
       {componentCatalog.map(({ id, label, icon: Icon }) => (
         <Button
           render={<NavLink to={`/components/${id}`} onClick={onNavigate} />}
           nativeButton={false}
           key={id}
           variant="ghost"
+          title={collapsed ? label : undefined}
           className={cn(
             'min-h-11 h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5',
+            collapsed && 'justify-center px-0',
             pathname === `/components/${id}`
               ? 'bg-accent text-accent-foreground'
               : 'text-muted-foreground',
           )}
         >
           <Icon className="size-4 shrink-0" aria-hidden="true" />
-          <span>{label}</span>
+          <span className={collapsed ? 'sr-only' : undefined}>{label}</span>
         </Button>
       ))}
     </nav>
   )
 }
 
-function ShadcnPresetLink() {
+function ShadcnPresetLink({ collapsed = false }: { collapsed?: boolean }) {
   return (
     <Button
       variant="ghost"
-      className="w-full justify-start text-muted-foreground"
+      className={cn(
+        'w-full justify-start text-muted-foreground',
+        collapsed && 'justify-center px-0',
+      )}
+      title={collapsed ? 'shadcn 预设（新标签页打开）' : undefined}
       nativeButton={false}
       render={
         <a
@@ -76,7 +93,7 @@ function ShadcnPresetLink() {
       }
     >
       <Palette aria-hidden="true" />
-      shadcn 预设
+      <span className={collapsed ? 'sr-only' : undefined}>shadcn 预设</span>
       <span className="sr-only">（新标签页打开）</span>
     </Button>
   )
@@ -87,6 +104,7 @@ export function AppLayout() {
   const { config, baseline, preset, switchPreset, dirty } = useDesignSystem()
   const { theme, setTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
   const component = findComponent(pathname.split('/')[2])
@@ -123,23 +141,65 @@ export function AppLayout() {
       >
         跳到主要内容
       </a>
-      <aside className="hidden h-full w-56 shrink-0 flex-col border-r bg-card lg:flex">
+      <aside
+        id="desktop-sidebar"
+        aria-label="主导航"
+        className={cn(
+          'relative hidden h-full shrink-0 flex-col border-r bg-card lg:flex',
+          sidebarCollapsed ? 'w-16' : 'w-56',
+        )}
+      >
+        <Button
+          variant="outline"
+          size="icon-xs"
+          className="absolute top-20 -right-3 z-30 rounded-full bg-card shadow-sm"
+          aria-label={sidebarCollapsed ? '展开左侧菜单' : '收起左侧菜单'}
+          title={sidebarCollapsed ? '展开左侧菜单' : '收起左侧菜单'}
+          aria-expanded={!sidebarCollapsed}
+          aria-controls="desktop-sidebar"
+          onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+        >
+          {sidebarCollapsed ? (
+            <PanelLeftOpen aria-hidden="true" />
+          ) : (
+            <PanelLeftClose aria-hidden="true" />
+          )}
+        </Button>
         <Link
           to="/"
           aria-label="UIUX 组件工作台"
-          className="flex h-16 shrink-0 items-center gap-3 border-b px-5"
+          className={cn(
+            'flex h-16 shrink-0 items-center gap-3 border-b',
+            sidebarCollapsed ? 'justify-center px-2' : 'px-5',
+          )}
         >
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Box className="size-4" aria-hidden="true" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">
+          <span
+            className={cn(
+              'text-lg font-semibold tracking-tight',
+              sidebarCollapsed && 'sr-only',
+            )}
+          >
             uiux<span className="text-primary">.</span>
           </span>
-          <span className="ml-auto font-mono text-[10px] tracking-widest text-muted-foreground">
+          <span
+            className={cn(
+              'ml-auto font-mono text-[10px] tracking-widest text-muted-foreground',
+              sidebarCollapsed && 'hidden',
+            )}
+          >
             STUDIO
           </span>
         </Link>
-        <div className="flex items-center justify-between px-6 pt-6 pb-2">
+        <div
+          className={cn(
+            'flex items-center justify-between px-6 pt-6 pb-2',
+            sidebarCollapsed &&
+              'invisible h-12 shrink-0 overflow-hidden px-0 py-0',
+          )}
+        >
           <span className="text-xs font-medium text-muted-foreground">
             组件列表
           </span>
@@ -148,20 +208,26 @@ export function AppLayout() {
           </span>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <ComponentMenu />
+          <ComponentMenu collapsed={sidebarCollapsed} />
         </div>
-        <div className="border-t p-4">
+        <div className={cn('border-t', sidebarCollapsed ? 'p-2' : 'p-4')}>
           <Button
             variant="ghost"
             render={<Link to="/specifications" />}
             nativeButton={false}
-            className="w-full justify-start text-muted-foreground"
+            className={cn(
+              'w-full justify-start text-muted-foreground',
+              sidebarCollapsed && 'justify-center px-0',
+            )}
+            title={sidebarCollapsed ? '查看规范文档' : undefined}
           >
             <BookOpen aria-hidden="true" />
-            查看规范文档
+            <span className={sidebarCollapsed ? 'sr-only' : undefined}>
+              查看规范文档
+            </span>
           </Button>
           <div className="mt-2">
-            <ShadcnPresetLink />
+            <ShadcnPresetLink collapsed={sidebarCollapsed} />
           </div>
         </div>
       </aside>
