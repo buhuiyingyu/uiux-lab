@@ -9,6 +9,7 @@ import { DrawerPreview } from '@/design-system/components/drawer/examples'
 import { CardListPreview } from '@/design-system/components/card-list/examples'
 import { AgentInputPreview } from '@/design-system/components/agent-input/examples'
 import { TablePreview } from '@/design-system/components/table/examples'
+import { TabsPreview } from '@/design-system/components/tabs/examples'
 
 const previews: Record<ComponentId, ComponentType<PreviewProps>> = {
   button: ButtonsPreview,
@@ -19,12 +20,14 @@ const previews: Record<ComponentId, ComponentType<PreviewProps>> = {
   'card-list': CardListPreview,
   'agent-input': AgentInputPreview,
   table: TablePreview,
+  tabs: TabsPreview,
 }
 
 export function PreviewContent({
   componentId,
   config,
+  staticPreview,
 }: PreviewProps & { componentId: ComponentId }) {
   const Component = previews[componentId]
-  return <Component config={config} />
+  return <Component config={config} staticPreview={staticPreview} />
 }

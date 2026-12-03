@@ -95,6 +95,28 @@ test('all presets share a white default background without changing button color
   }
 })
 
+test('tabs parameters migrate old schemes and preserve inheritance in CSS exports', () => {
+  const config = defaultConfig()
+  assert.equal(resolvedValue(config, 'tabs-hover-color'), '#000000')
+  const previous = structuredClone(config)
+  for (const key of Object.keys(previous.values)) {
+    if (key.startsWith('tabs-')) delete previous.values[key]
+  }
+  assert.deepEqual(parseConfig(previous), config)
+  config.values['control-default'] = 40
+  config.values.radius = 12
+  assert.equal(resolvedValue(config, 'tabs-height'), 40)
+  assert.equal(resolvedValue(config, 'tabs-radius'), 12)
+  config.values['tabs-active-color'] = '#6655cc'
+  config.values['tabs-hover-color'] = '#cc3355'
+  config.values['tabs-height'] = 36
+  const css = cssVariables(parseConfig(config))
+  assert.equal(css['--tabs-height'], '36px')
+  assert.equal(css['--tabs-radius'], 'var(--radius)')
+  assert.equal(css['--tabs-active-color'], '#6655cc')
+  assert.equal(css['--tabs-hover-color'], '#cc3355')
+})
+
 test('invalid imports are rejected without modifying defaults', () => {
   for (const input of [null, [], {}, { version: 2, values: {} }])
     assert.throws(() => parseConfig(input))

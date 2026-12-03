@@ -10,6 +10,7 @@ import { tokens as drawer } from '../components/drawer/tokens.ts'
 import { tokens as card_list } from '../components/card-list/tokens.ts'
 import { tokens as agent_input } from '../components/agent-input/tokens.ts'
 import { tokens as table } from '../components/table/tokens.ts'
+import { tokens as tabs } from '../components/tabs/tokens.ts'
 export { reference }
 export const groups = [
   {
@@ -147,4 +148,5 @@ export const definitions: TokenDefinition[] = [
   ...card_list,
   ...agent_input,
   ...table,
+  ...tabs,
 ]

@@ -2,7 +2,7 @@ import {
   createThemeSnapshot,
   parseThemeFile,
 } from '@/design-system/foundations/theme-snapshot'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   IconChevronDown,
   IconDownload,
@@ -47,6 +47,7 @@ export function SchemeActions() {
     useDesignSystem()
   const fileInput = useRef<HTMLInputElement>(null)
   const importSequence = useRef(0)
+  const [exportingHtml, setExportingHtml] = useState(false)
   const scheme = presets.find((item) => item.id === preset)!
   async function importFile(file?: File) {
     const sequence = ++importSequence.current
@@ -118,6 +119,32 @@ export function SchemeActions() {
             <IconChevronDown aria-hidden="true" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              disabled={exportingHtml}
+              onClick={async () => {
+                if (exportingHtml) return
+                setExportingHtml(true)
+                try {
+                  const { exportSchemeHtml } = await import('./export-html')
+                  download(
+                    `uiux-${preset}-all-components.html`,
+                    await exportSchemeHtml(config, scheme.label),
+                    'text/html;charset=utf-8',
+                  )
+                  announce(
+                    `已导出「${scheme.label}」的全部组件 HTML，可离线查看完整静态预览。`,
+                  )
+                } catch (error) {
+                  announce(
+                    `HTML 导出失败。${error instanceof Error ? error.message : '请重试。'}`,
+                  )
+                } finally {
+                  setExportingHtml(false)
+                }
+              }}
+            >
+              {exportingHtml ? '正在生成完整 HTML…' : '导出全部组件 HTML'}
+            </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
                 download(

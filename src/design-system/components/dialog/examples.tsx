@@ -14,8 +14,11 @@ import {
   DialogTrigger,
 } from '@/design-system/components/dialog/dialog'
 import { Feedback } from '@/design-system/examples/feedback'
+import type { PreviewProps } from '@/design-system/examples/types'
 
-export function DialogPreview() {
+export function DialogPreview({
+  staticPreview = false,
+}: Pick<PreviewProps, 'staticPreview'> = {}) {
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState(
     '打开弹窗查看尺寸、圆角、阴影与表单样式。',
@@ -31,14 +34,32 @@ export function DialogPreview() {
         让一个简短任务，在独立的弹窗中完成。
       </p>
       <Dialog
-        open={open}
+        open={staticPreview || open}
+        modal={!staticPreview}
         onOpenChange={(next) => {
           setOpen(next)
           setError('')
         }}
       >
         <DialogTrigger render={<Button />}>打开弹窗</DialogTrigger>
-        <DialogContent>
+        <DialogContent
+          initialFocus={staticPreview ? false : undefined}
+          finalFocus={staticPreview ? false : undefined}
+          style={
+            staticPreview
+              ? {
+                  position: 'relative',
+                  inset: 'auto',
+                  translate: 'none',
+                  transform: 'none',
+                  maxHeight: 'none',
+                  maxWidth: '100%',
+                  margin: '24px auto',
+                  animation: 'none',
+                }
+              : undefined
+          }
+        >
           <DialogHeader>
             <DialogTitle>创建创意空间</DialogTitle>
             <DialogDescription>

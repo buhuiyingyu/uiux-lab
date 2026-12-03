@@ -11,6 +11,7 @@ import css9 from '../components/input/styles.css?raw'
 import css10 from '../components/label/styles.css?raw'
 import css11 from '../components/sidebar/styles.css?raw'
 import css12 from '../components/table/styles.css?raw'
+import css13 from '../components/tabs/styles.css?raw'
 
 export const styleBindings = [
   css0,
@@ -26,4 +27,5 @@ export const styleBindings = [
   css10,
   css11,
   css12,
+  css13,
 ].join('\n')

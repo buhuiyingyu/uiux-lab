@@ -8,6 +8,7 @@ import {
   IconLayoutSidebar,
   IconLayoutSidebarRight,
   IconTable,
+  IconLayoutNavbar,
 } from '@tabler/icons-react'
 import { definitions } from '@/design-system/foundations/config'
 
@@ -60,6 +61,12 @@ const menu = [
     label: 'Table',
     icon: IconTable,
     tokens: ['table-', 'button-', 'input-'],
+  },
+  {
+    id: 'tabs',
+    label: 'Tab 页签',
+    icon: IconLayoutNavbar,
+    tokens: ['tabs-'],
   },
 ] as const
 

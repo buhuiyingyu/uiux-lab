@@ -1,9 +1,18 @@
 {
   "id": "tabs",
   "name": "页签",
-  "description": "在同一上下文内切换内容区域。",
+  "description": "下划线、分段、胶囊和浏览器页签，支持键盘导航、横向滚动和内容切换。",
   "kind": "primitive",
-  "keywords": ["页签", "tabs"],
+  "keywords": [
+    "页签",
+    "tabs",
+    "tab",
+    "下划线",
+    "分段",
+    "胶囊",
+    "浏览器",
+    "多页面"
+  ],
   "entry": "tabs.tsx",
   "exports": [
     "Tabs",
@@ -13,8 +22,8 @@
     "tabsListVariants"
   ],
   "dependencies": [],
-  "styles": [],
-  "tokens": null,
+  "styles": ["styles.css"],
+  "tokens": "tokens.ts",
   "docs": "README.md",
   "examples": "examples.tsx"
 }

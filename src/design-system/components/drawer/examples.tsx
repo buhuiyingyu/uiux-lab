@@ -14,8 +14,11 @@ import {
   SheetTrigger,
 } from '@/design-system/components/drawer/drawer'
 import { Feedback } from '@/design-system/examples/feedback'
+import type { PreviewProps } from '@/design-system/examples/types'
 
-export function DrawerPreview() {
+export function DrawerPreview({
+  staticPreview = false,
+}: Pick<PreviewProps, 'staticPreview'> = {}) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('设计系统工作台')
   const [message, setMessage] = useState(
@@ -30,9 +33,30 @@ export function DrawerPreview() {
       <p className="preview-copy preview-muted">
         保留上下文，在侧边查看并编辑项目资料。
       </p>
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet
+        open={staticPreview || open}
+        modal={!staticPreview}
+        onOpenChange={setOpen}
+      >
         <SheetTrigger render={<Button />}>打开抽屉</SheetTrigger>
-        <SheetContent>
+        <SheetContent
+          initialFocus={staticPreview ? false : undefined}
+          finalFocus={staticPreview ? false : undefined}
+          style={
+            staticPreview
+              ? {
+                  position: 'relative',
+                  inset: 'auto',
+                  translate: 'none',
+                  transform: 'none',
+                  height: 560,
+                  maxWidth: '100%',
+                  margin: '24px 0 0 auto',
+                  transition: 'none',
+                }
+              : undefined
+          }
+        >
           <SheetHeader>
             <SheetTitle>项目详情</SheetTitle>
             <SheetDescription>
