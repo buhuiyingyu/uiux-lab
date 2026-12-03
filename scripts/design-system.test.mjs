@@ -97,24 +97,38 @@ test('all presets share a white default background without changing button color
 
 test('tabs parameters migrate old schemes and preserve inheritance in CSS exports', () => {
   const config = defaultConfig()
-  assert.equal(resolvedValue(config, 'tabs-hover-color'), '#000000')
+  assert.equal(cssVariables(config)['--tabs-text-color'], undefined)
+  assert.equal(cssVariables(config)['--tabs-hover-color'], 'var(--foreground)')
   const previous = structuredClone(config)
   for (const key of Object.keys(previous.values)) {
     if (key.startsWith('tabs-')) delete previous.values[key]
   }
   assert.deepEqual(parseConfig(previous), config)
+  for (const legacyHover of [null, '#18181b', '#cc3355']) {
+    const legacy = structuredClone(config)
+    legacy.values['tabs-text-color'] = '#667788'
+    legacy.values['tabs-hover-color'] = legacyHover
+    assert.deepEqual(parseConfig(legacy), config)
+  }
+  assert.throws(() =>
+    parseConfig({
+      ...config,
+      values: { ...config.values, 'tabs-hover-color': 'red' },
+    }),
+  )
   config.values['control-default'] = 40
   config.values.radius = 12
   assert.equal(resolvedValue(config, 'tabs-height'), 40)
   assert.equal(resolvedValue(config, 'tabs-radius'), 12)
   config.values['tabs-active-color'] = '#6655cc'
-  config.values['tabs-hover-color'] = '#cc3355'
+  config.values['tabs-hover-color'] = 'var(--primary)'
   config.values['tabs-height'] = 36
   const css = cssVariables(parseConfig(config))
   assert.equal(css['--tabs-height'], '36px')
   assert.equal(css['--tabs-radius'], 'var(--radius)')
   assert.equal(css['--tabs-active-color'], '#6655cc')
-  assert.equal(css['--tabs-hover-color'], '#cc3355')
+  assert.equal(css['--tabs-hover-color'], 'var(--primary)')
+  assert.equal(css['--tabs-text-color'], undefined)
 })
 
 test('invalid imports are rejected without modifying defaults', () => {

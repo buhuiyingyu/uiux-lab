@@ -4,7 +4,8 @@ export { definitions, groups, reference } from './tokens.ts'
 export type { DesignConfig, TokenDefinition, TokenValue } from './types'
 const original = reference.tokens as Record<string, string>
 // 已统一为公共样式的旧参数仅在读取旧方案时忽略，不再保存或导出。
-const retiredCardParameters = [
+const retiredParameters = [
+  'tabs-text-color',
   'list-selected-border-color',
   'list-selected-border-width',
   'list-description-display',
@@ -40,7 +41,7 @@ export function parseConfig(input: unknown): DesignConfig {
   if (
     Object.keys(values).some(
       (key) =>
-        !retiredCardParameters.includes(key) &&
+        !retiredParameters.includes(key) &&
         !definitions.some((item) => item.id === key),
     )
   )
@@ -55,6 +56,13 @@ export function parseConfig(input: unknown): DesignConfig {
         : values[item.id]
     // 旧版图文间距为 null（继承内边距），迁移为新的紧凑默认值。
     if (item.id === 'list-image-text-gap' && value === null) continue
+    // 旧版自由颜色统一迁移到主要文字颜色，保留其他方案参数。
+    if (
+      item.id === 'tabs-hover-color' &&
+      (value === null ||
+        (typeof value === 'string' && /^#[\da-f]{6}$/i.test(value)))
+    )
+      continue
     const valid =
       value === null
         ? !!item.inherit

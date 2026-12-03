@@ -6,10 +6,14 @@ export const tokens: TokenDefinition[] = [
     label: '未选中页签悬停文字色',
     group: 'component',
     layer: '组件',
-    kind: 'color',
-    default: '#000000',
+    kind: 'select',
+    default: 'var(--foreground)',
+    options: [
+      { value: 'var(--foreground)', label: '主要文字颜色' },
+      { value: 'var(--primary)', label: '主题色' },
+    ],
     optionalImport: true,
-    source: '四种页签未选中且可用时的悬停文字色，默认黑色',
+    source: '四种页签未选中且可用时的悬停文字色，跟随所选颜色角色',
   },
   {
     id: 'tabs-height',

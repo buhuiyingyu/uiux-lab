@@ -32,7 +32,7 @@
 }
 
 [data-slot='tabs-trigger']:hover:not([data-active]):not([data-disabled]) {
-  color: var(--tabs-hover-color, #000000);
+  color: var(--tabs-hover-color, var(--foreground));
 }
 
 [data-slot='tabs-trigger'][data-active] {
