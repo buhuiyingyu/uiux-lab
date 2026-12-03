@@ -32,15 +32,7 @@ import { useDesignSystem } from '../context'
 import { presets } from '@/design-system/foundations/presets'
 import { exportCss } from '@/design-system/foundations/config'
 import { styleBindings as bindings } from '@/design-system/foundations/style-bindings'
-
-function download(filename: string, contents: string, type: string) {
-  const url = URL.createObjectURL(new Blob([contents], { type }))
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = filename
-  anchor.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+import { download } from './download'
 
 export function SchemeActions() {
   const { config, preset, replaceConfig, reset, save, announce } =

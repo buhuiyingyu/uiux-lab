@@ -15,9 +15,17 @@ pnpm format:check
 pnpm build
 ```
 
-工作台：`http://localhost:5173/uiux-lab/#/components/button-group`。
-项目管理 Demo：`http://localhost:5173/uiux-lab/#/demos/project-management`。
-`/` 和 `/components` 跳转按钮组；`/specifications` 是规范页，`/overview` 是工程概览；未知路径展示 404。路由使用 Hash 模式，可直接刷新子页面。
+首页：`http://localhost:5173/uiux-lab/`。
+工作台：`http://localhost:5173/uiux-lab/#/components/button`。
+`/` 是视觉首页，切换方案后加载对应的独立 HTML；`/components` 进入按钮工作台；`/specifications` 是规范页；未知路径展示 404。路由使用 Hash 模式，可直接刷新子页面。
+
+首页展示平台默认、自然青绿、极简黑白三套方案，提供配色、字体、尺寸及组件示例。点击“修改颜色与字体”，选择字体方案，调整标题、正文、控件、辅助和小字字号，以及行高、字重；配色可通过取色器或 6 位 HEX 输入修改。色板、字体样张、参数文字和组件同步更新，JSON、CSS 与 HTML 下载包含当前调整。首页与工作台共用配置，各方案保留自己的配色，字体与字号三套共用，点击“保存方案”后刷新可恢复。
+
+首页可下载当前 JSON 配置（可导回工作台）、CSS 主题（搭配组件源码使用）及离线 HTML；“独立打开”也包含当前调整。底层模板位于 `public/visual-previews/{muse,forest,mono}.html`，这些磁盘文件仍是内置基线，首页加载后应用当前配置。字体和尺寸三套共用，不嵌入外部字体文件。
+
+修改内置方案或预览模板后运行 `pnpm previews:build`，从工作台同一份配置重新生成 HTML；构建会自动生成，`pnpm previews:check` 检查文件是否与配置一致。不要直接编辑生成的 HTML。
+
+HTML 预览随内容与窗口宽度自动调整高度，首页由主内容区统一滚动。可在首页加载后执行 `scripts/home.browser-check.js` 中的函数，检查配色、参考链接与嵌套滚动回归。
 
 ## 目录与职责
 
@@ -29,8 +37,7 @@ pnpm build
 | src/design-system/components  | 每个组件独立目录，包含正式实现、示例、说明、元数据及按需存在的样式与参数 |
 | src/design-system/examples    | 演示反馈和预览布局，正式页面不依赖                                       |
 | src/design-system/hooks       | 基础组件内部使用的 Hook                                                  |
-| src/pages                     | 工作台、规范、概览和错误等路由页面                                       |
-| src/demos/project-management  | 产品 Demo、数据接口边界与独立模拟数据                                    |
+| src/pages                     | 首页、工作台、规范和错误等路由页面                                       |
 | src/styles                    | 配置台自身皮肤与样式入口                                                 |
 | src/lib                       | 配置台主题上下文与通用工具                                               |
 | references                    | 已提取的原始规范数据及来源                                               |
@@ -54,10 +61,10 @@ pnpm build
 ## 产品与前端使用
 
 1. 产品在工作台确认视觉，导出主题快照并保存在 themes；快照记录组件库版本。
-2. 产品通过 skill 选择组件并组合 Demo，模拟数据只放在 Demo 中。项目管理示例包含搜索、排序、空状态、创建成功与失败流程。
+2. 产品通过 skill 选择组件并组合 Demo，模拟数据只放在 Demo 中。
 3. 前端使用同一组件版本与主题快照，将数据和事件接到真实接口。
 
-详见 [组件库接入](src/design-system/README.md)、[项目管理 Demo](src/demos/project-management/README.md) 和 [主题快照](themes/README.md)。
+详见 [组件库接入](src/design-system/README.md) 和 [主题快照](themes/README.md)。
 
 ## Skill 与资产获取
 
@@ -102,5 +109,3 @@ node scripts/extract-reference.mjs "C:/path/to/uiux-visual-system.html"
 ## 复用验收
 
 `pnpm test:consumer` 从资产依赖闭包复制到被 Git 忽略的 .tmp/consumer，独立构建并做严格类型检查，禁止退回原工程源码。CI 同样执行。样例包含两个主题、多个输入实例、卡片和浮层。
-
-`scripts/demo.browser-check.js` 可在隔离浏览器的项目管理 Demo 页作为函数执行，覆盖创建、失败保留输入、空状态、排序、取消与焦点恢复；它会添加临时演示数据，刷新即可还原。

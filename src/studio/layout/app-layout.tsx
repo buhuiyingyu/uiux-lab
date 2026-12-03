@@ -4,6 +4,7 @@ import {
   IconBox,
   IconChevronLeft,
   IconChevronRight,
+  IconHome,
   IconMenu2,
   IconMoon,
   IconPalette,
@@ -50,6 +51,22 @@ function ComponentMenu({
       aria-label="组件列表"
       className={cn('space-y-1', collapsed ? 'p-2' : 'p-3')}
     >
+      <Button
+        render={<NavLink to="/" end onClick={onNavigate} />}
+        nativeButton={false}
+        variant="ghost"
+        title={collapsed ? '首页' : undefined}
+        className={cn(
+          'min-h-11 h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5',
+          collapsed && 'justify-center px-0',
+          pathname === '/'
+            ? 'bg-accent text-accent-foreground'
+            : 'text-muted-foreground',
+        )}
+      >
+        <IconHome className="size-4 shrink-0" aria-hidden="true" />
+        <span className={collapsed ? 'sr-only' : undefined}>首页</span>
+      </Button>
       {componentCatalog.map(({ id, label, icon: Icon }) => (
         <Button
           render={<NavLink to={`/components/${id}`} onClick={onNavigate} />}
@@ -109,10 +126,10 @@ export function AppLayout() {
   const component = findComponent(pathname.split('/')[2])
   const title =
     component?.label ??
-    (pathname === '/specifications'
-      ? '规范文档'
-      : pathname === '/overview'
-        ? '工程概览'
+    (pathname === '/'
+      ? '首页'
+      : pathname === '/specifications'
+        ? '规范文档'
         : '组件工作台')
   const studio = pathname.startsWith('/components/')
   const modified = component
@@ -129,7 +146,7 @@ export function AppLayout() {
     }
   }, [pathname, title])
   return (
-    <div className="flex h-svh min-h-0 overflow-hidden bg-background">
+    <div className="relative flex h-svh min-h-0 overflow-hidden bg-background">
       <a
         href="#main-content"
         onClick={(event) => {
@@ -166,7 +183,7 @@ export function AppLayout() {
         </Button>
         <Link
           to="/"
-          aria-label="UIUX 组件工作台"
+          aria-label="UIUX 首页"
           className={cn(
             'flex h-16 shrink-0 items-center gap-3 border-b',
             sidebarCollapsed ? 'justify-center px-2' : 'px-5',
@@ -211,21 +228,6 @@ export function AppLayout() {
               查看规范文档
             </span>
           </Button>
-          <Button
-            variant="ghost"
-            nativeButton={false}
-            render={<Link to="/demos/project-management" />}
-            className={cn(
-              'mt-2 w-full justify-start text-muted-foreground',
-              sidebarCollapsed && 'justify-center px-0',
-            )}
-            title={sidebarCollapsed ? '项目管理 Demo' : undefined}
-          >
-            <IconBox aria-hidden="true" />
-            <span className={sidebarCollapsed ? 'sr-only' : undefined}>
-              项目管理 Demo
-            </span>
-          </Button>
           <div className="mt-2">
             <ShadcnPresetLink collapsed={sidebarCollapsed} />
           </div>
@@ -265,19 +267,6 @@ export function AppLayout() {
                   className="mx-4"
                 >
                   规范文档
-                </Button>
-                <Button
-                  variant="ghost"
-                  nativeButton={false}
-                  render={
-                    <Link
-                      to="/demos/project-management"
-                      onClick={() => setMenuOpen(false)}
-                    />
-                  }
-                  className="mx-4"
-                >
-                  项目管理 Demo
                 </Button>
                 <div className="px-4">
                   <ShadcnPresetLink />
@@ -354,7 +343,7 @@ export function AppLayout() {
           ref={mainRef}
           tabIndex={-1}
           className={cn(
-            'min-h-0 min-w-0 flex-1 outline-none',
+            'relative min-h-0 min-w-0 flex-1 outline-none',
             studio ? 'overflow-hidden' : 'overflow-y-auto p-5 lg:p-8',
           )}
         >

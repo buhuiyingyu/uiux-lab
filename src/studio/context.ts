@@ -6,6 +6,7 @@ import type {
 import type { PresetId } from '@/design-system/foundations/presets'
 export const DesignSystemContext = createContext<{
   config: DesignConfig
+  schemes: Record<PresetId, DesignConfig>
   preset: PresetId
   baseline: DesignConfig
   switchPreset: (id: PresetId) => void

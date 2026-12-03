@@ -26,7 +26,11 @@ import {
   type TokenDefinition,
 } from '@/design-system/foundations/config'
 
-function ParameterField({ definition: item }: { definition: TokenDefinition }) {
+export function ParameterField({
+  definition: item,
+}: {
+  definition: TokenDefinition
+}) {
   const { config, baseline, setValue, announce } = useDesignSystem()
   const value = resolvedValue(config, item.id)
   const [draft, setDraft] = useState<{
@@ -192,7 +196,9 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
     'cards',
     'component',
   ])
-  const relevant = componentDefinitions(componentId)
+  const relevant = componentDefinitions(componentId).filter(
+    (item) => item.group !== 'color' && item.group !== 'type',
+  )
   const panelGroups =
     componentId === 'sidebar'
       ? [
@@ -308,11 +314,11 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
       </Accordion>
       {!shownGroups.length && (
         <p role="status" className="p-6 text-sm text-muted-foreground">
-          没有匹配的参数，试试「圆角」或「primary」。
+          没有匹配的参数，试试「圆角」或「高度」。
         </p>
       )}
       <p className="border-t px-5 py-4 text-xs leading-5 text-muted-foreground">
-        配色按方案保存，其他参数全局共用，切换方案时保持一致。参数仅影响预览。
+        品牌配色、字体与字号统一在首页调整；组件颜色覆盖按方案保存，其他参数全局共用。
       </p>
     </aside>
   )

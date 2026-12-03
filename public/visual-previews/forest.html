@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="自然青绿的配色、字体、尺寸规范与组件静态视觉示例。"
+    />
+    <title>自然青绿 · UIUX 视觉规范</title>
+    <style>
+      :root {
+        --brand-50: #f0f1ff;
+        --brand-100: #e5e7ff;
+        --brand-200: #cdd1ff;
+        --brand-300: #a9aeff;
+        --brand-400: #858cff;
+        --brand-500: #666ffa;
+        --brand-600: #216b50;
+        --brand-700: #18523d;
+        --brand-800: #103e2d;
+        --brand-900: #282e87;
+        --background: #ffffff;
+        --foreground: #1b3025;
+        --card: #ffffff;
+        --card-foreground: var(--foreground);
+        --popover: var(--card);
+        --popover-foreground: var(--foreground);
+        --primary: var(--brand-600);
+        --primary-foreground: #ffffff;
+        --primary-hover: var(--brand-700);
+        --primary-active: var(--brand-800);
+        --secondary: color-mix(in srgb, var(--foreground) 5%, white);
+        --secondary-foreground: var(--foreground);
+        --muted: #f4f4f5;
+        --muted-foreground: #5f7368;
+        --accent: color-mix(in srgb, var(--primary) 8%, white);
+        --accent-foreground: var(--primary-hover);
+        --border: #d5e3da;
+        --input: #789586;
+        --ring: var(--primary);
+        --destructive: #f53f3f;
+        --destructive-soft: #fff0f1;
+        --success: #00b42a;
+        --success-soft: #edf9f1;
+        --warning: #f77234;
+        --warning-soft: #fff7e6;
+        --disabled: #ededf1;
+        --disabled-foreground: #92929f;
+        --font-sans:
+          'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+        --font-weight-regular: 400;
+        --font-weight-medium: 500;
+        --font-weight-semibold: 600;
+        --text-display: 48px;
+        --leading-display: 56px;
+        --text-heading-1: 32px;
+        --leading-heading-1: 40px;
+        --text-heading-2: 24px;
+        --leading-heading-2: 32px;
+        --text-heading-3: 20px;
+        --leading-heading-3: 28px;
+        --text-body: 16px;
+        --leading-body: 26px;
+        --text-ui: 14px;
+        --leading-ui: 22px;
+        --text-caption: 12px;
+        --leading-caption: 18px;
+        --radius: 6px;
+        --radius-sm: var(--radius);
+        --radius-md: var(--radius);
+        --radius-lg: var(--radius);
+        --radius-xl: var(--radius);
+        --radius-panel: 18px;
+        --space-1: 4px;
+        --space-2: 6px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-6: 16px;
+        --space-8: 32px;
+        --space-12: 48px;
+        --space-16: 64px;
+        --control-compact: 32px;
+        --control-default: 32px;
+        --control-touch: 44px;
+        --shadow-xs: 0 1px 2px rgb(24 24 27 / 5%);
+        --shadow-sm: 0 2px 6px rgb(24 24 27 / 4%), 0 1px 2px rgb(24 24 27 / 3%);
+        --shadow-md:
+          0 8px 24px -8px rgb(24 24 27 / 12%), 0 2px 6px rgb(24 24 27 / 4%);
+        --shadow-lg:
+          0 20px 48px -12px rgb(24 24 27 / 18%), 0 4px 12px rgb(24 24 27 / 5%);
+        --duration-fast: 120ms;
+        --duration-base: 180ms;
+        --duration-slow: 240ms;
+        --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --layout-max-width: 1200px;
+        --layout-sidebar-width: 240px;
+        --layout-sidebar-collapsed: 64px;
+        --layout-page-padding: 40px;
+        --layout-mobile-padding: 24px;
+        --focus-width: 2px;
+        --focus-offset: 3px;
+        --icon-small: 14px;
+        --icon-control: 16px;
+        --icon-navigation: 18px;
+        --icon-large: 24px;
+        --overlay-scrim: rgb(24 24 35 / 32%);
+        --z-business-overlay: 10000;
+        --text-small: 10px;
+        --button-height: var(--control-default);
+        --button-radius: var(--radius);
+        --button-padding-x: calc(var(--space-2) + 4px);
+        --input-height: var(--control-default);
+        --input-radius: var(--radius);
+        --card-padding: var(--space-6);
+        --card-radius: var(--radius);
+        --card-shadow: none;
+        --dialog-radius: var(--radius);
+        --dialog-width: 480px;
+        --dialog-shadow: var(--shadow-lg);
+        --group-gap: 0px;
+        --sidebar-width: 208px;
+        --menu-row-height: 40px;
+        --sidebar-collapsed-width: 48px;
+        --menu-item-gap: 4px;
+        --menu-indent: 20px;
+        --menu-icon-size: 16px;
+        --menu-foreground: var(--foreground);
+        --menu-hover-background: var(--menu-active-background);
+        --menu-hover-foreground: var(--menu-active-foreground);
+        --menu-active-background: var(--accent);
+        --menu-active-foreground: var(--primary-hover);
+        --menu-disabled-foreground: var(--muted-foreground);
+        --page-padding: 24px;
+        --page-max-width: 1024px;
+        --page-section-gap: 24px;
+        --page-card-gap: 12px;
+        --drawer-width: 400px;
+        --list-image-hover-scale: 1;
+        --list-hover-lift: -4px;
+        --list-check-radius: 50%;
+        --list-gap: 16px;
+        --list-row-gap: var(--list-gap);
+        --list-image-ratio: 16 / 9;
+        --list-columns: 4;
+        --list-image-text-gap: 8px;
+        --composer-height: 140px;
+        --table-row-height: 52px;
+        --tabs-hover-color: var(--foreground);
+        --tabs-height: var(--control-default);
+        --tabs-padding-x: 16px;
+        --tabs-gap: var(--space-2);
+        --tabs-radius: var(--radius);
+        --tabs-indicator-height: 2px;
+        --tabs-active-color: var(--primary);
+        --uiux-sidebar-width: 208px;
+        --uiux-sidebar-collapsed-width: 48px;
+        --sidebar: var(--card);
+        --sidebar-foreground: var(--foreground);
+        --sidebar-accent: var(--accent);
+        --sidebar-accent-foreground: var(--accent-foreground);
+        --sidebar-border: var(--border);
+        --sidebar-ring: var(--ring);
+        --radius-xs: var(--radius);
+        --radius-2xl: var(--radius);
+        --radius-3xl: var(--radius);
+        --radius-4xl: var(--radius);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light;
+        scroll-padding-top: 85px;
+      }
+      body {
+        margin: 0;
+        color: var(--foreground);
+        background: var(--background);
+        font: var(--text-body)/1.7 var(--font-sans);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        line-height: 1.25;
+        letter-spacing: -0.04em;
+      }
+      h2 {
+        font-size: var(--text-heading-2);
+        line-height: 1.4;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--primary);
+      }
+      code,
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      small {
+        font-size: 12px;
+      }
+      .muted {
+        color: var(--muted-foreground);
+      }
+      .shell {
+        width: min(1120px, 100%);
+        margin: auto;
+        padding-inline: 32px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-bottom: 1px solid var(--border);
+        background: var(--background);
+      }
+      .topbar-inner {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-block: 12px;
+      }
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+      .mark {
+        width: 24px;
+        height: 24px;
+        border-radius: var(--radius);
+        background: var(--primary);
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+        color: var(--muted-foreground);
+      }
+      nav a {
+        padding-block: 8px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 28px;
+        align-items: center;
+        padding-block: 40px;
+        border-bottom: 1px solid var(--border);
+      }
+      .eyebrow {
+        color: var(--primary);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        margin-bottom: 12px;
+      }
+      .hero p {
+        max-width: 620px;
+        margin-top: 14px;
+        color: var(--muted-foreground);
+      }
+      .hero-color {
+        width: 140px;
+        height: 140px;
+        border-radius: var(--radius);
+        background: var(--primary);
+        color: var(--primary-foreground);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      section {
+        padding-block: 32px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .section-head p {
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+      .brand-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .swatch {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      .swatch-color {
+        height: 52px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand-grid .swatch-color {
+        height: 76px;
+      }
+      .swatch-copy {
+        padding: 12px;
+        display: grid;
+        gap: 3px;
+      }
+      .swatch-copy strong {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .swatch-copy code {
+        font-size: 13px;
+      }
+      .swatch-copy small {
+        color: var(--muted-foreground);
+        overflow-wrap: anywhere;
+      }
+      .type-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .specimen {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .specimen-title {
+        font-size: var(--text-heading-2);
+        line-height: 1.5;
+        margin: 12px 0;
+      }
+      .specimen-body {
+        font-size: var(--text-body);
+        line-height: var(--leading-body);
+      }
+      .specimen-ui {
+        margin-top: 20px;
+        font-size: var(--text-ui);
+        font-weight: var(--font-weight-medium);
+      }
+      .specimen-caption {
+        margin-top: 14px;
+        font-size: var(--text-caption);
+        line-height: 1.5;
+      }
+      .specimen-small {
+        margin-top: 10px;
+        font-size: var(--text-small);
+        line-height: 1.5;
+      }
+      .font-stack {
+        display: block;
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+      dl {
+        margin: 0;
+      }
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+      dt {
+        color: var(--muted-foreground);
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .metric {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--primary);
+      }
+      .metric span {
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+      .demo {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .demo-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        background: var(--accent);
+      }
+      .demo-body {
+        padding: var(--space-6);
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--foreground);
+      }
+      .status::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--success);
+      }
+      .status.pending::before {
+        background: var(--warning);
+      }
+      .status.review::before {
+        background: var(--primary);
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      th {
+        color: var(--muted-foreground);
+        font-weight: 500;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+      }
+      [data-slot='input'] {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid;
+        font-family: inherit;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: 16px;
+      }
+      [data-slot='button'] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        font-family: inherit;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .button-state {
+        display: grid;
+        gap: 8px;
+        text-align: center;
+      }
+      .button-state small {
+        color: var(--muted-foreground);
+      }
+      .note {
+        margin-top: 16px;
+        color: var(--muted-foreground);
+        font-size: 12px;
+      }
+      footer {
+        padding-block: 24px;
+        color: var(--muted-foreground);
+        font-size: 12px;
+      }
+      /* 公共组件规则：所有页面和视觉方案共用，不由参数面板覆盖。 */
+      :is(
+        :disabled,
+        [aria-disabled='true'],
+        [data-disabled],
+        [aria-busy='true']
+      ) {
+        cursor: not-allowed;
+      }
+
+      /* 原生 disabled 仍阻止操作；接收鼠标命中才能显示禁止光标。 */
+      :disabled {
+        pointer-events: auto;
+      }
+
+      button:disabled {
+        translate: none;
+        text-decoration-line: none;
+      }
+
+      [data-slot='tabs-trigger'] {
+        /* Tab 不使用投影。 */
+        box-shadow: none;
+      }
+
+      /* 全局聚焦不增加边框或外圈，保留控件自身边框。 */
+      :focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
+
+      :where(
+        button,
+        a,
+        input,
+        textarea,
+        select,
+        [role='button'],
+        [role='tab'],
+        [role='combobox']
+      ):focus-visible {
+        background-color: var(--accent);
+      }
+
+      .uiux-theme [data-slot='button'] {
+        height: var(--button-height);
+        min-width: var(--button-height);
+        padding-inline: var(--button-padding-x);
+        padding-block: 0;
+        border-radius: var(--button-radius);
+        font-size: var(--text-ui);
+        font-weight: var(--font-weight-medium);
+        gap: var(--space-2);
+        transition-duration: var(--duration-base);
+        transition-timing-function: var(--ease-out);
+      }
+
+      .uiux-theme [data-slot='button'][data-size='lg'] {
+        height: calc(var(--button-height) + 8px);
+        min-width: calc(var(--button-height) + 8px);
+        padding-inline: calc(var(--button-padding-x) + 4px);
+      }
+
+      .uiux-theme [data-slot='button'][data-size='sm'] {
+        height: calc(var(--button-height) - 4px);
+        min-width: calc(var(--button-height) - 4px);
+        padding-inline: calc(var(--button-padding-x) - 2px);
+      }
+
+      .uiux-theme [data-slot='button'][data-variant='default'] {
+        background: var(--primary);
+        color: var(--primary-foreground);
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='default']:is(
+          :hover,
+          :focus-visible,
+          [data-preview-state='hover'],
+          [data-preview-state='focus']
+        ):not(:disabled) {
+        background: var(--primary-hover);
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='default']:is(
+          :active,
+          [data-preview-state='active']
+        ):not(:disabled) {
+        background: var(--primary-active);
+      }
+
+      .uiux-theme [data-slot='button'][data-variant='outline'] {
+        background: var(--card);
+        color: var(--foreground);
+        border-color: var(--border);
+      }
+
+      .uiux-theme [data-slot='button'][data-variant='secondary'] {
+        background: var(--secondary);
+        color: var(--secondary-foreground);
+      }
+
+      .uiux-theme
+        [data-slot='button']:is(
+          [data-variant='outline'],
+          [data-variant='secondary'],
+          [data-variant='ghost']
+        ):is(
+          :hover,
+          :focus-visible,
+          [data-preview-state='hover'],
+          [data-preview-state='focus']
+        ):not(:disabled) {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+
+      .uiux-theme
+        [data-slot='button']:is(
+          [data-variant='outline'],
+          [data-variant='secondary'],
+          [data-variant='ghost']
+        ):is(:active, [data-preview-state='active']):not(:disabled) {
+        background: color-mix(in oklab, var(--accent), var(--foreground) 10%);
+        color: var(--accent-foreground);
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='destructive']:is(
+          :hover,
+          :focus-visible,
+          [data-preview-state='hover'],
+          [data-preview-state='focus']
+        ):not(:disabled) {
+        background: color-mix(in oklab, var(--destructive) 20%, transparent);
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='destructive']:is(
+          :active,
+          [data-preview-state='active']
+        ):not(:disabled) {
+        background: color-mix(in oklab, var(--destructive) 30%, transparent);
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='link']:is(
+          :hover,
+          :focus-visible,
+          [data-preview-state='hover'],
+          [data-preview-state='focus']
+        ):not(:disabled) {
+        text-decoration-line: underline;
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='link']:is(
+          :active,
+          [data-preview-state='active']
+        ):not(:disabled) {
+        color: var(--primary-active);
+        text-decoration-line: underline;
+      }
+
+      .uiux-theme [data-slot='button']:disabled {
+        background: var(--disabled);
+        color: var(--disabled-foreground);
+        opacity: 1;
+      }
+
+      .uiux-theme [data-slot='button'] svg {
+        width: var(--icon-control);
+        height: var(--icon-control);
+      }
+
+      .uiux-theme [data-slot='input'] {
+        height: var(--input-height);
+        border-radius: var(--input-radius);
+        padding-inline: var(--space-3);
+        font-size: var(--text-ui);
+        color: var(--foreground);
+        background: var(--card);
+        border-color: var(--input);
+        transition-duration: var(--duration-base);
+      }
+
+      .uiux-theme [data-slot='input'][data-size='sm'] {
+        height: calc(var(--input-height) - 4px);
+      }
+
+      .uiux-theme [data-slot='input'][data-size='lg'] {
+        height: calc(var(--input-height) + 8px);
+      }
+
+      .uiux-theme [data-slot='input'][aria-invalid='true'] {
+        border-color: var(--destructive);
+      }
+
+      .uiux-theme [data-slot='input']:focus-visible {
+        background: var(--accent);
+      }
+
+      .uiux-theme [data-slot='input']:disabled {
+        background: var(--disabled);
+        color: var(--disabled-foreground);
+        opacity: 1;
+      }
+
+      @media (max-width: 480px) {
+        .uiux-theme [data-slot='input'] {
+          font-size: max(16px, var(--text-ui));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          padding-inline: 20px;
+        }
+        .hero {
+          padding-block: 28px;
+          gap: 16px;
+        }
+        .hero-color {
+          width: 100px;
+          height: 110px;
+          padding: 12px;
+          font-size: 12px;
+        }
+        .swatch-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .type-grid,
+        .demo-body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 420px) {
+        .shell {
+          padding-inline: 16px;
+        }
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-color {
+          width: 100%;
+          height: 64px;
+          flex-direction: row;
+          align-items: center;
+        }
+        .brand-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .brand-grid .swatch {
+          display: grid;
+          grid-template-columns: 80px minmax(0, 1fr);
+        }
+        .brand-grid .swatch-color {
+          height: 100%;
+          border-bottom: 0;
+        }
+        .topbar-inner {
+          gap: 4px;
+        }
+        nav {
+          gap: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="uiux-theme" data-preset="forest">
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="wordmark">
+          <span class="mark" aria-hidden="true"></span>UIUX
+          <span class="muted">/ 自然青绿</span>
+        </div>
+        <nav aria-label="视觉规范目录">
+          <a href="#palette">配色</a><a href="#typography">字体</a
+          ><a href="#dimensions">尺寸</a><a href="#components">组件</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">自然 · 柔和 · 有序</div>
+          <h1>自然青绿</h1>
+          <p>
+            以深青绿搭配带有自然色调的文字与边界，让信息密集的界面保持安静、清晰。
+          </p>
+        </div>
+        <div class="hero-color">
+          <span>品牌主色</span><code data-token-value="primary">#216B50</code>
+        </div>
+      </div>
+      <section id="palette" aria-labelledby="palette-title">
+        <div class="section-head">
+          <h2 id="palette-title">配色体系</h2>
+          <p>品牌色定义操作，语义色表达状态。</p>
+        </div>
+        <div class="brand-grid">
+          <div class="swatch" data-token="brand-600">
+            <div
+              class="swatch-color"
+              style="background: var(--brand-600)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>品牌主色</strong
+              ><code data-token-value="brand-600">#216B50</code
+              ><small>--brand-600</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="brand-700">
+            <div
+              class="swatch-color"
+              style="background: var(--brand-700)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>品牌悬停色</strong
+              ><code data-token-value="brand-700">#18523D</code
+              ><small>--brand-700</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="brand-800">
+            <div
+              class="swatch-color"
+              style="background: var(--brand-800)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>品牌按下色</strong
+              ><code data-token-value="brand-800">#103E2D</code
+              ><small>--brand-800</small>
+            </div>
+          </div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch" data-token="background">
+            <div
+              class="swatch-color"
+              style="background: var(--background)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>页面背景</strong
+              ><code data-token-value="background">#FFFFFF</code
+              ><small>--background</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="card">
+            <div
+              class="swatch-color"
+              style="background: var(--card)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>卡片背景</strong
+              ><code data-token-value="card">#FFFFFF</code><small>--card</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="foreground">
+            <div
+              class="swatch-color"
+              style="background: var(--foreground)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>正文颜色</strong
+              ><code data-token-value="foreground">#1B3025</code
+              ><small>--foreground</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="muted-foreground">
+            <div
+              class="swatch-color"
+              style="background: var(--muted-foreground)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>辅助文字</strong
+              ><code data-token-value="muted-foreground">#5F7368</code
+              ><small>--muted-foreground</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="border">
+            <div
+              class="swatch-color"
+              style="background: var(--border)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>分隔边界</strong
+              ><code data-token-value="border">#D5E3DA</code
+              ><small>--border</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="input">
+            <div
+              class="swatch-color"
+              style="background: var(--input)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>输入框边界</strong
+              ><code data-token-value="input">#789586</code
+              ><small>--input</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="primary-foreground">
+            <div
+              class="swatch-color"
+              style="background: var(--primary-foreground)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>主要操作文字</strong
+              ><code data-token-value="primary-foreground">#FFFFFF</code
+              ><small>--primary-foreground</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="success">
+            <div
+              class="swatch-color"
+              style="background: var(--success)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>成功颜色</strong
+              ><code data-token-value="success">#00B42A</code
+              ><small>--success</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="warning">
+            <div
+              class="swatch-color"
+              style="background: var(--warning)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>警告颜色</strong
+              ><code data-token-value="warning">#F77234</code
+              ><small>--warning</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="destructive">
+            <div
+              class="swatch-color"
+              style="background: var(--destructive)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>错误颜色</strong
+              ><code data-token-value="destructive">#F53F3F</code
+              ><small>--destructive</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="typography" aria-labelledby="typography-title">
+        <div class="section-head">
+          <h2 id="typography-title">字体与排版</h2>
+          <p>三套方案共用字体与排版参数</p>
+        </div>
+        <div class="type-grid">
+          <div class="specimen">
+            <span class="muted" data-token-value="font-sans">系统无衬线</span>
+            <p class="specimen-title">让信息清晰，让界面有序。</p>
+            <p class="specimen-body">
+              好的设计，始于一致的细节。<br />Design with clarity. Build with
+              consistency.
+            </p>
+            <p class="specimen-ui">Aa Bb Cc · 0123456789 · 保存方案</p>
+            <p class="specimen-caption">
+              辅助说明 · Caption ·
+              <span data-token-value="text-caption">12px</span>
+            </p>
+            <p class="specimen-small">
+              次要标注 · Small text ·
+              <span data-token-value="text-small">10px</span>
+            </p>
+            <code class="font-stack"
+              >&quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Microsoft
+              YaHei&quot;, system-ui, sans-serif</code
+            >
+          </div>
+          <div>
+            <dl>
+              <div class="spec-row">
+                <dt>模块标题</dt>
+                <dd data-token-value="text-heading-2">24px</dd>
+              </div>
+              <div class="spec-row">
+                <dt>正文字号</dt>
+                <dd data-token-value="text-body">16px</dd>
+              </div>
+              <div class="spec-row">
+                <dt>正文行高</dt>
+                <dd data-token-value="leading-body">26px</dd>
+              </div>
+              <div class="spec-row">
+                <dt>控件字号</dt>
+                <dd data-token-value="text-ui">14px</dd>
+              </div>
+              <div class="spec-row">
+                <dt>辅助字号</dt>
+                <dd data-token-value="text-caption">12px</dd>
+              </div>
+              <div class="spec-row">
+                <dt>小字字号</dt>
+                <dd data-token-value="text-small">10px</dd>
+              </div>
+              <div class="spec-row">
+                <dt>控件字重</dt>
+                <dd data-token-value="font-weight-medium">500</dd>
+              </div>
+            </dl>
+            <p class="note">
+              字体文件未嵌入；中文与英文按字体栈使用本机可用字体。实际字形可能因设备不同而变化。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="dimensions" aria-labelledby="dimensions-title">
+        <div class="section-head">
+          <h2 id="dimensions-title">空间与尺寸</h2>
+          <p>统一圆角与节奏，保持紧凑、易读。</p>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <strong data-token-value="radius">6px</strong><span>基础圆角</span>
+          </div>
+          <div class="metric">
+            <strong data-token-value="control-default">32px</strong
+            ><span>标准控件高度</span>
+          </div>
+          <div class="metric">
+            <strong data-token-value="space-2">6px</strong><span>元素间距</span>
+          </div>
+          <div class="metric">
+            <strong data-token-value="space-6">16px</strong
+            ><span>模块间距</span>
+          </div>
+        </div>
+      </section>
+      <section id="components" aria-labelledby="components-title">
+        <div class="section-head">
+          <h2 id="components-title">组件视觉示例</h2>
+          <p>同一组内容，直观比较三套配色。</p>
+        </div>
+        <div class="demo">
+          <div class="demo-bar">
+            <h3>项目工作台</h3>
+            <span class="status">运行正常</span>
+          </div>
+          <div class="demo-body">
+            <div>
+              <h3>近期项目</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">项目名称</th>
+                      <th scope="col">状态</th>
+                      <th scope="col">负责人</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>设计系统升级</td>
+                      <td><span class="status review">进行中</span></td>
+                      <td>林晓</td>
+                    </tr>
+                    <tr>
+                      <td>产品首页设计</td>
+                      <td><span class="status pending">待评审</span></td>
+                      <td>陈雨</td>
+                    </tr>
+                    <tr>
+                      <td>组件规范整理</td>
+                      <td><span class="status">已完成</span></td>
+                      <td>周宁</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3>表单样式</h3>
+              <label class="field" for="project-name"
+                >项目名称<input
+                  data-slot="input"
+                  id="project-name"
+                  value="设计系统升级"
+                  readonly /></label
+              ><label class="field" for="project-note"
+                >项目备注<input
+                  data-slot="input"
+                  id="project-note"
+                  value="不可编辑的字段"
+                  disabled
+              /></label>
+              <p class="note">静态展示，不提交业务数据。</p>
+            </div>
+          </div>
+        </div>
+        <div class="buttons" aria-label="按钮状态样例">
+          <div class="button-state">
+            <button type="button" data-slot="button" data-variant="default">
+              主要按钮</button
+            ><small>默认</small>
+          </div>
+          <div class="button-state">
+            <button
+              type="button"
+              data-slot="button"
+              data-variant="default"
+              data-preview-state="hover"
+            >
+              主要按钮</button
+            ><small>悬停</small>
+          </div>
+          <div class="button-state">
+            <button
+              type="button"
+              data-slot="button"
+              data-variant="default"
+              data-preview-state="active"
+            >
+              主要按钮</button
+            ><small>按下</small>
+          </div>
+          <div class="button-state">
+            <button type="button" data-slot="button" data-variant="outline">
+              次要按钮</button
+            ><small>描边</small>
+          </div>
+          <div class="button-state">
+            <button
+              type="button"
+              data-slot="button"
+              data-variant="default"
+              disabled
+            >
+              不可用</button
+            ><small>禁用</small>
+          </div>
+        </div>
+        <p class="note">
+          这里展示组件外观与状态；完整组件交互请在 UIUX 工作台中体验。
+        </p>
+      </section>
+    </main>
+    <footer class="shell">
+      UIUX Studio · 自然青绿内置方案基线 · 可离线打开 ·
+      不包含工作台中的自定义调整
+    </footer>
+  </body>
+</html>

@@ -32,7 +32,13 @@ test('platform palette is the default in the workbench, preview and light theme'
     value.replace(/var\((--[\w-]+)\)/g, (_, key) => resolve(variables[key]))
   for (const [key, value] of Object.entries(reference.tokens)) {
     if (!/^(#|rgba?\()/.test(value)) continue
-    const expected = key === 'background' ? '#ffffff' : value
+    const expected =
+      {
+        background: '#ffffff',
+        success: '#00b42a',
+        destructive: '#f53f3f',
+        warning: '#f77234',
+      }[key] ?? value
     assert.equal(resolve(variables[`--${key}`]), expected, key)
     assert.ok(theme.includes(`--${key}: ${expected};`), `light theme: ${key}`)
   }
@@ -293,6 +299,8 @@ test('existing 43-token exports gain defaults for new component parameters', () 
   assert.equal(migrated.values.radius, 18)
   assert.equal(migrated.values['drawer-width'], 400)
   assert.equal(migrated.values['table-row-height'], 52)
+  assert.equal(migrated.values['text-caption'], 12)
+  assert.equal(migrated.values['text-small'], 10)
   assert.equal(Object.keys(migrated.values).length, definitions.length)
 })
 

@@ -25,8 +25,8 @@ description: 使用 UIUX 组件仓库和已确认主题，为产品制作可交�
 
 ## 两种使用场景
 
-- 产品 Demo：将模拟数据、模拟延迟、演示反馈放在页面 Demo 目录。标明数据仅用于演示。可以参考 `src/demos/project-management/demo.tsx` 和 `mock.ts`，不自行连接真实业务接口。
-- 前端页面：复用正式组件，通过 Props 传数据与回调。参考 `src/demos/project-management/page.tsx` 的 `projects` 和 `onCreate` 边界；由调用方接入真实 API、权限和持久化。
+- 产品 Demo：将模拟数据、模拟延迟、演示反馈放在页面 Demo 目录。标明数据仅用于演示，不自行连接真实业务接口。
+- 前端页面：复用正式组件，通过 Props 传数据与回调；由调用方接入真实 API、权限和持久化。
 - 受控组件的状态由调用方管理。AgentInput 不调用模型、不自动清空；调用方管理 busy/error 并在成功后清空。CardList 使用稳定 ID 和 onSelect。Table 只提供结构，筛选排序在页面中实现。
 
 ## 验证与交付

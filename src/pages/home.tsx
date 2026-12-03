@@ -1,197 +1,435 @@
 import {
-  IconPackages,
   IconCheck,
-  IconCode,
-  IconComponents,
-  IconLayersIntersect,
+  IconDownload,
+  IconExternalLink,
   IconPalette,
-  IconTerminal2,
 } from '@tabler/icons-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/design-system/components/button/button'
+import { presets } from '@/design-system/foundations/presets'
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/design-system/components/card/card'
+  cssVariables,
+  definitions,
+  exportCss,
+  resolvedValue,
+} from '@/design-system/foundations/config'
+import { styleBindings } from '@/design-system/foundations/style-bindings'
+import { useDesignSystem } from '@/studio/context'
+import { ParameterField } from '@/studio/parameter-panel/parameter-panel'
+import { download } from '@/studio/scheme-actions/download'
+import { cn } from '@/lib/utils'
 
-const foundations = [
-  {
-    icon: IconLayersIntersect,
-    title: '清晰的工程结构',
-    description: '页面、布局与基础组件各司其职，让每一次开发都有迹可循。',
-    detail: 'TypeScript 严格模式 · 路径别名',
-  },
-  {
-    icon: IconComponents,
-    title: '可组合的基础组件',
-    description: '从按钮到对话框，基于 shadcn/ui 自由组合，源码由你掌握。',
-    detail: '按需引入 · 无障碍交互',
-  },
-  {
-    icon: IconPalette,
-    title: '一致的视觉语言',
-    description: '统一颜色、圆角与间距，浅色和深色模式自然衔接。',
-    detail: '语义化变量 · 响应式布局',
-  },
-]
+const descriptions = {
+  muse: '清晰的蓝紫主色，为产品建立一致的视觉语言。',
+  forest: '柔和的青绿与自然中性色，呈现安静、有序的界面。',
+  mono: '克制的黑白与灰阶，让内容和信息层级成为主角。',
+}
+
+const editorGroups = [
+  [
+    '字体与字号',
+    [
+      'font-sans',
+      'text-heading-2',
+      'text-body',
+      'text-ui',
+      'text-caption',
+      'text-small',
+      'leading-body',
+      'font-weight-medium',
+    ],
+  ],
+  ['品牌颜色', ['brand-600', 'brand-700', 'brand-800']],
+  [
+    '背景与文字',
+    [
+      'background',
+      'card',
+      'foreground',
+      'muted-foreground',
+      'border',
+      'input',
+      'primary-foreground',
+    ],
+  ],
+  ['状态颜色', ['success', 'warning', 'destructive']],
+  ['操作颜色覆盖', ['primary', 'primary-hover', 'primary-active', 'ring']],
+] as const
 
 export default function Home() {
+  const {
+    config,
+    schemes,
+    preset,
+    switchPreset,
+    save,
+    dirty,
+    message,
+    announce,
+  } = useDesignSystem()
+  const [editing, setEditing] = useState(false)
+  const [loadedPreset, setLoadedPreset] = useState<string>()
+  const scheme = presets.find((item) => item.id === preset)!
+  const previewUrl = `${import.meta.env.BASE_URL}visual-previews/${preset}.html`
+  const previewRef = useRef<HTMLIFrameElement>(null)
+
+  useEffect(() => {
+    const frame = previewRef.current!
+    let observer: ResizeObserver | undefined
+    const observeDocument = () => {
+      observer?.disconnect()
+      const doc = frame.contentDocument
+      const body = doc?.body
+      if (!body || body.dataset.preset !== preset) return
+      const variables = cssVariables(config)
+      for (const [name, value] of Object.entries(variables)) {
+        doc.documentElement.style.setProperty(name, value)
+      }
+      doc
+        .querySelectorAll<HTMLElement>('[data-token-value]')
+        .forEach((element) => {
+          const id = element.dataset.tokenValue!
+          const definition = definitions.find((item) => item.id === id)!
+          const value = resolvedValue(config, id)
+          element.textContent =
+            definition.kind === 'color'
+              ? String(value).toUpperCase()
+              : definition.kind === 'select'
+                ? definition.options!.find((item) => item.value === value)!
+                    .label
+                : `${value}${definition.unit ?? ''}`
+        })
+      const fontStack = doc.querySelector('.font-stack')
+      if (fontStack) fontStack.textContent = variables['--font-sans']
+      const footer = doc.querySelector('footer')
+      if (footer)
+        footer.textContent = `UIUX Studio · ${scheme.label}当前方案 · 包含当前调整 · 可离线打开`
+      const resize = () => {
+        frame.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`
+      }
+      observer = new ResizeObserver(resize)
+      observer.observe(body)
+      resize()
+    }
+    frame.addEventListener('load', observeDocument)
+    if (frame.contentDocument?.readyState === 'complete') observeDocument()
+    return () => {
+      frame.removeEventListener('load', observeDocument)
+      observer?.disconnect()
+    }
+  }, [config, preset, scheme.label])
+
+  function currentHtml() {
+    const doc = previewRef.current?.contentDocument
+    if (doc?.body?.dataset.preset !== preset) {
+      announce('预览尚未加载完成，请稍后重试。')
+      return null
+    }
+    return `<!doctype html>\n${doc.documentElement.outerHTML}`
+  }
+
   return (
-    <div className="space-y-8">
-      <div>
-        <div className="mb-2 font-mono text-xs tracking-wider text-muted-foreground">
-          YOUR NEXT PROJECT STARTS HERE
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight">
-          让想法，从这里开始。
-        </h1>
-        <p className="mt-3 leading-7 text-muted-foreground">
-          一套轻量、清晰、可扩展的前端基础工程。
-        </p>
-      </div>
-      <section
-        aria-labelledby="hero-title"
-        className="relative overflow-hidden rounded-2xl border bg-accent/50 p-6 sm:p-9"
-      >
-        <div className="relative z-10 max-w-xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-card/70 px-3 py-1 text-xs font-medium text-primary">
-            <IconCheck className="size-3.5" aria-hidden="true" />
-            开发基础已就绪
-          </span>
-          <h2
-            id="hero-title"
-            className="mt-5 text-2xl leading-snug font-semibold tracking-tight sm:text-3xl"
-          >
-            专注产品，
-            <br />
-            从一个好的起点出发。
-          </h2>
-          <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
-            路由、主题与常用组件已经准备好。打开组件示例，体验交互，然后开始构建你的第一个页面。
+    <div className="mx-auto max-w-7xl space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-3 text-xs tracking-widest text-muted-foreground">
+            UIUX / VISUAL LIBRARY
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button render={<Link to="/components" />} nativeButton={false}>
-              <IconComponents aria-hidden="true" />
-              探索组件
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            为你的界面，选择一种风格。
+          </h1>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            对比配色、字体与组件效果，从一致的视觉规范开始。
+          </p>
+        </div>
+        <Button render={<Link to="/components/button" />} nativeButton={false}>
+          进入组件工作台
+        </Button>
+      </header>
+
+      <section aria-label="选择视觉风格" className="grid gap-3 md:grid-cols-3">
+        {presets.map((item) => {
+          const palette = schemes[item.id]
+          const selected = preset === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={selected}
+              aria-controls="visual-preview"
+              onClick={() => switchPreset(item.id)}
+              className={cn(
+                'rounded-lg border p-4 text-left transition-colors hover:bg-accent/40 focus-visible:bg-accent',
+                selected ? 'border-primary bg-accent/40' : 'bg-card',
+              )}
+            >
+              <span
+                className="mb-4 flex h-10 overflow-hidden rounded"
+                aria-hidden="true"
+              >
+                {[
+                  'primary',
+                  'primary-hover',
+                  'foreground',
+                  'border',
+                  'background',
+                ].map((token) => (
+                  <span
+                    key={token}
+                    className="flex-1 border-y border-black/5 first:rounded-l last:rounded-r last:border-r"
+                    style={{
+                      backgroundColor: String(resolvedValue(palette, token)),
+                    }}
+                  />
+                ))}
+              </span>
+              <span className="flex items-center justify-between gap-2 font-medium">
+                {item.label}
+                {selected && (
+                  <IconCheck
+                    className="size-4 text-primary"
+                    aria-hidden="true"
+                  />
+                )}
+              </span>
+              <span className="mt-2 block text-sm leading-6 text-muted-foreground">
+                {descriptions[item.id]}
+              </span>
+            </button>
+          )
+        })}
+      </section>
+
+      <section
+        aria-labelledby="preview-title"
+        className="overflow-hidden rounded-lg border bg-card"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
+          <div>
+            <h2 id="preview-title" className="font-medium" aria-live="polite">
+              {scheme.label} · HTML 预览
+            </h2>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              实时预览当前方案 · 修改同步到工作台及下载文件
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant={editing ? 'secondary' : 'outline'}
+              aria-expanded={editing}
+              aria-controls="home-colors"
+              onClick={() => setEditing((value) => !value)}
+            >
+              <IconPalette aria-hidden="true" />
+              {editing ? '收起编辑' : '修改颜色与字体'}
             </Button>
             <Button
               variant="outline"
-              render={
-                <a
-                  href="https://react.dev/learn"
-                  target="_blank"
-                  rel="noreferrer"
-                />
-              }
-              nativeButton={false}
+              onClick={() => {
+                download(
+                  `uiux-${preset}.json`,
+                  JSON.stringify(config, null, 2),
+                  'application/json',
+                )
+                announce(
+                  `已下载「${scheme.label}」当前 JSON 配置，可导回工作台。`,
+                )
+              }}
             >
-              React 开发文档<span className="sr-only">（新窗口）</span>
+              下载 JSON
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                download(
+                  `uiux-${preset}.css`,
+                  exportCss(config, styleBindings),
+                  'text/css',
+                )
+                announce(
+                  `已下载「${scheme.label}」当前 CSS 主题，搭配组件源码使用。`,
+                )
+              }}
+            >
+              下载 CSS
+            </Button>
+            <Button
+              variant="outline"
+              disabled={loadedPreset !== preset}
+              onClick={() => {
+                const html = currentHtml()
+                if (!html) return
+                const url = URL.createObjectURL(
+                  new Blob([html], { type: 'text/html' }),
+                )
+                window.open(url, '_blank', 'noopener,noreferrer')
+                setTimeout(() => URL.revokeObjectURL(url), 60_000)
+              }}
+            >
+              <IconExternalLink aria-hidden="true" />
+              独立打开<span className="sr-only">（新标签页）</span>
+            </Button>
+            <Button
+              variant="outline"
+              disabled={loadedPreset !== preset}
+              onClick={() => {
+                const html = currentHtml()
+                if (!html) return
+                download(`uiux-${preset}.html`, html, 'text/html')
+                announce(`已下载「${scheme.label}」当前 HTML 预览。`)
+              }}
+            >
+              <IconDownload aria-hidden="true" />
+              下载 HTML
             </Button>
           </div>
         </div>
+        {message && (
+          <p
+            role="status"
+            className="border-b px-4 py-2 text-xs leading-5 text-muted-foreground sm:px-5"
+          >
+            {message}
+          </p>
+        )}
         <div
-          aria-hidden="true"
-          className="absolute top-1/2 right-12 hidden -translate-y-1/2 xl:block"
+          className={cn(
+            'grid min-w-0',
+            editing && 'xl:grid-cols-[minmax(0,1fr)_280px]',
+          )}
         >
-          <div className="flex size-48 items-center justify-center rounded-lg border border-primary/15 bg-card/70 shadow-sm">
-            <IconPackages className="size-24 stroke-1 text-primary/70" />
-          </div>
-          <div className="absolute -top-5 -right-5 rounded-2xl border bg-card p-4">
-            <IconCode className="size-7 text-primary" />
-          </div>
-          <div className="absolute -bottom-4 -left-7 rounded-xl border bg-card px-4 py-3 font-mono text-xs text-muted-foreground">
-            build something good.
-          </div>
-        </div>
-      </section>
-      <section aria-labelledby="foundation-title">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="foundation-title" className="text-lg font-semibold">
-            开发，从容有序
-          </h2>
-          <span className="text-xs text-muted-foreground">
-            为持续迭代而设计
-          </span>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {foundations.map(({ icon: Icon, title, description, detail }) => (
-            <Card key={title} className="gap-4 shadow-none">
-              <CardHeader>
-                <div className="mb-3 flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
-                  <Icon className="size-5" aria-hidden="true" />
-                </div>
-                <CardTitle className="text-base">{title}</CardTitle>
-                <CardDescription className="mt-1 leading-6">
-                  {description}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
-                {detail}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-      <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr]">
-        <Card className="shadow-none">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <IconTerminal2
-                className="size-4 text-primary"
-                aria-hidden="true"
-              />
-              日常开发
-            </CardTitle>
-            <CardDescription>在项目目录中运行这些命令。</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {[
-              ['pnpm dev', '启动开发服务'],
-              ['pnpm build', '类型检查与生产构建'],
-              ['pnpm lint', '检查代码规范'],
-            ].map(([command, label]) => (
-              <div
-                key={command}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/70 px-4 py-3"
-              >
-                <code className="font-mono text-sm">{command}</code>
-                <span className="text-xs text-muted-foreground">{label}</span>
+          {editing && (
+            <aside
+              id="home-colors"
+              aria-label="视觉编辑"
+              className="order-first min-w-0 border-b bg-card p-4 xl:order-last xl:self-start xl:border-b-0 xl:border-l"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-medium">视觉编辑</h3>
+                <Button
+                  size="sm"
+                  onClick={save}
+                  title={dirty ? '保存未保存的调整' : '保存当前方案选择'}
+                >
+                  保存方案
+                </Button>
               </div>
-            ))}
-          </CardContent>
-        </Card>
-        <Card className="shadow-none">
-          <CardHeader>
-            <CardTitle className="text-base">你的下一步</CardTitle>
-            <CardDescription>
-              从小处开始，让基础工程逐步成为产品。
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ol className="space-y-5">
-              {[
-                ['体验组件交互', '按钮、输入框、对话框和表单反馈。'],
-                ['创建第一个页面', '在 pages 中新增页面，并注册路由。'],
-                ['调整产品主题', '在工作台调整参数，导出主题快照供页面复用。'],
-              ].map(([title, detail]) => (
-                <li key={title} className="flex gap-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                    <IconCheck className="size-3" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium">{title}</p>
-                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                      {detail}
-                    </p>
-                  </div>
-                </li>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                调整后即时预览，每项可恢复默认。字体与字号三套方案共用，配色独立保存。
+              </p>
+              {editorGroups.map(([label, ids], index) => (
+                <details
+                  key={label}
+                  open={index === 0}
+                  className="mt-3 border-t pt-3"
+                >
+                  <summary className="cursor-pointer text-sm font-medium">
+                    {label}
+                  </summary>
+                  {ids.map((id) => (
+                    <ParameterField
+                      key={`${preset}-${id}`}
+                      definition={definitions.find((item) => item.id === id)!}
+                    />
+                  ))}
+                </details>
               ))}
-            </ol>
-          </CardContent>
-        </Card>
+            </aside>
+          )}
+          <iframe
+            ref={previewRef}
+            id="visual-preview"
+            key={preset}
+            src={previewUrl}
+            title={`${scheme.label}配色、字体与组件视觉规范`}
+            className="block w-full border-0 bg-white"
+            height={980}
+            sandbox="allow-same-origin"
+            onLoad={() => {
+              if (
+                previewRef.current?.contentDocument?.body.dataset.preset ===
+                preset
+              )
+                setLoadedPreset(preset)
+              else announce('HTML 预览加载失败，请刷新后重试。')
+            }}
+          />
+        </div>
+      </section>
+
+      <div className="grid gap-8 xl:grid-cols-[1.6fr_1fr]">
+        <section aria-labelledby="usage-title">
+          <h2 id="usage-title" className="text-lg font-semibold">
+            如何使用本平台
+          </h2>
+          <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+            {[
+              [
+                '选择风格',
+                '比较三套配色；点击修改颜色与字体，实时查看配色、排版和组件效果。',
+              ],
+              [
+                '调整组件',
+                '进入工作台选择组件，修改参数，即时预览；主动保存后，下次打开可恢复。',
+              ],
+              [
+                '导出与复用',
+                '下载当前 JSON、CSS 或 HTML；JSON 可导回工作台，CSS 搭配组件源码使用。',
+              ],
+            ].map(([title, description], index) => (
+              <li key={title} className="border-t pt-4">
+                <span className="font-mono text-xs text-muted-foreground">
+                  0{index + 1}
+                </span>
+                <h3 className="mt-2 text-sm font-medium">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section aria-labelledby="references-title">
+          <h2 id="references-title" className="text-lg font-semibold">
+            参考与资源
+          </h2>
+          <div className="mt-4 divide-y border-y">
+            {[
+              ['shadcn/ui', '组件与设计系统', 'https://ui.shadcn.com/'],
+              [
+                'shadcn/ui Create',
+                '官方项目创建入口',
+                'https://ui.shadcn.com/create',
+              ],
+              [
+                'Arco Design Palette',
+                '色板与颜色参考',
+                'https://arco.design/palette/list',
+              ],
+            ].map(([label, description, href]) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 py-3 text-sm hover:text-primary"
+              >
+                <span>
+                  {label}
+                  <span className="ml-3 text-xs text-muted-foreground">
+                    {description}
+                  </span>
+                </span>
+                <IconExternalLink
+                  className="size-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">（新标签页）</span>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   )

@@ -20,8 +20,7 @@ function loadSaved() {
     if (raw)
       return {
         workbench: parseWorkbench(JSON.parse(raw)),
-        message:
-          '已恢复配色；通用参数以最后保存时选中的方案为准，所有方案共用。',
+        message: '',
       }
     const old = localStorage.getItem(storageKey)
     const workbench = old
@@ -63,6 +62,7 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
     <DesignSystemContext
       value={{
         config,
+        schemes: workbench.schemes,
         preset,
         baseline: presetConfig(preset),
         switchPreset: (id) => {

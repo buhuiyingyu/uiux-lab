@@ -41,6 +41,11 @@ export const groups = [
 ] as const
 
 const original = reference.tokens as Record<string, string>
+const semanticColorDefaults: Record<string, string> = {
+  success: '#00b42a',
+  destructive: '#f53f3f',
+  warning: '#f77234',
+}
 const novaDefaults: Record<string, number> = {
   radius: 6,
   'control-default': 32,
@@ -60,9 +65,12 @@ function color(id: string, label: string, inherit?: string): TokenDefinition {
     group: 'color',
     layer: id.startsWith('brand-') ? '基础' : '语义',
     kind: 'color',
-    default: inherit ? null : original[id],
+    default: inherit ? null : (semanticColorDefaults[id] ?? original[id]),
     inherit,
-    source: `原文 --${id}`,
+    source:
+      id in semanticColorDefaults
+        ? '用户确认：Arco 色板截图 https://arco.design/palette/list'
+        : `原文 --${id}`,
   }
 }
 function number(
@@ -128,6 +136,24 @@ export const definitions: TokenDefinition[] = [
   number('text-body', '正文字号', 'type', 14, 22),
   number('leading-body', '正文行高', 'type', 24, 40),
   number('text-ui', '控件字号', 'type', 12, 18),
+  {
+    ...number('text-caption', '辅助字号', 'type', 10, 16),
+    optionalImport: true,
+  },
+  {
+    id: 'text-small',
+    label: '小字字号',
+    group: 'type',
+    layer: '基础',
+    kind: 'number',
+    default: 10,
+    min: 10,
+    max: 14,
+    step: 1,
+    unit: 'px',
+    optionalImport: true,
+    source: '用户新增：10px 小字字号',
+  },
   number('font-weight-medium', '控件字重', 'type', 400, 700, '', 100),
   number('radius', '基础圆角', 'space', 0, 24),
   number('space-2', '元素间距', 'space', 4, 16),

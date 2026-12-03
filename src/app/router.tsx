@@ -3,21 +3,6 @@ import { AppLayout } from '@/studio/layout/app-layout'
 import { RouteError } from '@/pages/route-error'
 export const router = createHashRouter([
   {
-    path: '/demos/project-management',
-    ErrorBoundary: RouteError,
-    hydrateFallbackElement: (
-      <div
-        role="status"
-        className="flex min-h-svh items-center justify-center text-sm text-muted-foreground"
-      >
-        正在加载演示…
-      </div>
-    ),
-    lazy: async () => ({
-      Component: (await import('@/demos/project-management/demo')).default,
-    }),
-  },
-  {
     Component: AppLayout,
     hydrateFallbackElement: (
       <div
@@ -31,7 +16,9 @@ export const router = createHashRouter([
     children: [
       {
         index: true,
-        element: <Navigate to="/components/button" replace />,
+        lazy: async () => ({
+          Component: (await import('@/pages/home')).default,
+        }),
       },
       {
         path: 'components/button-group',
@@ -47,12 +34,6 @@ export const router = createHashRouter([
         path: 'specifications',
         lazy: async () => ({
           Component: (await import('@/pages/specifications')).default,
-        }),
-      },
-      {
-        path: 'overview',
-        lazy: async () => ({
-          Component: (await import('@/pages/home')).default,
         }),
       },
       {
