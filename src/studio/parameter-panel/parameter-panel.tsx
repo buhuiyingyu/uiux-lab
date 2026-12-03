@@ -186,7 +186,12 @@ function ParameterField({ definition: item }: { definition: TokenDefinition }) {
 
 export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
   const [search, setSearch] = useState('')
-  const [openGroups, setOpenGroups] = useState(['menu', 'page', 'component'])
+  const [openGroups, setOpenGroups] = useState([
+    'menu',
+    'page',
+    'cards',
+    'component',
+  ])
   const relevant = componentDefinitions(componentId)
   const panelGroups =
     componentId === 'sidebar'
@@ -204,8 +209,24 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
           },
           ...groups,
         ]
-      : groups
+      : componentId === 'card-list'
+        ? [
+            {
+              id: 'cards',
+              label: '卡片配置',
+              description:
+                '图片放大与整卡浮动可分别控制。图片放大适用于三种卡片，浮动仅作用于有边框图文和纯图片卡片；桌面列数在窄屏自动减少。',
+            },
+            ...groups,
+          ]
+        : groups
   function groupFor(item: TokenDefinition) {
+    if (
+      componentId === 'card-list' &&
+      (item.id.startsWith('list-') ||
+        ['card-radius', 'card-padding'].includes(item.id))
+    )
+      return 'cards'
     if (componentId === 'sidebar') {
       if (item.id.startsWith('sidebar-') || item.id.startsWith('menu-'))
         return 'menu'

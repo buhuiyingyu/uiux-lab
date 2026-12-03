@@ -3,6 +3,15 @@ import type { DesignConfig, TokenValue } from './types'
 export { definitions, groups, reference } from './tokens.ts'
 export type { DesignConfig, TokenDefinition, TokenValue } from './types'
 const original = reference.tokens as Record<string, string>
+// 已统一为公共样式的旧参数仅在读取旧方案时忽略，不再保存或导出。
+const retiredCardParameters = [
+  'list-selected-border-color',
+  'list-selected-border-width',
+  'list-description-display',
+  'list-detail-display',
+  'list-title-lines',
+  'list-description-lines',
+]
 
 export const storageKey = 'uiux-design-config-v1'
 export function defaultConfig(): DesignConfig {
@@ -30,14 +39,22 @@ export function parseConfig(input: unknown): DesignConfig {
   const values = data.values as Record<string, unknown>
   if (
     Object.keys(values).some(
-      (key) => !definitions.some((item) => item.id === key),
+      (key) =>
+        !retiredCardParameters.includes(key) &&
+        !definitions.some((item) => item.id === key),
     )
   )
     throw new Error('配置包含未知参数。')
   const clean = defaultConfig()
   for (const item of definitions) {
     if (!Object.hasOwn(values, item.id) && item.optionalImport) continue
-    const value = values[item.id]
+    // 兼容旧版方形选项，圆角改为跟随全局样式。
+    const value =
+      item.id === 'list-check-radius' && values[item.id] === '0px'
+        ? 'var(--radius)'
+        : values[item.id]
+    // 旧版图文间距为 null（继承内边距），迁移为新的紧凑默认值。
+    if (item.id === 'list-image-text-gap' && value === null) continue
     const valid =
       value === null
         ? !!item.inherit

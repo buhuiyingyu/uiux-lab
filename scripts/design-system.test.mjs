@@ -260,6 +260,91 @@ test('existing 43-token exports gain defaults for new component parameters', () 
   assert.equal(Object.keys(migrated.values).length, definitions.length)
 })
 
+test('card parameters migrate old configs and round-trip through themes and CSS', () => {
+  const old = defaultConfig()
+  for (const key of Object.keys(old.values))
+    if (key.startsWith('list-') && key !== 'list-gap') delete old.values[key]
+  old.values['list-gap'] = 24
+  old.values['card-radius'] = 12
+  const config = parseConfig(old)
+  assert.equal(resolvedValue(config, 'list-row-gap'), 24)
+  assert.equal(resolvedValue(config, 'card-radius'), 12)
+  assert.equal(resolvedValue(config, 'list-image-ratio'), '16 / 9')
+  assert.equal(resolvedValue(config, 'list-columns'), '4')
+  assert.equal(resolvedValue(config, 'list-image-text-gap'), 8)
+  assert.equal(resolvedValue(config, 'list-check-radius'), '50%')
+  assert.equal(resolvedValue(config, 'list-hover-lift'), '-4px')
+  assert.equal(resolvedValue(config, 'list-image-hover-scale'), '1')
+  assert.equal(
+    parseConfig({
+      ...config,
+      values: { ...config.values, 'list-image-text-gap': null },
+    }).values['list-image-text-gap'],
+    8,
+  )
+  Object.assign(config.values, {
+    'list-row-gap': 32,
+    'list-image-ratio': '1 / 1',
+    'list-columns': '4',
+    'list-image-text-gap': 10,
+    'list-check-radius': 'var(--radius)',
+    'list-hover-lift': '0px',
+    'list-image-hover-scale': '1.035',
+  })
+  const state = applyConfig(defaultWorkbench(), 'muse', config)
+  assert.deepEqual(parseWorkbench(JSON.parse(JSON.stringify(state))), state)
+  assert.equal(state.schemes.forest.values['list-row-gap'], 32)
+  assert.equal(state.schemes.forest.values['list-hover-lift'], '0px')
+  assert.equal(state.schemes.forest.values['list-image-hover-scale'], '1.035')
+  assert.equal(
+    state.schemes.forest.values['list-check-radius'],
+    'var(--radius)',
+  )
+  assert.deepEqual(
+    parseConfig({
+      ...config,
+      values: { ...config.values, 'list-check-radius': '0px' },
+    }),
+    config,
+  )
+  const css = cssVariables(config)
+  assert.equal(css['--list-row-gap'], '32px')
+  assert.equal(css['--list-image-ratio'], '1 / 1')
+  assert.equal(css['--list-columns'], '4')
+  assert.equal(css['--list-check-radius'], 'var(--radius)')
+  assert.equal(css['--list-hover-lift'], '0px')
+  assert.equal(css['--list-image-hover-scale'], '1.035')
+  const retired = {
+    'list-selected-border-color': '#123456',
+    'list-selected-border-width': 4,
+    'list-description-display': 'none',
+    'list-detail-display': 'none',
+    'list-title-lines': 3,
+    'list-description-lines': 4,
+  }
+  const previous = { ...config, values: { ...config.values, ...retired } }
+  assert.deepEqual(parseConfig(previous), config)
+  for (const key of Object.keys(retired)) {
+    assert.equal(css[`--${key}`], undefined)
+    assert.ok(!definitions.some((item) => item.id === key))
+    assert.equal(previous.values[key], retired[key])
+  }
+  const previousWorkbench = structuredClone(state)
+  Object.assign(previousWorkbench.schemes.muse.values, retired)
+  assert.deepEqual(parseWorkbench(previousWorkbench), state)
+  for (const [key, value] of [
+    ['list-columns', '7'],
+    ['list-check-radius', '12px'],
+    ['list-hover-lift', '-100px'],
+    ['list-image-hover-scale', '2'],
+    ['list-image-ratio', 'url(invalid)'],
+    ['list-unknown-setting', 'none'],
+  ])
+    assert.throws(() =>
+      parseConfig({ ...config, values: { ...config.values, [key]: value } }),
+    )
+})
+
 test('menu and page settings preserve inheritance, saved overrides and preset isolation', () => {
   const config = defaultConfig()
   assert.equal(resolvedValue(config, 'menu-active-background'), '#f0f1ff')

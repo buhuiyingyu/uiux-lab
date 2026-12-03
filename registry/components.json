@@ -143,12 +143,17 @@
     {
       "id": "card-list",
       "name": "卡片列表",
-      "description": "数据驱动的卡片集合，支持单选、禁用项和空状态。",
+      "description": "无边框图文、有边框图文和纯图片三种卡片列表，支持选中、悬停、空状态、加载提示和没有更多数据。",
       "kind": "composite",
       "keywords": ["卡片列表", "card-list"],
       "entry": "src/design-system/components/card-list/card-list.tsx",
-      "exports": ["CardListItem", "CardList"],
-      "dependencies": ["button", "card"],
+      "exports": [
+        "CardListAction",
+        "CardListItem",
+        "CardList",
+        "CardListSelectionBar"
+      ],
+      "dependencies": ["dropdown-menu", "button"],
       "styles": ["src/design-system/components/card-list/styles.css"],
       "tokens": "src/design-system/components/card-list/tokens.ts",
       "docs": "src/design-system/components/card-list/README.md",
@@ -156,7 +161,8 @@
       "files": [
         "src/design-system/components/button/button.tsx",
         "src/design-system/components/card-list/card-list.tsx",
-        "src/design-system/components/card/card.tsx"
+        "src/design-system/components/dropdown-menu/dropdown-menu.tsx",
+        "src/design-system/foundations/theme-context.ts"
       ]
     },
     {

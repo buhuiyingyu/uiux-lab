@@ -65,7 +65,7 @@ const custom = { ...theme, values: { ...theme.values, 'brand-600': '#216b50', 'd
 function Scope({ name, config }: { name: string; config: typeof theme }) {
   const [value, setValue] = useState('')
   const [sent, setSent] = useState('')
-  const [selected, setSelected] = useState('')
+  const [selected, setSelected] = useState<string[]>([])
   return <ThemeScope config={config} className="space-y-4 p-6" data-consumer={name}>
     <h1>{name}</h1>
     <AgentInput value={value} onValueChange={setValue} onSubmit={text => {setSent(text); setValue('')}} prompts={['快捷提示']} />
@@ -77,7 +77,7 @@ function Scope({ name, config }: { name: string; config: typeof theme }) {
       <DropdownMenu><DropdownMenuTrigger render={<Button />}>独立菜单</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>菜单操作</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
       <TooltipProvider><Tooltip><TooltipTrigger render={<Button />}>独立提示</TooltipTrigger><TooltipContent>说明</TooltipContent></Tooltip></TooltipProvider>
     </div>
-    <CardList items={[{id:'one',title:'卡片一'},{id:'two',title:'卡片二'}]} selectedId={selected} onSelect={setSelected} />
+    <CardList items={[{id:'one',title:'卡片一'},{id:'two',title:'卡片二'}]} selectedIds={selected} onSelectionChange={setSelected} />
   </ThemeScope>
 }
 createRoot(document.getElementById('root')!).render(<><Scope name="默认方案" config={theme} /><Scope name="自定义方案" config={custom} /></>)

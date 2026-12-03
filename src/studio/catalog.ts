@@ -47,7 +47,7 @@ const menu = [
     id: 'card-list',
     label: '卡片列表',
     icon: IconCarouselHorizontal,
-    tokens: ['card-', 'list-gap', 'button-'],
+    tokens: ['card-', 'list-', 'button-'],
   },
   {
     id: 'agent-input',
