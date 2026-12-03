@@ -8,6 +8,8 @@
 
 ## 交互约定
 
+`size="lg"`、`size="default"`（默认）、`size="sm"` 分别为大、中、小尺寸，默认高度为 40、32、28px；主题内以 `--input-height` 为中号高度，大号 +8px，小号 -4px。数字 `size` 仍作为原生输入宽度属性传递。
+
 配合 Label 与唯一 id 使用；错误通过 aria-invalid 和 aria-describedby 关联说明。校验和异步保存由调用方负责。
 
 ## 示例与依赖

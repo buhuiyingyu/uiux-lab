@@ -9,6 +9,14 @@
   transition-duration: var(--duration-base);
 }
 
+.uiux-theme [data-slot='input'][data-size='sm'] {
+  height: calc(var(--input-height) - 4px);
+}
+
+.uiux-theme [data-slot='input'][data-size='lg'] {
+  height: calc(var(--input-height) + 8px);
+}
+
 .uiux-theme [data-slot='input'][aria-invalid='true'] {
   border-color: var(--destructive);
 }

@@ -5,7 +5,7 @@ export function LabelExample() {
   return (
     <Label htmlFor={id}>
       名称
-      <input id={id} />
+      <input id={id} autoComplete="off" />
     </Label>
   )
 }

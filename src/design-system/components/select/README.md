@@ -8,6 +8,8 @@
 
 ## 交互约定
 
+下拉浮层统一四周 4px 留白、选项间距 4px、选项上下内边距 4px。悬停与选中使用 `accent` 背景和 `accent-foreground` 文字，选中项保留勾选标记；分组沿用同一间距。
+
 配合 items/value/onValueChange 使用，处理清空时的 null 值；提供可访问名称。浮层在 ThemeScope 中继承当前主题。
 
 ## 示例与依赖

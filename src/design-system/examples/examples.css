@@ -123,3 +123,185 @@
   background: var(--accent);
   color: var(--primary);
 }
+
+.uiux-theme .form-state-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--space-4);
+}
+.uiux-theme .form-state-fields > * {
+  min-width: 0;
+}
+.uiux-theme .form-state-input-icon {
+  position: relative;
+}
+.uiux-theme .form-state-input-icon [data-slot='input'] {
+  padding-inline-start: calc(
+    var(--space-3) + var(--icon-control) + var(--space-2)
+  );
+}
+.uiux-theme .form-state-input-icon > svg {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--icon-control);
+  height: var(--icon-control);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.uiux-theme .form-state-input-icon:has(:disabled) > svg {
+  color: var(--disabled-foreground);
+}
+.uiux-theme .form-state-input-icon:has([aria-invalid='true']) > svg {
+  color: var(--destructive);
+}
+.uiux-theme .form-states [data-slot='input'].form-state-input-soft {
+  border-width: 0;
+  border-radius: var(--input-radius);
+  background: var(--muted);
+}
+.uiux-theme
+  .form-states
+  .form-state-input-soft:is(:hover, [data-preview-state='hover']):not(
+    :disabled
+  ) {
+  background: color-mix(in srgb, var(--muted), var(--foreground) 4%);
+}
+.uiux-theme
+  .form-states
+  .form-state-input-soft:is(:focus-visible, [data-preview-state='focus']):not(
+    :disabled
+  ) {
+  background: var(--accent);
+}
+.uiux-theme .form-states [data-slot='select-trigger'] {
+  width: 100%;
+  min-width: 0;
+  height: var(--input-height);
+  border-radius: var(--input-radius);
+  font-size: var(--text-ui);
+}
+.uiux-theme .form-states [data-slot='textarea'] {
+  border-radius: var(--input-radius);
+  font-size: var(--text-ui);
+  resize: vertical;
+}
+.uiux-theme .form-states [data-slot='select-trigger'][data-size='sm'] {
+  height: calc(var(--input-height) - 4px);
+}
+.uiux-theme .form-states [data-slot='select-trigger'][data-size='lg'] {
+  height: calc(var(--input-height) + 8px);
+}
+.uiux-theme
+  .form-states
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  ):is(:hover, [data-preview-state='hover']):not(:disabled) {
+  border-color: var(--primary);
+}
+.uiux-theme
+  .form-states
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  ):is(:focus-visible, [data-preview-state='focus']):not(:disabled) {
+  background: var(--accent);
+}
+.uiux-theme
+  .form-states
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  )[aria-invalid='true'] {
+  border-color: var(--destructive);
+}
+.uiux-theme
+  .form-states
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  ):disabled {
+  background: var(--disabled);
+  color: var(--disabled-foreground);
+  opacity: 1;
+}
+.uiux-theme .form-state-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.uiux-theme .form-state-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-ui);
+  cursor: pointer;
+}
+.uiux-theme .form-state-choice:has(:disabled) {
+  color: var(--disabled-foreground);
+  cursor: not-allowed;
+}
+.uiux-theme .form-state-check {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+.uiux-theme .form-state-check:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.uiux-theme .form-state-switch {
+  appearance: none;
+  width: 36px;
+  height: 22px;
+  padding: 2px;
+  flex-shrink: 0;
+  border: 1px solid var(--input);
+  border-radius: 999px;
+  background: var(--muted);
+  cursor: pointer;
+}
+.uiux-theme .form-state-switch::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+  transition: transform var(--duration-base);
+}
+.uiux-theme .form-state-switch:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.uiux-theme .form-state-switch:checked::before {
+  background: var(--primary-foreground);
+  transform: translateX(14px);
+}
+.uiux-theme .form-state-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.uiux-theme .form-state-switch:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.uiux-theme
+  .form-states
+  [data-preview-state='hover']
+  [data-slot='slider-thumb'],
+.uiux-theme
+  .form-states
+  [data-preview-state='focus']
+  [data-slot='slider-thumb'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent);
+}

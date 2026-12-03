@@ -29,3 +29,4 @@ dist-ssr
 
 # Local smoke-test consumers and browser artifacts
 .tmp/
+.playwright-mcp/

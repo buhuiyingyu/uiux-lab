@@ -28,7 +28,7 @@ const menu = [
   },
   {
     id: 'button-input',
-    label: '按钮 & 输入框',
+    label: '表单',
     icon: IconPointer,
     tokens: ['button-', 'input-'],
   },
@@ -74,7 +74,7 @@ export const componentCatalog = menu.map((item) => ({
   ...item,
   description:
     registry.components.find((component) => component.id === item.id)
-      ?.description ?? '按钮和输入框的组合演示。',
+      ?.description ?? '输入框、下拉选择、多选、开关及日期数值组件。',
 }))
 export type ComponentId = (typeof componentCatalog)[number]['id']
 export function findComponent(id?: string) {
