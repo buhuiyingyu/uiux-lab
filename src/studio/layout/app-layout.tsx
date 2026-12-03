@@ -7,7 +7,6 @@ import {
   IconHome,
   IconMenu2,
   IconMoon,
-  IconPalette,
   IconSun,
 } from '@tabler/icons-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -87,31 +86,6 @@ function ComponentMenu({
         </Button>
       ))}
     </nav>
-  )
-}
-
-function ShadcnPresetLink({ collapsed = false }: { collapsed?: boolean }) {
-  return (
-    <Button
-      variant="ghost"
-      className={cn(
-        'w-full justify-start text-muted-foreground',
-        collapsed && 'justify-center px-0',
-      )}
-      title={collapsed ? 'shadcn 预设（新标签页打开）' : undefined}
-      nativeButton={false}
-      render={
-        <a
-          href="https://ui.shadcn.com/create?item=preview&preset=b1YozUMT2"
-          target="_blank"
-          rel="noopener noreferrer"
-        />
-      }
-    >
-      <IconPalette aria-hidden="true" />
-      <span className={collapsed ? 'sr-only' : undefined}>shadcn 预设</span>
-      <span className="sr-only">（新标签页打开）</span>
-    </Button>
   )
 }
 
@@ -228,9 +202,6 @@ export function AppLayout() {
               查看规范文档
             </span>
           </Button>
-          <div className="mt-2">
-            <ShadcnPresetLink collapsed={sidebarCollapsed} />
-          </div>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -268,9 +239,6 @@ export function AppLayout() {
                 >
                   规范文档
                 </Button>
-                <div className="px-4">
-                  <ShadcnPresetLink />
-                </div>
               </SheetContent>
             </Sheet>
             <span className="hidden text-sm text-muted-foreground sm:inline">

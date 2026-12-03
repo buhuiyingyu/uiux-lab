@@ -10,7 +10,6 @@ import {
   defaultWorkbench,
   parseWorkbench,
   presetConfig,
-  presets,
   workbenchStorageKey,
 } from '@/design-system/foundations/presets'
 
@@ -67,9 +66,7 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
         baseline: presetConfig(preset),
         switchPreset: (id) => {
           setWorkbench((previous) => ({ ...previous, active: id }))
-          announce(
-            `已切换到${presets.find((item) => item.id === id)!.label}，全局共用参数保持不变。`,
-          )
+          announce('')
         },
         setValue: (id, value) =>
           setWorkbench((previous) =>

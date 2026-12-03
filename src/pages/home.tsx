@@ -102,9 +102,6 @@ export default function Home() {
         })
       const fontStack = doc.querySelector('.font-stack')
       if (fontStack) fontStack.textContent = variables['--font-sans']
-      const footer = doc.querySelector('footer')
-      if (footer)
-        footer.textContent = `UIUX Studio · ${scheme.label}当前方案 · 包含当前调整 · 可离线打开`
       const resize = () => {
         frame.style.height = `${Math.ceil(body.getBoundingClientRect().height)}px`
       }
@@ -118,7 +115,7 @@ export default function Home() {
       frame.removeEventListener('load', observeDocument)
       observer?.disconnect()
     }
-  }, [config, preset, scheme.label])
+  }, [config, preset])
 
   function currentHtml() {
     const doc = previewRef.current?.contentDocument
@@ -139,8 +136,28 @@ export default function Home() {
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             为你的界面，选择一种风格。
           </h1>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            对比配色、字体与组件效果，从一致的视觉规范开始。
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            本 UIUX 基于{' '}
+            <a
+              href="https://ui.shadcn.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:bg-accent"
+            >
+              shadcn/ui
+              <span className="sr-only">（新标签页打开）</span>
+            </a>{' '}
+            的 Nova 风格组件（Base UI）开发，采用{' '}
+            <a
+              href="https://tabler.io/icons"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:bg-accent"
+            >
+              Tabler Icons
+              <span className="sr-only">（新标签页打开）</span>
+            </a>{' '}
+            图标库，并在此基础上扩展配色、字体与组件配置，支持实时预览与导出复用。
           </p>
         </div>
         <Button render={<Link to="/components/button" />} nativeButton={false}>
@@ -407,6 +424,7 @@ export default function Home() {
                 '色板与颜色参考',
                 'https://arco.design/palette/list',
               ],
+              ['Tabler Icons', '图标库', 'https://tabler.io/icons'],
             ].map(([label, description, href]) => (
               <a
                 key={href}

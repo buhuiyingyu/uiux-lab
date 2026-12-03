@@ -155,7 +155,6 @@ function document(scheme) {
     .button-state { display:grid; gap:8px; text-align:center; }
     .button-state small { color:var(--muted-foreground); }
     .note { margin-top:16px; color:var(--muted-foreground); font-size:12px; }
-    footer { padding-block:24px; color:var(--muted-foreground); font-size:12px; }
     ${sharedStyles}
     @media(max-width:720px) {
       .shell { padding-inline:20px; }
@@ -225,7 +224,6 @@ function document(scheme) {
       <p class="note">这里展示组件外观与状态；完整组件交互请在 UIUX 工作台中体验。</p>
     </section>
   </main>
-  <footer class="shell">UIUX Studio · ${scheme.label}内置方案基线 · 可离线打开 · 不包含工作台中的自定义调整</footer>
 </body>
 </html>`
 }
