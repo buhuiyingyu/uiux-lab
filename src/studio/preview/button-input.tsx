@@ -11,6 +11,11 @@ import {
 import { Slider } from '@/design-system/components/slider/slider'
 import { Textarea } from '@/design-system/components/textarea/textarea'
 
+const fieldSizes = [
+  ['lg', '大'],
+  ['default', '中'],
+  ['sm', '小'],
+] as const
 const fieldStates = [
   ['default', '默认'],
   ['hover', '悬停'],
@@ -57,6 +62,13 @@ export function ButtonInputPreview() {
     <div className="form-states">
       <section className="preview-section" aria-label="表单组件尺寸">
         <h2 className="preview-label mb-4">组件尺寸</h2>
+        <div className="mb-3 grid grid-cols-3 gap-4">
+          {fieldSizes.map(([size, label]) => (
+            <span className="preview-label" key={size}>
+              {label}
+            </span>
+          ))}
+        </div>
         <div className="flex flex-col gap-5">
           {(['input', 'icon-input', 'soft-input', 'select'] as const).map(
             (kind) => {
@@ -69,22 +81,9 @@ export function ButtonInputPreview() {
               const Control = kind === 'input' ? Input : InputWithIcon
               return (
                 <div key={kind} role="group" aria-label={`${title}尺寸`}>
-                  <h3 className="preview-label preview-muted mb-3">{title}</h3>
-                  <div className="form-state-fields items-end">
-                    {(
-                      [
-                        ['lg', '大'],
-                        ['default', '中'],
-                        ['sm', '小'],
-                      ] as const
-                    ).map(([size, label]) => (
-                      <div className="preview-stack" key={size}>
-                        <label
-                          className="preview-label"
-                          htmlFor={`${id}-${kind}-${size}`}
-                        >
-                          {label}
-                        </label>
+                  <div className="grid grid-cols-3 items-center gap-4">
+                    {fieldSizes.map(([size, label]) => (
+                      <div className="min-w-0" key={size}>
                         {kind === 'select' ? (
                           <Select items={options}>
                             <SelectTrigger

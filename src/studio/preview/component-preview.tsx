@@ -18,7 +18,7 @@ export function ComponentPreview({
     >
       <ThemeScope
         config={config}
-        className={`min-w-0 ${componentId === 'sidebar' ? 'preview-sidebar-stage h-full min-h-0' : 'min-h-[440px] rounded-xl border'}`}
+        className={`min-w-0 rounded-xl border ${componentId === 'sidebar' ? 'preview-sidebar-stage h-full min-h-0 overflow-hidden' : 'min-h-[440px]'}`}
         data-preview-stage=""
       >
         <PreviewContent
