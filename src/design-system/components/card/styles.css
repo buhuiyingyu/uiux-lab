@@ -16,11 +16,11 @@
 
 .uiux-theme [data-slot='card-title'] {
   font-size: var(--text-heading-3);
-  line-height: 1.4;
+  line-height: var(--leading-heading);
 }
 
 .uiux-theme [data-slot='card-description'] {
   color: var(--muted-foreground);
   font-size: var(--text-ui);
-  line-height: 1.6;
+  line-height: var(--leading-description);
 }

@@ -66,8 +66,7 @@ test('defaults and JSON round-trip preserve inheritance', () => {
   assert.equal(resolvedValue(config, 'input-radius'), 6)
   assert.equal(resolvedValue(config, 'card-radius'), 6)
   assert.equal(resolvedValue(config, 'dialog-radius'), 6)
-  assert.equal(resolvedValue(config, 'button-height'), 32)
-  assert.equal(resolvedValue(config, 'input-height'), 32)
+  assert.equal(resolvedValue(config, 'control-default'), 32)
   assert.equal(resolvedValue(config, 'button-padding-x'), 10)
   assert.equal(resolvedValue(config, 'card-padding'), 16)
   config.values['brand-600'] = '#112233'
@@ -82,6 +81,93 @@ test('defaults and JSON round-trip preserve inheritance', () => {
   assert.equal(resolvedValue(config, 'card-radius'), 4)
   config.values.radius = 10
   assert.equal(resolvedValue(config, 'card-radius'), 10)
+})
+
+test('global dialog typography preserves defaults and supports legacy imports and edits', () => {
+  const defaults = {
+    'font-weight-bold': 700,
+    'leading-heading': 1.4,
+    'leading-description': 1.6,
+  }
+  const legacy = defaultConfig()
+  for (const id of Object.keys(defaults)) delete legacy.values[id]
+  const restored = parseConfig(legacy)
+  for (const [id, value] of Object.entries(defaults)) {
+    assert.equal(restored.values[id], value)
+    assert.equal(cssVariables(restored)[`--${id}`], String(value))
+  }
+  Object.assign(restored.values, {
+    'font-weight-bold': 800,
+    'leading-heading': 1.5,
+    'leading-description': 1.8,
+  })
+  const workbench = applyConfig(
+    defaultWorkbench(),
+    'muse',
+    parseConfig(restored),
+  )
+  for (const { id } of presets) {
+    const variables = cssVariables(workbench.schemes[id])
+    assert.equal(variables['--font-weight-bold'], '800')
+    assert.equal(variables['--leading-heading'], '1.5')
+    assert.equal(variables['--leading-description'], '1.8')
+  }
+})
+
+test('shared typography imports old schemes and exports live Tailwind aliases', () => {
+  const legacy = defaultConfig()
+  const added = [
+    'text-heading-3',
+    'text-control-small',
+    'text-touch-min',
+    'font-weight-regular',
+    'font-weight-semibold',
+    'leading-ui',
+    'leading-caption',
+    'leading-control',
+    'leading-compact',
+    'leading-base',
+    'leading-none',
+    'leading-snug',
+  ]
+  for (const id of added) delete legacy.values[id]
+  const restored = parseConfig(legacy)
+  assert.deepEqual(restored, defaultConfig())
+  Object.assign(restored.values, {
+    'text-ui': 18,
+    'text-caption': 14,
+    'font-weight-regular': 500,
+    'font-weight-semibold': 700,
+    'leading-control': 28,
+    'leading-snug': 1.5,
+  })
+  const workbench = applyConfig(
+    defaultWorkbench(),
+    'muse',
+    parseConfig(restored),
+  )
+  for (const { id } of presets) {
+    const variables = cssVariables(workbench.schemes[id])
+    assert.equal(variables['--text-sm'], 'var(--text-ui)')
+    assert.equal(variables['--text-xs'], 'var(--text-caption)')
+    assert.equal(variables['--text-ui'], '18px')
+    assert.equal(variables['--text-caption'], '14px')
+    assert.equal(variables['--leading-control'], '28px')
+    assert.equal(variables['--leading-snug'], '1.5')
+    assert.equal(variables['--font-weight-regular'], '500')
+    assert.equal(variables['--font-weight-semibold'], '700')
+    assert.equal(
+      variables['--font-weight-normal'],
+      'var(--font-weight-regular)',
+    )
+    const css = exportCss(workbench.schemes[id], '')
+    assert.ok(css.includes('--text-sm: var(--text-ui);'))
+    assert.ok(
+      css.includes(
+        '--text-sm--line-height: calc(var(--leading-control) / var(--text-ui));',
+      ),
+    )
+  }
 })
 
 test('all presets share a white default background without changing button colors', () => {
@@ -163,7 +249,7 @@ test('invalid imports are rejected without modifying defaults', () => {
 
 test('CSS export uses the same variables and scoped bindings as the preview', () => {
   const config = defaultConfig()
-  config.values['button-height'] = 48
+  config.values['control-default'] = 48
   const variables = cssVariables(config)
   const bindingSource = readFileSync(
     new URL(
@@ -185,7 +271,9 @@ test('CSS export uses the same variables and scoped bindings as the preview', ()
   const css = exportCss(config, bindings)
   for (const [key, value] of Object.entries(variables))
     assert.ok(css.includes(`${key}: ${value};`))
-  assert.equal(variables['--button-height'], '48px')
+  assert.equal(variables['--control-default'], '48px')
+  assert.equal(variables['--button-height'], 'var(--control-default)')
+  assert.equal(variables['--input-height'], 'var(--control-default)')
   assert.equal(variables['--primary'], 'var(--brand-600)')
   assert.equal(variables['--card-radius'], 'var(--radius)')
   assert.equal(variables['--dialog-radius'], 'var(--radius)')
@@ -202,6 +290,20 @@ test('CSS export uses the same variables and scoped bindings as the preview', ()
     reference.sections.reduce((sum, section) => sum + section.rows.length, 0),
     204,
   )
+})
+
+test('legacy height overrides migrate to the shared control height', () => {
+  const legacy = defaultConfig()
+  legacy.values['control-default'] = 40
+  legacy.values['button-height'] = 52
+  legacy.values['input-height'] = 36
+  const config = parseConfig(legacy)
+  assert.equal(config.values['control-default'], 40)
+  for (const id of ['button-height', 'input-height']) {
+    assert.ok(!Object.hasOwn(config.values, id))
+    assert.equal(cssVariables(config)[`--${id}`], 'var(--control-default)')
+  }
+  assert.deepEqual(parseConfig(JSON.parse(JSON.stringify(config))), config)
 })
 
 test('contrast computation has known black/white and same-color endpoints', () => {
@@ -232,7 +334,7 @@ test('visual schemes share non-color parameters while preserving separate colors
     'font-sans': 'geist',
     'card-shadow': 'none',
     'duration-base': 200,
-    'button-height': 52,
+    'button-radius': 20,
     'brand-600': '#123456',
   })
   state = applyConfig(state, 'forest', edited)
@@ -252,18 +354,18 @@ test('visual schemes share non-color parameters while preserving separate colors
   assert.equal(resolvedValue(state.schemes.mono, 'primary'), '#27272a')
   const inherited = applyConfig(state, 'muse', {
     ...state.schemes.muse,
-    values: { ...state.schemes.muse.values, 'button-height': null },
+    values: { ...state.schemes.muse.values, 'button-radius': null },
   })
   for (const config of Object.values(inherited.schemes)) {
-    assert.equal(config.values['button-height'], null)
-    assert.equal(resolvedValue(config, 'button-height'), 48)
+    assert.equal(config.values['button-radius'], null)
+    assert.equal(resolvedValue(config, 'button-radius'), 24)
   }
   const reset = applyConfig(inherited, 'muse', presetConfig('muse'))
   for (const config of Object.values(reset.schemes))
     assert.equal(config.values.radius, 6)
   assert.equal(resolvedValue(reset.schemes.forest, 'primary'), '#123456')
   // Shared edits do not mutate prior state or defaults.
-  assert.equal(state.schemes.muse.values['button-height'], 52)
+  assert.equal(state.schemes.muse.values['button-radius'], 20)
   assert.equal(defaultWorkbench().schemes.forest.values.radius, 6)
   assert.throws(() => parseWorkbench({ ...state, active: 'unknown' }))
   assert.throws(() =>
@@ -292,6 +394,8 @@ test('old saved schemes use the active scheme for shared values and retain all c
 test('existing 43-token exports gain defaults for new component parameters', () => {
   const original = defaultConfig()
   original.values.radius = 18
+  original.values['button-height'] = null
+  original.values['input-height'] = null
   for (const item of definitions.filter((item) => item.optionalImport))
     delete original.values[item.id]
   assert.equal(Object.keys(original.values).length, 43)

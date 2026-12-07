@@ -52,9 +52,19 @@ const novaDefaults: Record<string, number> = {
   'space-2': 6,
   'space-6': 16,
 }
+const typographyDefaults: Record<string, number> = {
+  'text-control-small': 12.8,
+  'text-touch-min': 16,
+  'leading-control': 20,
+  'leading-compact': 16,
+  'leading-base': 24,
+  'leading-none': 1,
+  'leading-snug': 1.375,
+}
 function numberDefault(id: string) {
   return (
     novaDefaults[id] ??
+    typographyDefaults[id] ??
     parseFloat(original[id]) * (original[id].endsWith('rem') ? 16 : 1)
   )
 }
@@ -93,7 +103,12 @@ function number(
     max,
     step,
     unit,
-    source: id in novaDefaults ? `Nova 默认值：--${id}` : `原文 --${id}`,
+    source:
+      id in novaDefaults
+        ? `Nova 默认值：--${id}`
+        : id in typographyDefaults
+          ? `全局排版：保留现有组件默认值 --${id}`
+          : `原文 --${id}`,
   }
 }
 
@@ -155,6 +170,62 @@ export const definitions: TokenDefinition[] = [
     source: '用户新增：10px 小字字号',
   },
   number('font-weight-medium', '控件字重', 'type', 400, 700, '', 100),
+  ...[
+    number('text-heading-3', '小标题字号', 'type', 16, 28),
+    number('text-control-small', '紧凑控件字号', 'type', 10, 18, 'px', 0.1),
+    number('text-touch-min', '移动输入最小字号', 'type', 16, 22),
+    number('font-weight-regular', '常规字重', 'type', 100, 900, '', 100),
+    number('font-weight-semibold', '半粗字重', 'type', 400, 900, '', 100),
+    number('leading-ui', '控件文字行高', 'type', 16, 36),
+    number('leading-caption', '辅助文字行高', 'type', 12, 30),
+    number('leading-control', '标准控件行高', 'type', 16, 36),
+    number('leading-compact', '紧凑控件行高', 'type', 12, 30),
+    number('leading-base', '基础文字行高', 'type', 16, 40),
+    number('leading-none', '单行标签行高（倍数）', 'type', 1, 2, '', 0.1),
+    number('leading-snug', '紧凑标题行高（倍数）', 'type', 1, 2, '', 0.025),
+  ].map((item) => ({ ...item, optionalImport: true })),
+  {
+    id: 'font-weight-bold',
+    label: '加粗字重',
+    group: 'type',
+    layer: '基础',
+    kind: 'number',
+    default: 700,
+    min: 400,
+    max: 900,
+    step: 100,
+    unit: '',
+    optionalImport: true,
+    source: '用户确认：全局加粗字重，保持弹窗现有视觉效果',
+  },
+  {
+    id: 'leading-heading',
+    label: '标题行高（倍数）',
+    group: 'type',
+    layer: '基础',
+    kind: 'number',
+    default: 1.4,
+    min: 1,
+    max: 2,
+    step: 0.1,
+    unit: '',
+    optionalImport: true,
+    source: '用户确认：全局标题行高，保持弹窗现有视觉效果',
+  },
+  {
+    id: 'leading-description',
+    label: '说明行高（倍数）',
+    group: 'type',
+    layer: '基础',
+    kind: 'number',
+    default: 1.6,
+    min: 1,
+    max: 2.5,
+    step: 0.1,
+    unit: '',
+    optionalImport: true,
+    source: '用户确认：全局说明行高，保持弹窗现有视觉效果',
+  },
   number('radius', '基础圆角', 'space', 0, 24),
   number('space-2', '元素间距', 'space', 4, 16),
   number('space-4', '标准间距', 'space', 8, 32),

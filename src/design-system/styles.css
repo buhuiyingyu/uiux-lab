@@ -9,6 +9,8 @@
 @import './components/button-group/styles.css';
 @import './components/card/styles.css';
 @import './components/card-list/styles.css';
+@import './components/skill-card/styles.css';
+@import './components/list-feedback/styles.css';
 @import './components/dialog/styles.css';
 @import './components/drawer/styles.css';
 @import './components/input/styles.css';

@@ -7,6 +7,10 @@ import {
 } from '@tabler/icons-react'
 import { CardList, CardListSelectionBar } from './card-list'
 import { Button } from '../button/button'
+import {
+  ListStateControls,
+  type ListPreviewState,
+} from '../../examples/list-state-controls'
 
 const items = [
   {
@@ -84,16 +88,8 @@ const variants = [
   },
 ] as const
 
-const states = [
-  { value: 'default', label: '默认' },
-  { value: 'empty', label: '空状态' },
-  { value: 'loading', label: '列表加载' },
-  { value: 'loading-more', label: '加载更多' },
-  { value: 'end', label: '没有更多数据' },
-] as const
-
 export function CardListPreview() {
-  const [state, setState] = useState<string>('default')
+  const [state, setState] = useState<ListPreviewState>('default')
   const [favorites, setFavorites] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [selected, setSelected] = useState<string[]>([])
@@ -130,34 +126,18 @@ export function CardListPreview() {
     }))
   return (
     <div className="space-y-8">
-      <div className="space-y-3 border-b pb-5">
-        <div
-          className="flex flex-wrap items-center gap-2"
-          role="group"
-          aria-label="列表状态"
-        >
-          <span className="mr-2 text-sm font-medium">列表状态</span>
-          {states.map(({ value, label }) => (
-            <Button
-              key={value}
-              variant={state === value ? 'secondary' : 'ghost'}
-              aria-pressed={state === value}
-              onClick={() => {
-                setState(value)
-                if (value === 'empty' || value === 'loading') setSelected([])
-              }}
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
-        <p className="text-xs text-muted-foreground">
-          三种样式展示同一批卡片，共用多选结果；点击可选中或取消选中，图片右下角可打开更多操作。
-        </p>
+      <ListStateControls
+        value={state}
+        onValueChange={(value) => {
+          setState(value)
+          if (value === 'empty' || value === 'loading') setSelected([])
+        }}
+        description="三种样式展示同一批卡片，共用多选结果；点击可选中或取消选中，图片右下角可打开更多操作。"
+      >
         <p role="status" className="text-xs text-muted-foreground">
           {message}
         </p>
-      </div>
+      </ListStateControls>
       {variants.map(({ value, label, description }, index) => (
         <section key={value} aria-label={label} className="space-y-4">
           <div className="flex items-start gap-3">

@@ -1,7 +1,7 @@
 .uiux-theme [data-slot='dialog-description'] {
   color: var(--muted-foreground);
   font-size: var(--text-ui);
-  line-height: 1.6;
+  line-height: var(--leading-description);
 }
 .uiux-theme [data-slot='dialog-content'] {
   width: min(var(--dialog-width), calc(100vw - 32px));
@@ -19,8 +19,14 @@
 }
 
 .uiux-theme [data-slot='dialog-title'] {
-  font-size: var(--text-heading-3);
-  line-height: 1.4;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-heading);
+}
+
+.uiux-theme [data-slot='dialog-footer'] {
+  padding-block: 8px;
+  background: var(--card);
 }
 
 .uiux-theme [data-slot='dialog-overlay'] {

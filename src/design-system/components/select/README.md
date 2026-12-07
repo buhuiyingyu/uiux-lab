@@ -8,6 +8,8 @@
 
 ## 交互约定
 
+`SelectTrigger` 使用 `size="lg"`、`size="default"`（默认）、`size="sm"` 分别表示大、中、小尺寸，默认高度为 40、32、28px。与按钮、输入框共用 `--control-default`（标准控件高度）：中号使用该高度，大号 +8px，小号 -4px；未设置主题变量时按中号 32px 回退。
+
 下拉浮层统一四周 4px 留白、选项间距 4px、选项上下内边距 4px。悬停与选中使用 `accent` 背景和 `accent-foreground` 文字，选中项保留勾选标记；分组沿用同一间距。
 
 配合 items/value/onValueChange 使用，处理清空时的 null 值；提供可访问名称。浮层在 ThemeScope 中继承当前主题。

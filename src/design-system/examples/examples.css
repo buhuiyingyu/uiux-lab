@@ -11,7 +11,7 @@
 
 .uiux-theme .preview-heading {
   font-size: var(--text-heading-2);
-  line-height: 1.4;
+  line-height: var(--leading-heading);
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.02em;
 }
@@ -28,7 +28,7 @@
 .uiux-theme .preview-label {
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
-  line-height: 1.6;
+  line-height: var(--leading-description);
 }
 
 .uiux-theme .preview-gap {
@@ -60,7 +60,7 @@
 
 .uiux-theme .preview-state {
   font-size: var(--text-ui);
-  line-height: 1.6;
+  line-height: var(--leading-description);
   border-radius: var(--radius-md);
   padding: var(--space-2) var(--space-3);
 }
@@ -178,7 +178,6 @@
 .uiux-theme .form-states [data-slot='select-trigger'] {
   width: 100%;
   min-width: 0;
-  height: var(--input-height);
   border-radius: var(--input-radius);
   font-size: var(--text-ui);
 }
@@ -186,12 +185,6 @@
   border-radius: var(--input-radius);
   font-size: var(--text-ui);
   resize: vertical;
-}
-.uiux-theme .form-states [data-slot='select-trigger'][data-size='sm'] {
-  height: calc(var(--input-height) - 4px);
-}
-.uiux-theme .form-states [data-slot='select-trigger'][data-size='lg'] {
-  height: calc(var(--input-height) + 8px);
 }
 .uiux-theme
   .form-states

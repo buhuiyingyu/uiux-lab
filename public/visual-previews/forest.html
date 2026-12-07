@@ -107,10 +107,18 @@
         --overlay-scrim: rgb(24 24 35 / 32%);
         --z-business-overlay: 10000;
         --text-small: 10px;
-        --button-height: var(--control-default);
+        --text-control-small: 12.8px;
+        --text-touch-min: 16px;
+        --leading-control: 20px;
+        --leading-compact: 16px;
+        --leading-base: 24px;
+        --leading-none: 1;
+        --leading-snug: 1.375;
+        --font-weight-bold: 700;
+        --leading-heading: 1.4;
+        --leading-description: 1.6;
         --button-radius: var(--radius);
         --button-padding-x: calc(var(--space-2) + 4px);
-        --input-height: var(--control-default);
         --input-radius: var(--radius);
         --card-padding: var(--space-6);
         --card-radius: var(--radius);
@@ -153,6 +161,25 @@
         --tabs-radius: var(--radius);
         --tabs-indicator-height: 2px;
         --tabs-active-color: var(--primary);
+        --text-xs: var(--text-caption);
+        --text-xs--line-height: calc(
+          var(--leading-compact) / var(--text-caption)
+        );
+        --text-sm: var(--text-ui);
+        --text-sm--line-height: calc(var(--leading-control) / var(--text-ui));
+        --text-base: var(--text-body);
+        --text-base--line-height: calc(var(--leading-base) / var(--text-body));
+        --text-xl: var(--text-heading-3);
+        --text-xl--line-height: calc(
+          var(--leading-heading-3) / var(--text-heading-3)
+        );
+        --text-2xl: var(--text-heading-2);
+        --text-2xl--line-height: calc(
+          var(--leading-heading-2) / var(--text-heading-2)
+        );
+        --font-weight-normal: var(--font-weight-regular);
+        --button-height: var(--control-default);
+        --input-height: var(--control-default);
         --uiux-sidebar-width: 208px;
         --uiux-sidebar-collapsed-width: 48px;
         --sidebar: var(--card);
@@ -734,7 +761,7 @@
 
       @media (max-width: 480px) {
         .uiux-theme [data-slot='input'] {
-          font-size: max(16px, var(--text-ui));
+          font-size: max(var(--text-touch-min), var(--text-ui));
         }
       }
 

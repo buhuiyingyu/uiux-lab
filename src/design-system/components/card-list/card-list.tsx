@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { Button } from '../button/button'
+import { ListFeedback } from '../list-feedback/list-feedback'
 import {
   IconCheck,
   IconPhoto,
   IconPhotoOff,
-  IconLoader2,
   IconDots,
 } from '@tabler/icons-react'
 import {
@@ -56,7 +56,6 @@ export function CardList({
   emptyAction?: ReactNode
   actionLabel?: string
 }) {
-  const empty = !items.length && !loading
   const selected = new Set(selectedIds)
   return (
     <div data-slot="card-list" data-variant={variant}>
@@ -146,30 +145,15 @@ export function CardList({
           </div>
         ))}
       </div>
-      {empty && (
-        <div data-slot="card-list-empty">
-          <span data-slot="card-list-empty-icon" aria-hidden="true">
-            <IconPhotoOff className="size-8" />
-          </span>
-          <p role="status">{emptyMessage}</p>
-          <p className="text-sm text-muted-foreground">{emptyDescription}</p>
-          {emptyAction}
-        </div>
-      )}
-      <div role="status" aria-live="polite" data-slot="card-list-status">
-        {loading ? (
-          <>
-            <IconLoader2 className="size-4 animate-spin" aria-hidden="true" />
-            {items.length ? '正在加载更多…' : '正在加载列表…'}
-          </>
-        ) : !empty ? (
-          <>
-            <span />
-            {hasMore ? '加载更多数据' : '没有更多数据'}
-            <span />
-          </>
-        ) : null}
-      </div>
+      <ListFeedback
+        itemCount={items.length}
+        loading={loading}
+        hasMore={hasMore}
+        emptyIcon={<IconPhotoOff className="size-8" />}
+        emptyMessage={emptyMessage}
+        emptyDescription={emptyDescription}
+        emptyAction={emptyAction}
+      />
     </div>
   )
 }
@@ -199,7 +183,7 @@ export function CardListSelectionBar({
           清空
         </Button>
         <span role="status" aria-live="polite">
-          已选 <strong>{selectedCount}</strong> 项
+          已选 <strong className="font-bold">{selectedCount}</strong> 项
         </span>
         <Button variant="ghost" disabled={allSelected} onClick={onSelectAll}>
           全选

@@ -9,6 +9,7 @@ import {
   IconLayoutSidebarRight,
   IconTable,
   IconLayoutNavbar,
+  IconSparkles,
 } from '@tabler/icons-react'
 import { definitions } from '@/design-system/foundations/config'
 
@@ -46,9 +47,15 @@ const menu = [
   },
   {
     id: 'card-list',
-    label: '卡片列表',
+    label: '图片卡片',
     icon: IconCarouselHorizontal,
     tokens: ['card-', 'list-', 'button-'],
+  },
+  {
+    id: 'skill-card',
+    label: '技能卡片',
+    icon: IconSparkles,
+    tokens: ['card-', 'button-'],
   },
   {
     id: 'agent-input',

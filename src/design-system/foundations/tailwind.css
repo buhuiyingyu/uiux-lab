@@ -1,3 +1,10 @@
+@theme {
+  --text-control-small: 0.8rem;
+  --leading-none: 1;
+  --leading-heading: 1.4;
+  --font-weight-regular: 400;
+}
+
 @theme inline {
   --font-sans:
     'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;

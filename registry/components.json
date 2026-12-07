@@ -142,10 +142,10 @@
     },
     {
       "id": "card-list",
-      "name": "卡片列表",
-      "description": "无边框图文、有边框图文和纯图片三种卡片列表，支持选中、悬停、空状态、加载提示和没有更多数据。",
+      "name": "图片卡片",
+      "description": "无边框图文、有边框图文和纯图片三种图片卡片，支持选中、悬停、空状态、加载提示和没有更多数据。",
       "kind": "composite",
-      "keywords": ["卡片列表", "card-list"],
+      "keywords": ["图片卡片", "卡片列表", "card-list"],
       "entry": "src/design-system/components/card-list/card-list.tsx",
       "exports": [
         "CardListAction",
@@ -153,7 +153,7 @@
         "CardList",
         "CardListSelectionBar"
       ],
-      "dependencies": ["dropdown-menu", "button"],
+      "dependencies": ["dropdown-menu", "button", "list-feedback"],
       "styles": ["src/design-system/components/card-list/styles.css"],
       "tokens": "src/design-system/components/card-list/tokens.ts",
       "docs": "src/design-system/components/card-list/README.md",
@@ -162,6 +162,7 @@
         "src/design-system/components/button/button.tsx",
         "src/design-system/components/card-list/card-list.tsx",
         "src/design-system/components/dropdown-menu/dropdown-menu.tsx",
+        "src/design-system/components/list-feedback/list-feedback.tsx",
         "src/design-system/foundations/theme-context.ts"
       ]
     },
@@ -288,6 +289,21 @@
       "files": ["src/design-system/components/label/label.tsx"]
     },
     {
+      "id": "list-feedback",
+      "name": "列表状态反馈",
+      "description": "图片卡片和技能卡片共用的空状态、首次加载、加载更多及数据结束提示。",
+      "kind": "primitive",
+      "keywords": ["列表状态", "加载更多", "list-feedback"],
+      "entry": "src/design-system/components/list-feedback/list-feedback.tsx",
+      "exports": ["ListFeedback", "ListFeedbackProps"],
+      "dependencies": [],
+      "styles": ["src/design-system/components/list-feedback/styles.css"],
+      "tokens": null,
+      "docs": "src/design-system/components/list-feedback/README.md",
+      "examples": "src/design-system/components/list-feedback/examples.tsx",
+      "files": ["src/design-system/components/list-feedback/list-feedback.tsx"]
+    },
+    {
       "id": "select",
       "name": "选择器",
       "description": "单选下拉框，支持分组、占位和禁用。",
@@ -402,6 +418,26 @@
       "docs": "src/design-system/components/skeleton/README.md",
       "examples": "src/design-system/components/skeleton/examples.tsx",
       "files": ["src/design-system/components/skeleton/skeleton.tsx"]
+    },
+    {
+      "id": "skill-card",
+      "name": "技能卡片",
+      "description": "图标与文字组成的技能卡片，支持详情入口、空状态、列表加载、加载更多和没有更多数据。",
+      "kind": "composite",
+      "keywords": ["技能卡片", "技能目录", "skill-card"],
+      "entry": "src/design-system/components/skill-card/skill-card.tsx",
+      "exports": ["SkillCardItem", "SkillCard", "SkillCardList"],
+      "dependencies": ["list-feedback", "dropdown-menu"],
+      "styles": ["src/design-system/components/skill-card/styles.css"],
+      "tokens": null,
+      "docs": "src/design-system/components/skill-card/README.md",
+      "examples": "src/design-system/components/skill-card/examples.tsx",
+      "files": [
+        "src/design-system/components/dropdown-menu/dropdown-menu.tsx",
+        "src/design-system/components/list-feedback/list-feedback.tsx",
+        "src/design-system/components/skill-card/skill-card.tsx",
+        "src/design-system/foundations/theme-context.ts"
+      ]
     },
     {
       "id": "slider",

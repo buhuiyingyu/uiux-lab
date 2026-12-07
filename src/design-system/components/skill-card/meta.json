@@ -1,0 +1,14 @@
+{
+  "id": "skill-card",
+  "name": "技能卡片",
+  "description": "图标与文字组成的技能卡片，支持详情入口、空状态、列表加载、加载更多和没有更多数据。",
+  "kind": "composite",
+  "keywords": ["技能卡片", "技能目录", "skill-card"],
+  "entry": "skill-card.tsx",
+  "exports": ["SkillCardItem", "SkillCard", "SkillCardList"],
+  "dependencies": ["list-feedback", "dropdown-menu"],
+  "styles": ["styles.css"],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

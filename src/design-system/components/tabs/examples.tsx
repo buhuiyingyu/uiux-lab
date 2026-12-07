@@ -68,7 +68,7 @@ export function TabsPreview() {
     <div className="space-y-12">
       <section className="space-y-3">
         <div>
-          <h2 className="text-[length:var(--text-ui)] leading-[1.6] font-bold">
+          <h2 className="text-[length:var(--text-ui)] leading-(--leading-description) font-bold">
             下划线页签
           </h2>
           <p className="preview-muted text-xs">
@@ -111,7 +111,7 @@ export function TabsPreview() {
       ).map(({ variant, title, copy }) => (
         <section key={variant} className="space-y-3">
           <div>
-            <h2 className="text-[length:var(--text-ui)] leading-[1.6] font-bold">
+            <h2 className="text-[length:var(--text-ui)] leading-(--leading-description) font-bold">
               {title}
             </h2>
             <p className="preview-muted text-xs">{copy}</p>
@@ -145,7 +145,7 @@ export function TabsPreview() {
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-[length:var(--text-ui)] leading-[1.6] font-bold">
+          <h2 className="text-[length:var(--text-ui)] leading-(--leading-description) font-bold">
             浏览器页签
           </h2>
           <p className="preview-muted text-xs">
@@ -157,7 +157,7 @@ export function TabsPreview() {
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-[length:var(--text-ui)] leading-[1.6] font-bold">
+          <h2 className="text-[length:var(--text-ui)] leading-(--leading-description) font-bold">
             补充用法 · 图标、数量与禁用
           </h2>
           <p className="preview-muted text-xs">

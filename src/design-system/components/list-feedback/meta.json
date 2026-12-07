@@ -1,0 +1,14 @@
+{
+  "id": "list-feedback",
+  "name": "列表状态反馈",
+  "description": "图片卡片和技能卡片共用的空状态、首次加载、加载更多及数据结束提示。",
+  "kind": "primitive",
+  "keywords": ["列表状态", "加载更多", "list-feedback"],
+  "entry": "list-feedback.tsx",
+  "exports": ["ListFeedback", "ListFeedbackProps"],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

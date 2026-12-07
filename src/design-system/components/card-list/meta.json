@@ -1,9 +1,9 @@
 {
   "id": "card-list",
-  "name": "卡片列表",
-  "description": "无边框图文、有边框图文和纯图片三种卡片列表，支持选中、悬停、空状态、加载提示和没有更多数据。",
+  "name": "图片卡片",
+  "description": "无边框图文、有边框图文和纯图片三种图片卡片，支持选中、悬停、空状态、加载提示和没有更多数据。",
   "kind": "composite",
-  "keywords": ["卡片列表", "card-list"],
+  "keywords": ["图片卡片", "卡片列表", "card-list"],
   "entry": "card-list.tsx",
   "exports": [
     "CardListAction",
@@ -11,7 +11,7 @@
     "CardList",
     "CardListSelectionBar"
   ],
-  "dependencies": ["dropdown-menu", "button"],
+  "dependencies": ["dropdown-menu", "button", "list-feedback"],
   "styles": ["styles.css"],
   "tokens": "tokens.ts",
   "docs": "README.md",

@@ -5,6 +5,8 @@ export type { DesignConfig, TokenDefinition, TokenValue } from './types'
 const original = reference.tokens as Record<string, string>
 // 已统一为公共样式的旧参数仅在读取旧方案时忽略，不再保存或导出。
 const retiredParameters = [
+  'button-height',
+  'input-height',
   'tabs-text-color',
   'list-selected-border-color',
   'list-selected-border-width',
@@ -137,6 +139,23 @@ export function cssVariables(config: DesignConfig): Record<string, string> {
     values[`--${item.id}`] = css
   }
   Object.assign(values, {
+    // Tailwind 文字工具类与组件 CSS 共用排版变量，保留原有默认行高比例。
+    '--text-xs': 'var(--text-caption)',
+    '--text-xs--line-height':
+      'calc(var(--leading-compact) / var(--text-caption))',
+    '--text-sm': 'var(--text-ui)',
+    '--text-sm--line-height': 'calc(var(--leading-control) / var(--text-ui))',
+    '--text-base': 'var(--text-body)',
+    '--text-base--line-height': 'calc(var(--leading-base) / var(--text-body))',
+    '--text-xl': 'var(--text-heading-3)',
+    '--text-xl--line-height':
+      'calc(var(--leading-heading-3) / var(--text-heading-3))',
+    '--text-2xl': 'var(--text-heading-2)',
+    '--text-2xl--line-height':
+      'calc(var(--leading-heading-2) / var(--text-heading-2))',
+    '--font-weight-normal': 'var(--font-weight-regular)',
+    '--button-height': 'var(--control-default)',
+    '--input-height': 'var(--control-default)',
     '--uiux-sidebar-width': values['--sidebar-width'],
     '--uiux-sidebar-collapsed-width': values['--sidebar-collapsed-width'],
     '--card-foreground': 'var(--foreground)',

@@ -1,0 +1,176 @@
+.uiux-theme [data-slot='skill-card-list'] {
+  container: skill-cards / inline-size;
+}
+
+.uiux-theme [data-slot='skill-card-grid'] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.uiux-theme [data-slot='skill-card'] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 130px;
+  padding: var(--card-padding);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, var(--card));
+  border-radius: var(--card-radius);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.uiux-theme [data-slot='skill-card'] {
+  text-align: left;
+  font-size: var(--text-ui);
+  line-height: var(--leading-description);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base),
+    border-color var(--duration-base);
+}
+
+.uiux-theme [data-slot='skill-card']:not([data-disabled]):hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  box-shadow: var(--card-shadow);
+}
+
+.uiux-theme
+  [data-slot='skill-card']:has([data-slot='skill-card-open']:focus-visible) {
+  background: var(--accent);
+}
+
+.uiux-theme [data-slot='skill-card'][data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.uiux-theme [data-slot='skill-card-icon'] {
+  --skill-icon-color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--skill-icon-color);
+  background: color-mix(in srgb, var(--skill-icon-color) 7%, var(--card));
+}
+
+.uiux-theme [data-tone='teal'] [data-slot='skill-card-icon'] {
+  --skill-icon-color: #00a99d;
+}
+.uiux-theme [data-tone='orange'] [data-slot='skill-card-icon'] {
+  --skill-icon-color: var(--warning);
+}
+.uiux-theme [data-tone='pink'] [data-slot='skill-card-icon'] {
+  --skill-icon-color: #e83e9a;
+}
+.uiux-theme [data-tone='blue'] [data-slot='skill-card-icon'] {
+  --skill-icon-color: #3185ff;
+}
+.uiux-theme [data-tone='violet'] [data-slot='skill-card-icon'] {
+  --skill-icon-color: #8760ff;
+}
+
+.uiux-theme [data-slot='skill-card-icon'] svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+
+.uiux-theme [data-slot='skill-card-body'] {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.uiux-theme [data-slot='skill-card-title'] {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.uiux-theme [data-slot='skill-card-description'] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  color: var(--muted-foreground);
+}
+
+.uiux-theme [data-slot='skill-card-footer'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: auto;
+  color: var(--muted-foreground);
+  font-size: var(--text-caption);
+  padding-right: 24px;
+}
+
+.uiux-theme [data-slot='skill-card-open'] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: inherit;
+}
+
+.uiux-theme [data-slot='skill-card-more'] {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--popover-foreground);
+  box-shadow: none;
+  cursor: pointer;
+  transition: color var(--duration-base);
+}
+
+.uiux-theme
+  [data-slot='skill-card-more']:is(:hover, :focus-visible, [data-popup-open]) {
+  background: transparent;
+  color: var(--accent-foreground);
+}
+
+.uiux-theme [data-slot='skill-card-more']:disabled {
+  cursor: not-allowed;
+}
+
+@container skill-cards (max-width: 1279px) {
+  .uiux-theme [data-slot='skill-card-grid'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container skill-cards (max-width: 959px) {
+  .uiux-theme [data-slot='skill-card-grid'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container skill-cards (max-width: 599px) {
+  .uiux-theme [data-slot='skill-card-grid'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

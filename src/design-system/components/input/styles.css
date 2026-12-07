@@ -33,6 +33,6 @@
 
 @media (max-width: 480px) {
   .uiux-theme [data-slot='input'] {
-    font-size: max(16px, var(--text-ui));
+    font-size: max(var(--text-touch-min), var(--text-ui));
   }
 }
