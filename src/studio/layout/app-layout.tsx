@@ -37,6 +37,11 @@ import { isPresetId, presets } from '@/design-system/foundations/presets'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
+// 仅隐藏导航入口，保留组件页面、预览与导出。
+const visibleMenuItems = componentCatalog.filter(
+  ({ id }) => id !== 'drawer' && id !== 'agent-input' && id !== 'table',
+)
+
 function ComponentMenu({
   onNavigate,
   collapsed = false,
@@ -66,7 +71,7 @@ function ComponentMenu({
         <IconHome className="size-4 shrink-0" aria-hidden="true" />
         <span className={collapsed ? 'sr-only' : undefined}>首页</span>
       </Button>
-      {componentCatalog.map(({ id, label, icon: Icon }) => (
+      {visibleMenuItems.map(({ id, label, icon: Icon }) => (
         <Button
           render={<NavLink to={`/components/${id}`} onClick={onNavigate} />}
           nativeButton={false}

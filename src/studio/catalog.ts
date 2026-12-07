@@ -29,7 +29,7 @@ const menu = [
   },
   {
     id: 'button-input',
-    label: '表单',
+    label: '输入组件',
     icon: IconPointer,
     tokens: ['button-', 'input-'],
   },
