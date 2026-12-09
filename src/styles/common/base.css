@@ -15,10 +15,6 @@
   select {
     -webkit-tap-highlight-color: transparent;
   }
-  ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

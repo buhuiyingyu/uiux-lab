@@ -1,5 +1,11 @@
-import { useRef, type ReactNode } from 'react'
-import { IconDots, IconSparkles } from '@tabler/icons-react'
+import { useId, useRef, type ReactNode } from 'react'
+import {
+  IconChartBar,
+  IconDots,
+  IconInfoCircle,
+  IconSparkles,
+} from '@tabler/icons-react'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip/tooltip'
 import { ListFeedback } from '../list-feedback/list-feedback'
 import {
   DropdownMenu,
@@ -101,6 +107,103 @@ export function SkillCardList({
         emptyIcon={<IconSparkles className="size-8" />}
         emptyMessage="暂无技能"
         emptyDescription="还没有可展示的技能，添加后即可查看。"
+        emptyAction={emptyAction}
+      />
+    </div>
+  )
+}
+
+export type MetricCardItem = {
+  id: string
+  title: string
+  value: string
+  description: string
+  info: string
+  icon?: ReactNode
+}
+
+export function MetricCard({
+  item,
+  selected = false,
+  onSelect,
+}: {
+  item: MetricCardItem
+  selected?: boolean
+  onSelect: (item: MetricCardItem) => void
+}) {
+  const infoId = useId()
+  return (
+    <div data-slot="metric-card" data-selected={selected || undefined}>
+      <button
+        type="button"
+        data-slot="metric-card-select"
+        aria-label={`${item.title}：${item.value}`}
+        aria-pressed={selected}
+        onClick={() => onSelect(item)}
+      />
+      <div data-slot="metric-card-header">
+        <span data-slot="metric-card-icon" aria-hidden="true">
+          {item.icon ?? <IconChartBar />}
+        </span>
+        <span data-slot="metric-card-title">{item.title}</span>
+        <Tooltip>
+          <TooltipTrigger
+            data-slot="metric-card-info"
+            aria-label={`${item.title}说明`}
+            aria-describedby={infoId}
+          >
+            <IconInfoCircle aria-hidden="true" />
+          </TooltipTrigger>
+          <TooltipContent id={infoId} role="tooltip">
+            {item.info}
+          </TooltipContent>
+        </Tooltip>
+      </div>
+      <span data-slot="metric-card-value">{item.value}</span>
+      <span data-slot="metric-card-description">{item.description}</span>
+    </div>
+  )
+}
+
+export function MetricCardList({
+  items,
+  selectedId,
+  onSelect,
+  loading = false,
+  hasMore = true,
+  emptyAction,
+}: {
+  items: readonly MetricCardItem[]
+  selectedId: string
+  onSelect: (item: MetricCardItem) => void
+  loading?: boolean
+  hasMore?: boolean
+  emptyAction?: ReactNode
+}) {
+  return (
+    <div data-slot="metric-card-list">
+      <div
+        data-slot="metric-card-grid"
+        role="group"
+        aria-label="数据指标"
+        aria-busy={loading}
+      >
+        {items.map((item) => (
+          <MetricCard
+            key={item.id}
+            item={item}
+            selected={item.id === selectedId}
+            onSelect={onSelect}
+          />
+        ))}
+      </div>
+      <ListFeedback
+        itemCount={items.length}
+        loading={loading}
+        hasMore={hasMore}
+        emptyIcon={<IconChartBar className="size-8" />}
+        emptyMessage="暂无数据指标"
+        emptyDescription="还没有可展示的数据指标，添加后即可查看。"
         emptyAction={emptyAction}
       />
     </div>

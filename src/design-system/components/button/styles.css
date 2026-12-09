@@ -149,10 +149,38 @@
   text-decoration-line: underline;
 }
 
+[data-slot='button'][data-variant='ghost'][data-size^='icon'][aria-pressed='true']:not(
+    :disabled
+  ) {
+  color: var(--primary);
+}
+
 .uiux-theme [data-slot='button']:disabled {
   background: var(--disabled);
   color: var(--disabled-foreground);
   opacity: 1;
+}
+
+[data-slot='button'][data-variant='plain'],
+.uiux-theme [data-slot='button'][data-variant='link']:disabled,
+.uiux-theme [data-slot='button'][data-variant='plain'] {
+  background: transparent;
+}
+
+[data-slot='button'][data-variant='plain']:is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled) {
+  color: var(--primary-hover);
+}
+
+[data-slot='button'][data-variant='plain']:is(
+    :active,
+    [data-preview-state='active']
+  ):not(:disabled) {
+  color: var(--primary-active);
 }
 
 .uiux-theme [data-slot='button'] svg {

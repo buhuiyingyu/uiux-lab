@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import {
   IconDownload,
+  IconEye,
+  IconInfoCircle,
   IconLoader2,
   IconPlus,
+  IconSearch,
+  IconSettings,
   IconStar,
   IconTrash,
 } from '@tabler/icons-react'
 import { Button } from '@/design-system/components/button/button'
 import { ButtonGroupPreview } from '@/design-system/components/button-group/examples'
-import { Feedback } from '@/design-system/examples/feedback'
 import type { PreviewProps } from '@/design-system/examples/types'
 
 const buttonTypes = [
@@ -30,7 +33,6 @@ const buttonStates = [
 ] as const
 
 export function ButtonsPreview({ config }: PreviewProps) {
-  const [message, setMessage] = useState('点击按钮体验操作反馈。')
   const [starred, setStarred] = useState(false)
 
   return (
@@ -39,11 +41,7 @@ export function ButtonsPreview({ config }: PreviewProps) {
         <h2 className="preview-label mb-4">按钮类型</h2>
         <div className="preview-gap flex flex-wrap">
           {buttonTypes.map(([variant, label]) => (
-            <Button
-              key={variant}
-              variant={variant}
-              onClick={() => setMessage(`已点击${label}。`)}
-            >
+            <Button key={variant} variant={variant}>
               {label}
             </Button>
           ))}
@@ -60,11 +58,7 @@ export function ButtonsPreview({ config }: PreviewProps) {
               ['sm', '小按钮'],
             ] as const
           ).map(([size, label]) => (
-            <Button
-              key={size}
-              size={size}
-              onClick={() => setMessage(`已点击${label}。`)}
-            >
+            <Button key={size} size={size}>
               {label}
             </Button>
           ))}
@@ -89,9 +83,6 @@ export function ButtonsPreview({ config }: PreviewProps) {
                     aria-label={`${label} · ${stateLabel}`}
                     disabled={state === 'disabled' || state === 'loading'}
                     aria-busy={state === 'loading' ? true : undefined}
-                    onClick={() =>
-                      setMessage(`已点击${label}的${stateLabel}状态示例。`)
-                    }
                   >
                     {state === 'loading' && (
                       <IconLoader2
@@ -134,7 +125,6 @@ export function ButtonsPreview({ config }: PreviewProps) {
               aria-pressed={variant === 'ghost' ? starred : undefined}
               onClick={() => {
                 if (variant === 'ghost') setStarred(!starred)
-                setMessage(`已${label}演示内容。`)
               }}
             >
               <Icon
@@ -153,16 +143,39 @@ export function ButtonsPreview({ config }: PreviewProps) {
           >
             <IconDownload aria-hidden="true" />
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => setMessage('已点击新建项目按钮。')}
-          >
+          <Button variant="outline">
             <IconPlus aria-hidden="true" />
             新建项目
           </Button>
         </div>
       </section>
-      <Feedback>{message}</Feedback>
+      <section className="preview-section">
+        <h2 className="preview-label mb-2">图标 · 纯展示</h2>
+        <p className="preview-label preview-muted mb-4">
+          无背景静态图标，不响应悬停、点击或键盘聚焦。
+        </p>
+        <div className="preview-gap flex flex-wrap items-center">
+          {(
+            [
+              ['下载', IconDownload],
+              ['查看', IconEye],
+              ['搜索', IconSearch],
+              ['收藏', IconStar],
+              ['设置', IconSettings],
+              ['信息', IconInfoCircle],
+            ] as const
+          ).map(([label, Icon]) => (
+            <span
+              key={label}
+              className="inline-flex size-[var(--button-height)] items-center justify-center text-foreground [&_svg]:size-[var(--icon-control)]"
+              role="img"
+              aria-label={`${label}图标`}
+            >
+              <Icon aria-hidden="true" />
+            </span>
+          ))}
+        </div>
+      </section>
     </>
   )
 }

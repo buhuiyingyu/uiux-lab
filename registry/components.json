@@ -422,12 +422,25 @@
     {
       "id": "skill-card",
       "name": "技能卡片",
-      "description": "图标与文字组成的技能卡片，支持详情入口、空状态、列表加载、加载更多和没有更多数据。",
+      "description": "技能入口与数据指标卡片，支持详情、列表状态、指标切换和信息提示。",
       "kind": "composite",
-      "keywords": ["技能卡片", "技能目录", "skill-card"],
+      "keywords": [
+        "技能卡片",
+        "技能目录",
+        "数据指标",
+        "metric-card",
+        "skill-card"
+      ],
       "entry": "src/design-system/components/skill-card/skill-card.tsx",
-      "exports": ["SkillCardItem", "SkillCard", "SkillCardList"],
-      "dependencies": ["list-feedback", "dropdown-menu"],
+      "exports": [
+        "SkillCardItem",
+        "SkillCard",
+        "SkillCardList",
+        "MetricCardItem",
+        "MetricCard",
+        "MetricCardList"
+      ],
+      "dependencies": ["list-feedback", "dropdown-menu", "tooltip"],
       "styles": ["src/design-system/components/skill-card/styles.css"],
       "tokens": null,
       "docs": "src/design-system/components/skill-card/README.md",
@@ -436,6 +449,7 @@
         "src/design-system/components/dropdown-menu/dropdown-menu.tsx",
         "src/design-system/components/list-feedback/list-feedback.tsx",
         "src/design-system/components/skill-card/skill-card.tsx",
+        "src/design-system/components/tooltip/tooltip.tsx",
         "src/design-system/foundations/theme-context.ts"
       ]
     },

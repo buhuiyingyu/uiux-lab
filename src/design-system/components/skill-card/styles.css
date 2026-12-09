@@ -8,13 +8,23 @@
   gap: var(--space-6);
 }
 
+.uiux-theme :is([data-slot='skill-card'], [data-slot='metric-card']) {
+  /* 一行标题、两行简介、一行分类，加上内边距、文字间距和边框。 */
+  min-height: max(
+    130px,
+    calc(
+      var(--card-padding) * 2 + (var(--text-ui) * 3 + var(--text-caption)) *
+        var(--leading-description) + 18px
+    )
+  );
+}
+
 .uiux-theme [data-slot='skill-card'] {
   position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
   min-width: 0;
-  min-height: 130px;
   padding: var(--card-padding);
   border: 1px solid color-mix(in srgb, var(--border) 55%, var(--card));
   border-radius: var(--card-radius);
@@ -171,6 +181,153 @@
 }
 @container skill-cards (max-width: 599px) {
   .uiux-theme [data-slot='skill-card-grid'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.uiux-theme [data-slot='metric-card-list'] {
+  container: metric-cards / inline-size;
+}
+
+.uiux-theme [data-slot='metric-card-grid'] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.uiux-theme [data-slot='metric-card'] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--card-padding);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, var(--card));
+  border-radius: var(--card-radius);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  color: var(--foreground);
+  transition:
+    background-color var(--duration-base),
+    border-color var(--duration-base);
+}
+
+.uiux-theme [data-slot='metric-card']:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.uiux-theme [data-slot='metric-card'][data-selected] {
+  background: var(--active);
+}
+
+.uiux-theme [data-slot='metric-card'][data-selected]::after {
+  position: absolute;
+  inset: 0;
+  border-bottom: 2px solid var(--primary);
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
+}
+
+.uiux-theme
+  [data-slot='metric-card']:has(
+    [data-slot='metric-card-select']:focus-visible
+  ) {
+  background: var(--accent);
+}
+
+.uiux-theme [data-slot='metric-card-select'] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.uiux-theme [data-slot='metric-card-header'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.uiux-theme [data-slot='metric-card-icon'] {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+}
+
+.uiux-theme [data-slot='metric-card-title'] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.uiux-theme [data-slot='metric-card-info'] {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: help;
+}
+
+.uiux-theme
+  [data-slot='metric-card-info']:is(:hover, :focus-visible, [data-popup-open]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.uiux-theme
+  :is([data-slot='metric-card-icon'], [data-slot='metric-card-info'])
+  svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.5;
+}
+
+.uiux-theme [data-slot='metric-card-value'] {
+  margin-top: var(--space-2);
+  font-size: var(--text-heading-2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.uiux-theme [data-slot='metric-card-description'] {
+  margin-top: var(--space-2);
+  color: var(--muted-foreground);
+  font-size: var(--text-caption);
+  line-height: var(--leading-description);
+  overflow-wrap: anywhere;
+}
+
+@container metric-cards (max-width: 1199px) {
+  .uiux-theme [data-slot='metric-card-grid'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container metric-cards (max-width: 799px) {
+  .uiux-theme [data-slot='metric-card-grid'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container metric-cards (max-width: 479px) {
+  .uiux-theme [data-slot='metric-card-grid'] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
