@@ -53,7 +53,7 @@ const editorGroups = [
       'primary-foreground',
     ],
   ],
-  ['状态颜色', ['success', 'warning', 'destructive']],
+  ['状态颜色', ['active', 'success', 'warning', 'destructive']],
   ['操作颜色覆盖', ['primary', 'primary-hover', 'primary-active', 'ring']],
 ] as const
 

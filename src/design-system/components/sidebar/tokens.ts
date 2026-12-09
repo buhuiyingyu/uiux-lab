@@ -125,8 +125,8 @@ export const tokens: TokenDefinition[] = [
     layer: '组件',
     kind: 'color',
     default: null,
-    inherit: 'primary',
-    source: '继承品牌浅色背景，仅当前选中项有背景，上级不加背景',
+    inherit: 'active',
+    source: '继承全局 Active 选中背景，仅当前选中项有背景，上级不加背景',
     optionalImport: true,
   },
   {

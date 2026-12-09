@@ -59,10 +59,15 @@
 
 .uiux-theme
   [data-slot='button']:is(
-    [data-variant='outline'],
     [data-variant='secondary'],
     [data-variant='ghost']
   ):is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled),
+[data-slot='button']:is([data-variant='secondary'], [data-variant='ghost']):is(
     :hover,
     :focus-visible,
     [data-preview-state='hover'],
@@ -73,12 +78,37 @@
 }
 
 .uiux-theme
+  [data-slot='button'][data-variant='outline']:is(
+    :hover,
+    :focus-visible,
+    [data-preview-state='hover'],
+    [data-preview-state='focus']
+  ):not(:disabled) {
+  background: var(--card);
+  border-color: var(--primary-hover);
+  color: var(--primary-hover);
+}
+
+.uiux-theme
+  [data-slot='button'][data-variant='outline']:is(
+    :active,
+    [data-preview-state='active']
+  ):not(:disabled) {
+  background: var(--card);
+  border-color: var(--primary-active);
+  color: var(--primary-active);
+}
+
+.uiux-theme
   [data-slot='button']:is(
-    [data-variant='outline'],
     [data-variant='secondary'],
     [data-variant='ghost']
-  ):is(:active, [data-preview-state='active']):not(:disabled) {
-  background: color-mix(in oklab, var(--accent), var(--foreground) 10%);
+  ):is(:active, [data-preview-state='active']):not(:disabled),
+[data-slot='button']:is([data-variant='secondary'], [data-variant='ghost']):is(
+    :active,
+    [data-preview-state='active']
+  ):not(:disabled) {
+  background: color-mix(in srgb, var(--accent), var(--primary) 6%);
   color: var(--accent-foreground);
 }
 

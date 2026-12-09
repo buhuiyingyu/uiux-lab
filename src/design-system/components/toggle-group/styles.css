@@ -1,0 +1,26 @@
+.uiux-theme [data-slot='toggle-group-item'] {
+  color: var(--foreground);
+}
+
+.uiux-theme [data-slot='toggle-group-item'][data-variant='outline'] {
+  background: var(--card);
+  border-color: var(--border);
+}
+
+.uiux-theme
+  [data-slot='toggle-group-item']:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.uiux-theme
+  [data-slot='toggle-group-item'][aria-pressed='true']:not(:disabled) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.uiux-theme [data-slot='toggle-group-item']:disabled {
+  background: var(--disabled);
+  color: var(--disabled-foreground);
+  opacity: 1;
+}

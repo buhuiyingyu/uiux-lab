@@ -1,0 +1,14 @@
+{
+  "id": "toggle-group",
+  "name": "切换按钮组",
+  "description": "基于 shadcn/ui Base UI 的单选或多选切换按钮组。",
+  "kind": "primitive",
+  "keywords": ["分段选择", "toggle-group"],
+  "entry": "toggle-group.tsx",
+  "exports": ["ToggleGroup", "ToggleGroupItem"],
+  "dependencies": [],
+  "styles": ["styles.css"],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

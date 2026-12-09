@@ -106,6 +106,7 @@
         --icon-large: 24px;
         --overlay-scrim: rgb(24 24 35 / 32%);
         --z-business-overlay: 10000;
+        --active: var(--accent);
         --text-small: 10px;
         --text-control-small: 12.8px;
         --text-touch-min: 16px;
@@ -136,7 +137,7 @@
         --menu-foreground: var(--foreground);
         --menu-hover-background: var(--menu-active-background);
         --menu-hover-foreground: var(--menu-active-foreground);
-        --menu-active-background: var(--accent);
+        --menu-active-background: var(--active);
         --menu-active-foreground: var(--primary-hover);
         --menu-disabled-foreground: var(--muted-foreground);
         --page-padding: 24px;
@@ -575,23 +576,40 @@
         box-shadow: none;
       }
 
-      /* 全局聚焦不增加边框或外圈，保留控件自身边框。 */
+      /* 聚焦不增加外圈；表单输入控件仅改变原边框颜色。 */
       :focus-visible {
         outline: none;
         box-shadow: none;
       }
 
       :where(
-        button,
-        a,
-        input,
-        textarea,
-        select,
-        [role='button'],
-        [role='tab'],
-        [role='combobox']
-      ):focus-visible {
+          button,
+          a,
+          input,
+          textarea,
+          select,
+          [role='button'],
+          [role='tab'],
+          [role='combobox']
+        ):focus-visible:not(
+          [data-slot='input'],
+          [data-slot='textarea'],
+          [data-slot='select-trigger']
+        ) {
         background-color: var(--accent);
+      }
+
+      :is([data-slot='textarea'], [data-slot='select-trigger']):is(
+          :focus-visible,
+          [data-preview-state='focus']
+        ):not(:disabled):not([aria-invalid='true']) {
+        border-color: var(--ring);
+      }
+
+      /* 选中背景在悬停和键盘聚焦时仍保持一致。 */
+      [data-slot='select-item'][data-selected],
+      [data-slot='button'][aria-current='page'] {
+        background-color: var(--active);
       }
 
       .uiux-theme [data-slot='button'] {
@@ -655,7 +673,15 @@
 
       .uiux-theme
         [data-slot='button']:is(
-          [data-variant='outline'],
+          [data-variant='secondary'],
+          [data-variant='ghost']
+        ):is(
+          :hover,
+          :focus-visible,
+          [data-preview-state='hover'],
+          [data-preview-state='focus']
+        ):not(:disabled),
+      [data-slot='button']:is(
           [data-variant='secondary'],
           [data-variant='ghost']
         ):is(
@@ -669,12 +695,37 @@
       }
 
       .uiux-theme
+        [data-slot='button'][data-variant='outline']:is(
+          :hover,
+          :focus-visible,
+          [data-preview-state='hover'],
+          [data-preview-state='focus']
+        ):not(:disabled) {
+        background: var(--card);
+        border-color: var(--primary-hover);
+        color: var(--primary-hover);
+      }
+
+      .uiux-theme
+        [data-slot='button'][data-variant='outline']:is(
+          :active,
+          [data-preview-state='active']
+        ):not(:disabled) {
+        background: var(--card);
+        border-color: var(--primary-active);
+        color: var(--primary-active);
+      }
+
+      .uiux-theme
         [data-slot='button']:is(
-          [data-variant='outline'],
+          [data-variant='secondary'],
+          [data-variant='ghost']
+        ):is(:active, [data-preview-state='active']):not(:disabled),
+      [data-slot='button']:is(
           [data-variant='secondary'],
           [data-variant='ghost']
         ):is(:active, [data-preview-state='active']):not(:disabled) {
-        background: color-mix(in oklab, var(--accent), var(--foreground) 10%);
+        background: color-mix(in srgb, var(--accent), var(--primary) 6%);
         color: var(--accent-foreground);
       }
 
@@ -749,8 +800,22 @@
         border-color: var(--destructive);
       }
 
-      .uiux-theme [data-slot='input']:focus-visible {
-        background: var(--accent);
+      .uiux-theme
+        [data-slot='input']:is(
+          :focus-visible,
+          [data-preview-state='focus']
+        ):not(:disabled),
+      [data-slot='input']:is(:focus-visible, [data-preview-state='focus']):not(
+          :disabled
+        ) {
+        border-color: var(--ring);
+      }
+
+      [data-slot='input'][aria-invalid='true']:is(
+          :focus-visible,
+          [data-preview-state='focus']
+        ):not(:disabled) {
+        border-color: var(--destructive);
       }
 
       .uiux-theme [data-slot='input']:disabled {
@@ -983,6 +1048,18 @@
               ><small>--primary-foreground</small>
             </div>
           </div>
+          <div class="swatch" data-token="active">
+            <div
+              class="swatch-color"
+              style="background: var(--active)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>Active 选中背景</strong
+              ><code data-token-value="active">#EEEEEE</code
+              ><small>--active</small>
+            </div>
+          </div>
           <div class="swatch" data-token="success">
             <div
               class="swatch-color"
@@ -1197,7 +1274,7 @@
           <div class="button-state">
             <button type="button" data-slot="button" data-variant="outline">
               次要按钮</button
-            ><small>描边</small>
+            ><small>次要</small>
           </div>
           <div class="button-state">
             <button

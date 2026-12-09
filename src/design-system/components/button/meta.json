@@ -1,7 +1,7 @@
 {
   "id": "button",
   "name": "按钮",
-  "description": "基础操作，支持主要、次级、描边、透明、危险和禁用状态。",
+  "description": "基础操作，支持主要、次要、中性、透明、危险和链接按钮，以及禁用状态。",
   "kind": "primitive",
   "keywords": ["按钮", "button"],
   "entry": "button.tsx",

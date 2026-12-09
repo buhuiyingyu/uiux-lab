@@ -14,6 +14,7 @@ import css12 from '../components/table/styles.css?raw'
 import css13 from '../components/tabs/styles.css?raw'
 import css14 from '../components/skill-card/styles.css?raw'
 import css15 from '../components/list-feedback/styles.css?raw'
+import css16 from '../components/toggle-group/styles.css?raw'
 
 export const styleBindings = [
   css0,
@@ -32,4 +33,5 @@ export const styleBindings = [
   css13,
   css14,
   css15,
+  css16,
 ].join('\n')

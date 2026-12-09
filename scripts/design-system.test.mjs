@@ -58,6 +58,27 @@ test('platform palette is the default in the workbench, preview and light theme'
   assert.deepEqual(parseWorkbench(JSON.parse(JSON.stringify(saved))), saved)
 })
 
+test('active background migrates old schemes and saves independent color overrides', () => {
+  const legacy = presetConfig('forest')
+  delete legacy.values.active
+  const config = parseConfig(legacy)
+  assert.equal(config.values.active, null)
+  assert.equal(resolvedValue(config, 'active'), '#edf3f1')
+  assert.equal(cssVariables(config)['--active'], 'var(--accent)')
+  config.values.active = '#ddeeff'
+  const saved = applyConfig(defaultWorkbench(), 'forest', config)
+  const restored = parseWorkbench(JSON.parse(JSON.stringify(saved)))
+  assert.equal(resolvedValue(restored.schemes.forest, 'active'), '#ddeeff')
+  assert.equal(resolvedValue(restored.schemes.muse, 'active'), '#f0f1ff')
+  assert.equal(resolvedValue(config, 'menu-active-background'), '#ddeeff')
+  assert.equal(cssVariables(config)['--active'], '#ddeeff')
+  assert.match(exportCss(config, ''), /--active: #ddeeff;/)
+  config.values['menu-active-background'] = '#abcdef'
+  assert.equal(resolvedValue(config, 'menu-active-background'), '#abcdef')
+  config.values.active = null
+  assert.equal(resolvedValue(config, 'active'), '#edf3f1')
+})
+
 test('defaults and JSON round-trip preserve inheritance', () => {
   const config = defaultConfig()
   assert.deepEqual(parseConfig(JSON.parse(JSON.stringify(config))), config)
@@ -505,7 +526,7 @@ test('menu and page settings preserve inheritance, saved overrides and preset is
   assert.equal(resolvedValue(config, 'menu-active-background'), '#ebebeb')
   assert.equal(
     cssVariables(config)['--menu-active-background'],
-    'var(--accent)',
+    'var(--active)',
   )
   Object.assign(config.values, {
     'sidebar-width': 256,

@@ -173,7 +173,7 @@
   .form-state-input-soft:is(:focus-visible, [data-preview-state='focus']):not(
     :disabled
   ) {
-  background: var(--accent);
+  background: var(--muted);
 }
 .uiux-theme .form-states [data-slot='select-trigger'] {
   width: 100%;
@@ -192,17 +192,10 @@
     [data-slot='input'],
     [data-slot='textarea'],
     [data-slot='select-trigger']
-  ):is(:hover, [data-preview-state='hover']):not(:disabled) {
+  ):is(:hover, [data-preview-state='hover']):not(:disabled):not(
+    :focus-visible
+  ):not([data-preview-state='focus']):not([aria-invalid='true']) {
   border-color: var(--primary);
-}
-.uiux-theme
-  .form-states
-  :is(
-    [data-slot='input'],
-    [data-slot='textarea'],
-    [data-slot='select-trigger']
-  ):is(:focus-visible, [data-preview-state='focus']):not(:disabled) {
-  background: var(--accent);
 }
 .uiux-theme
   .form-states

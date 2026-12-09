@@ -26,6 +26,7 @@
   --muted: #f4f4f5;
   --muted-foreground: #62626f;
   --accent: #f0f1ff;
+  --active: var(--accent);
   --accent-foreground: #3b43d4;
   --border: #e4e4e7;
   --input: #8b8fa3;

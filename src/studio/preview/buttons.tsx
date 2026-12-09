@@ -13,8 +13,8 @@ import type { PreviewProps } from '@/design-system/examples/types'
 
 const buttonTypes = [
   ['default', '主要按钮'],
-  ['secondary', '次级按钮'],
-  ['outline', '描边按钮'],
+  ['outline', '次要按钮'],
+  ['secondary', '中性按钮'],
   ['ghost', '透明按钮'],
   ['destructive', '危险按钮'],
   ['link', '链接按钮'],

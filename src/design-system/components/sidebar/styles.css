@@ -1,3 +1,11 @@
+[data-slot='button'][data-sidebar='trigger'][data-variant='outline']:is(
+    :hover,
+    :focus-visible,
+    :active
+  ):not(:disabled) {
+  border-color: var(--border);
+}
+
 .uiux-theme [data-slot='sidebar-menu-button'],
 .uiux-theme [data-slot='sidebar-menu-sub-button'] {
   height: var(--menu-row-height);

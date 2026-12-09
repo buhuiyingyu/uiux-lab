@@ -95,8 +95,8 @@ export function resolvedValue(
   const value = config.values[id]
   if (value !== null) return value
   const inherited = resolvedValue(config, item.inherit!)
-  // The menu's inherited background follows the same brand tint as --accent.
-  if (id === 'menu-active-background') {
+  // 选中背景默认使用品牌浅色，与 --accent 保持相同的派生规则。
+  if (id === 'active') {
     if (inherited === original.primary) return original.accent
     const hex = String(inherited)
     return `#${[1, 3, 5]
@@ -122,8 +122,7 @@ export function cssVariables(config: DesignConfig): Record<string, string> {
   for (const item of definitions) {
     const value = config.values[item.id]
     let css: string
-    if (value === null && item.id === 'menu-active-background')
-      css = 'var(--accent)'
+    if (value === null && item.id === 'active') css = 'var(--accent)'
     else if (value === null)
       css = item.offset
         ? `calc(var(--${item.inherit}) + ${item.offset}px)`

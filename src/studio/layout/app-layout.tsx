@@ -64,7 +64,7 @@ function ComponentMenu({
           'min-h-11 h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5',
           collapsed && 'justify-center px-0',
           pathname === '/'
-            ? 'bg-accent text-accent-foreground'
+            ? 'bg-active text-accent-foreground'
             : 'text-muted-foreground',
         )}
       >
@@ -82,7 +82,7 @@ function ComponentMenu({
             'min-h-11 h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5',
             collapsed && 'justify-center px-0',
             pathname === `/components/${id}`
-              ? 'bg-accent text-accent-foreground'
+              ? 'bg-active text-accent-foreground'
               : 'text-muted-foreground',
           )}
         >
@@ -117,6 +117,15 @@ export function AppLayout() {
       ).length
     : 0
   useEffect(() => {
+    const style = document.documentElement.style
+    if (config.values.active !== null)
+      style.setProperty('--active', String(config.values.active))
+    else style.removeProperty('--active')
+    return () => {
+      style.removeProperty('--active')
+    }
+  }, [config.values.active])
+  useEffect(() => {
     document.title = `${title} · ${import.meta.env.VITE_APP_TITLE || 'UIUX Studio'}`
     if (previousPath.current !== pathname) {
       mainRef.current?.focus()
@@ -145,6 +154,7 @@ export function AppLayout() {
         )}
       >
         <Button
+          data-sidebar="trigger"
           variant="outline"
           size="icon-xs"
           className="absolute top-20 -right-3 z-30 rounded-full bg-card shadow-sm aria-expanded:bg-card"

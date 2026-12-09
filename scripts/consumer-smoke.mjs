@@ -13,6 +13,8 @@ import {
 // A real consumer built only from the asset closure, with no studio or app files.
 const registry = buildRegistry()
 const ids = [
+  'button-group',
+  'toggle-group',
   'agent-input',
   'card-list',
   'dialog',
@@ -54,6 +56,8 @@ import { parseThemeSnapshot } from './design-system/foundations/theme-snapshot'
 import { AgentInput } from './design-system/components/agent-input/agent-input'
 import { CardList } from './design-system/components/card-list/card-list'
 import { Button } from './design-system/components/button/button'
+import { ButtonGroup } from './design-system/components/button-group/button-group'
+import { ToggleGroup, ToggleGroupItem } from './design-system/components/toggle-group/toggle-group'
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from './design-system/components/dialog/dialog'
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription } from './design-system/components/drawer/drawer'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './design-system/components/select/select'
@@ -68,6 +72,10 @@ function Scope({ name, config }: { name: string; config: typeof theme }) {
   const [selected, setSelected] = useState<string[]>([])
   return <ThemeScope config={config} className="space-y-4 p-6" data-consumer={name}>
     <h1>{name}</h1>
+    <ToggleGroup aria-label="独立时间范围" variant="outline" spacing={0} defaultValue={['week']}>
+      <ToggleGroupItem value="today">今天</ToggleGroupItem><ToggleGroupItem value="week">本周</ToggleGroupItem><ToggleGroupItem value="month">本月</ToggleGroupItem><ToggleGroupItem value="disabled" disabled>不可用</ToggleGroupItem>
+    </ToggleGroup>
+    <ButtonGroup aria-label="独立相关操作" data-separated="false"><Button variant="outline">保存</Button><Button variant="outline">收藏</Button><Button variant="outline" disabled>发布</Button></ButtonGroup>
     <AgentInput value={value} onValueChange={setValue} onSubmit={text => {setSent(text); setValue('')}} prompts={['快捷提示']} />
     <p role="status">{sent}</p>
     <div className="flex flex-wrap gap-2">

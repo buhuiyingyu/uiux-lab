@@ -119,6 +119,11 @@ export const definitions: TokenDefinition[] = [
   color('primary', '主要操作', 'brand-600'),
   color('primary-hover', '主要操作 · 悬停', 'brand-700'),
   color('primary-active', '主要操作 · 按下', 'brand-800'),
+  {
+    ...color('active', 'Active 选中背景', 'primary'),
+    optionalImport: true,
+    source: '选中状态背景，默认继承品牌浅色，可独立覆盖',
+  },
   color('primary-foreground', '主要操作文字'),
   color('ring', '焦点颜色', 'primary'),
   {

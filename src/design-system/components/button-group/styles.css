@@ -29,3 +29,21 @@
   > [data-variant='outline'] {
   border-left-width: 1px;
 }
+
+/* 连接式按钮沿用原生合并边框，交互只改变填充和文字，避免缺边。 */
+.uiux-theme
+  [data-slot='button-group']
+  > [data-slot='button'][data-variant='outline']:not(:disabled) {
+  border-color: var(--border);
+}
+
+.uiux-theme
+  [data-slot='button-group']
+  > [data-slot='button'][data-variant='outline']:is(
+    :hover,
+    :focus-visible,
+    :active
+  ):not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}

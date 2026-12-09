@@ -18,21 +18,38 @@ button:disabled {
   box-shadow: none;
 }
 
-/* 全局聚焦不增加边框或外圈，保留控件自身边框。 */
+/* 聚焦不增加外圈；表单输入控件仅改变原边框颜色。 */
 :focus-visible {
   outline: none;
   box-shadow: none;
 }
 
 :where(
-  button,
-  a,
-  input,
-  textarea,
-  select,
-  [role='button'],
-  [role='tab'],
-  [role='combobox']
-):focus-visible {
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [role='button'],
+    [role='tab'],
+    [role='combobox']
+  ):focus-visible:not(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  ) {
   background-color: var(--accent);
+}
+
+:is([data-slot='textarea'], [data-slot='select-trigger']):is(
+    :focus-visible,
+    [data-preview-state='focus']
+  ):not(:disabled):not([aria-invalid='true']) {
+  border-color: var(--ring);
+}
+
+/* 选中背景在悬停和键盘聚焦时仍保持一致。 */
+[data-slot='select-item'][data-selected],
+[data-slot='button'][aria-current='page'] {
+  background-color: var(--active);
 }

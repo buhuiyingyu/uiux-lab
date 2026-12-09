@@ -21,8 +21,21 @@
   border-color: var(--destructive);
 }
 
-.uiux-theme [data-slot='input']:focus-visible {
-  background: var(--accent);
+.uiux-theme
+  [data-slot='input']:is(:focus-visible, [data-preview-state='focus']):not(
+    :disabled
+  ),
+[data-slot='input']:is(:focus-visible, [data-preview-state='focus']):not(
+    :disabled
+  ) {
+  border-color: var(--ring);
+}
+
+[data-slot='input'][aria-invalid='true']:is(
+    :focus-visible,
+    [data-preview-state='focus']
+  ):not(:disabled) {
+  border-color: var(--destructive);
 }
 
 .uiux-theme [data-slot='input']:disabled {

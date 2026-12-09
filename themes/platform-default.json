@@ -12,6 +12,7 @@
       "primary": null,
       "primary-hover": null,
       "primary-active": null,
+      "active": null,
       "primary-foreground": "#ffffff",
       "ring": null,
       "background": "#ffffff",

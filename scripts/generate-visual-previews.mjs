@@ -192,7 +192,7 @@ function document(scheme) {
     <section id="palette" aria-labelledby="palette-title">
       <div class="section-head"><h2 id="palette-title">配色体系</h2><p>品牌色定义操作，语义色表达状态。</p></div>
       <div class="brand-grid">${swatches(['brand-600', 'brand-700', 'brand-800'])}</div>
-      <div class="swatch-grid">${swatches(['background', 'card', 'foreground', 'muted-foreground', 'border', 'input', 'primary-foreground', 'success', 'warning', 'destructive'])}</div>
+      <div class="swatch-grid">${swatches(['background', 'card', 'foreground', 'muted-foreground', 'border', 'input', 'primary-foreground', 'active', 'success', 'warning', 'destructive'])}</div>
     </section>
     <section id="typography" aria-labelledby="typography-title">
       <div class="section-head"><h2 id="typography-title">字体与排版</h2><p>三套方案共用字体与排版参数</p></div>
@@ -218,7 +218,7 @@ function document(scheme) {
         <div class="button-state"><button type="button" data-slot="button" data-variant="default">主要按钮</button><small>默认</small></div>
         <div class="button-state"><button type="button" data-slot="button" data-variant="default" data-preview-state="hover">主要按钮</button><small>悬停</small></div>
         <div class="button-state"><button type="button" data-slot="button" data-variant="default" data-preview-state="active">主要按钮</button><small>按下</small></div>
-        <div class="button-state"><button type="button" data-slot="button" data-variant="outline">次要按钮</button><small>描边</small></div>
+        <div class="button-state"><button type="button" data-slot="button" data-variant="outline">次要按钮</button><small>次要</small></div>
         <div class="button-state"><button type="button" data-slot="button" data-variant="default" disabled>不可用</button><small>禁用</small></div>
       </div>
       <p class="note">这里展示组件外观与状态；完整组件交互请在 UIUX 工作台中体验。</p>

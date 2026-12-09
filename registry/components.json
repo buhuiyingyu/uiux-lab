@@ -82,7 +82,7 @@
     {
       "id": "button",
       "name": "按钮",
-      "description": "基础操作，支持主要、次级、描边、透明、危险和禁用状态。",
+      "description": "基础操作，支持主要、次要、中性、透明、危险和链接按钮，以及禁用状态。",
       "kind": "primitive",
       "keywords": ["按钮", "button"],
       "entry": "src/design-system/components/button/button.tsx",
@@ -522,6 +522,21 @@
       "docs": "src/design-system/components/textarea/README.md",
       "examples": "src/design-system/components/textarea/examples.tsx",
       "files": ["src/design-system/components/textarea/textarea.tsx"]
+    },
+    {
+      "id": "toggle-group",
+      "name": "切换按钮组",
+      "description": "基于 shadcn/ui Base UI 的单选或多选切换按钮组。",
+      "kind": "primitive",
+      "keywords": ["分段选择", "toggle-group"],
+      "entry": "src/design-system/components/toggle-group/toggle-group.tsx",
+      "exports": ["ToggleGroup", "ToggleGroupItem"],
+      "dependencies": [],
+      "styles": ["src/design-system/components/toggle-group/styles.css"],
+      "tokens": null,
+      "docs": "src/design-system/components/toggle-group/README.md",
+      "examples": "src/design-system/components/toggle-group/examples.tsx",
+      "files": ["src/design-system/components/toggle-group/toggle-group.tsx"]
     },
     {
       "id": "tooltip",

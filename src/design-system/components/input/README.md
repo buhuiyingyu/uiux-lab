@@ -12,6 +12,8 @@
 
 配合 Label 与唯一 id 使用；错误通过 aria-invalid 和 aria-describedby 关联说明。校验和异步保存由调用方负责。
 
+聚焦仅改变原边框颜色，使用当前主题的 `--ring`，底色保持原样，不显示 ring 外圈；错误输入聚焦保留错误色边框，同样不显示外圈。实际交互、固定聚焦示例、配置台与导出样式保持一致。
+
 ## 示例与依赖
 
 [examples.tsx](./examples.tsx) 是可运行用法；其中的演示文案、数据和反馈属于示例，不进入正式组件。依赖清单及资源路径见 [meta.json](./meta.json)，执行 `pnpm assets input` 可获取含传递依赖的文件清单。
