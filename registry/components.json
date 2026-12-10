@@ -259,6 +259,45 @@
       ]
     },
     {
+      "id": "file-list",
+      "name": "文件列表",
+      "description": "文件图标、名称与描述、来源、创建者列表，支持分页和图标操作。",
+      "kind": "composite",
+      "keywords": ["文件列表", "文件管理", "file-list"],
+      "entry": "src/design-system/components/file-list/file-list.tsx",
+      "exports": [
+        "FileList",
+        "FileListProps",
+        "FileListItem",
+        "FileListAction"
+      ],
+      "dependencies": [
+        "button",
+        "pagination",
+        "table",
+        "dropdown-menu",
+        "tooltip",
+        "skeleton",
+        "list-feedback"
+      ],
+      "styles": ["src/design-system/components/file-list/styles.css"],
+      "tokens": null,
+      "docs": "src/design-system/components/file-list/README.md",
+      "examples": "src/design-system/components/file-list/examples.tsx",
+      "files": [
+        "src/design-system/components/button/button.tsx",
+        "src/design-system/components/dropdown-menu/dropdown-menu.tsx",
+        "src/design-system/components/file-list/file-list-model.ts",
+        "src/design-system/components/file-list/file-list.tsx",
+        "src/design-system/components/list-feedback/list-feedback.tsx",
+        "src/design-system/components/pagination/pagination.tsx",
+        "src/design-system/components/skeleton/skeleton.tsx",
+        "src/design-system/components/table/table.tsx",
+        "src/design-system/components/tooltip/tooltip.tsx",
+        "src/design-system/foundations/theme-context.ts"
+      ]
+    },
+    {
       "id": "input",
       "name": "输入框",
       "description": "带原生输入语义的单行文本控件。",
@@ -302,6 +341,32 @@
       "docs": "src/design-system/components/list-feedback/README.md",
       "examples": "src/design-system/components/list-feedback/examples.tsx",
       "files": ["src/design-system/components/list-feedback/list-feedback.tsx"]
+    },
+    {
+      "id": "pagination",
+      "name": "分页",
+      "description": "shadcn Base Nova 分页，包含页码、前后翻页及省略号。",
+      "kind": "primitive",
+      "keywords": ["分页", "pagination"],
+      "entry": "src/design-system/components/pagination/pagination.tsx",
+      "exports": [
+        "Pagination",
+        "PaginationContent",
+        "PaginationEllipsis",
+        "PaginationItem",
+        "PaginationLink",
+        "PaginationNext",
+        "PaginationPrevious"
+      ],
+      "dependencies": ["button"],
+      "styles": [],
+      "tokens": null,
+      "docs": "src/design-system/components/pagination/README.md",
+      "examples": "src/design-system/components/pagination/examples.tsx",
+      "files": [
+        "src/design-system/components/button/button.tsx",
+        "src/design-system/components/pagination/pagination.tsx"
+      ]
     },
     {
       "id": "select",

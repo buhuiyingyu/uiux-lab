@@ -1,0 +1,232 @@
+.uiux-theme [data-slot='file-list'] {
+  container: file-list / inline-size;
+  min-width: 0;
+  font-size: var(--text-ui);
+}
+
+.uiux-theme [data-slot='file-list-pagination'] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.uiux-theme [data-slot='file-list-surface'] {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+.uiux-theme [data-slot='file-list'] table {
+  table-layout: fixed;
+}
+.uiux-theme [data-slot='file-list'] .file-source-column {
+  width: 16%;
+}
+.uiux-theme [data-slot='file-list'] .file-creator-column {
+  width: 12%;
+}
+.uiux-theme [data-slot='file-list'] .file-actions-column {
+  width: calc(3 * max(32px, var(--button-height)) + 32px);
+}
+.uiux-theme [data-slot='file-list'] :is(th, td) {
+  padding-inline: 12px;
+}
+.uiux-theme [data-slot='file-list'] thead tr {
+  height: 40px;
+}
+.uiux-theme [data-slot='file-list'] tbody tr {
+  height: max(68px, var(--table-row-height));
+}
+.uiux-theme [data-slot='file-list'] tbody tr:hover {
+  background: var(--accent);
+}
+.uiux-theme [data-slot='file-list'] td:not(.file-name-cell) {
+  color: var(--muted-foreground);
+}
+.uiux-theme [data-slot='file-list-info'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.uiux-theme [data-slot='file-list-icon'] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  color: var(--primary);
+  background: var(--brand-50);
+}
+.uiux-theme [data-slot='file-list-icon'] svg {
+  width: 18px;
+  height: 18px;
+}
+.uiux-theme [data-slot='file-list-icon'][data-type='report'] {
+  color: #8760ff;
+  background: color-mix(in srgb, #8760ff 10%, var(--card));
+}
+.uiux-theme [data-slot='file-list-icon'][data-type='spreadsheet'] {
+  color: var(--success);
+  background: var(--success-soft);
+}
+.uiux-theme [data-slot='file-list-icon'][data-type='image'] {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+.uiux-theme [data-slot='file-list-icon'][data-type='other'] {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+.uiux-theme [data-slot='file-list-text'] {
+  min-width: 0;
+  flex: 1;
+}
+.uiux-theme
+  :is([data-slot='file-list-name'], [data-slot='file-list-description']) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uiux-theme [data-slot='file-list-name'] {
+  text-align: left;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+.uiux-theme
+  [data-slot='file-list']
+  tbody
+  tr:hover
+  [data-slot='file-list-name'] {
+  color: var(--primary);
+}
+.uiux-theme [data-slot='file-list-description'] {
+  margin-top: 4px;
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  color: var(--muted-foreground);
+}
+.uiux-theme :is(.file-source-cell, .file-creator-cell) > span:last-child {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.uiux-theme [data-slot='file-list-actions'] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.uiux-theme [data-slot='file-list-actions'] [data-slot='button'] {
+  padding: 0;
+  width: max(32px, var(--button-height));
+  min-width: max(32px, var(--button-height));
+  height: max(32px, var(--button-height));
+}
+.uiux-theme [data-slot='file-list-pagination'] {
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+  color: var(--muted-foreground);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+.uiux-theme .file-mobile-label {
+  display: none;
+}
+.uiux-theme [data-slot='file-list-skeleton-row'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.uiux-theme [data-slot='file-list-skeleton-row']:last-child {
+  border-bottom: 0;
+}
+.uiux-theme [data-slot='file-list-error'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.uiux-theme [data-slot='file-list-error'] > :is(svg, p:nth-of-type(2)) {
+  color: var(--muted-foreground);
+}
+
+@container file-list (max-width: 719px) {
+  .uiux-theme
+    [data-slot='file-list-pagination']
+    [data-slot='pagination-content']
+    a
+    > span {
+    display: none;
+  }
+  .uiux-theme [data-slot='file-list'] colgroup {
+    display: none;
+  }
+  .uiux-theme [data-slot='file-list'] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .uiux-theme [data-slot='file-list'] :is(table, tbody) {
+    display: block;
+    width: 100%;
+  }
+  .uiux-theme [data-slot='file-list'] tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    height: auto;
+    padding: 16px 12px;
+  }
+  .uiux-theme [data-slot='file-list'] td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    font-size: var(--text-caption);
+  }
+  .uiux-theme [data-slot='file-list'] .file-name-cell {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+  .uiux-theme [data-slot='file-list'] .file-source-cell {
+    grid-column: 1;
+  }
+  .uiux-theme [data-slot='file-list'] .file-creator-cell {
+    grid-column: 1;
+  }
+  .uiux-theme [data-slot='file-list'] .file-actions-cell {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: end;
+  }
+  .uiux-theme .file-mobile-label {
+    display: inline;
+  }
+  .uiux-theme :is(.file-source-cell, .file-creator-cell) > span:last-child {
+    max-width: calc(100% - 4em);
+  }
+}
+
+@media (pointer: coarse) {
+  .uiux-theme [data-slot='file-list-actions'] [data-slot='button'] {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .uiux-theme [data-slot='file-list'] .file-actions-column {
+    width: 172px;
+  }
+}

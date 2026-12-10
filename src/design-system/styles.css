@@ -18,6 +18,7 @@
 @import './components/label/styles.css';
 @import './components/sidebar/styles.css';
 @import './components/table/styles.css';
+@import './components/file-list/styles.css';
 @import './components/tabs/styles.css';
 /* Scan component classes even when this source library lives outside the host app. */
 @source './components';

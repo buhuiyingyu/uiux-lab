@@ -17,6 +17,7 @@ const ids = [
   'toggle-group',
   'agent-input',
   'card-list',
+  'file-list',
   'dialog',
   'drawer',
   'input',
@@ -55,6 +56,7 @@ import { ThemeScope } from './design-system/foundations/theme-scope'
 import { parseThemeSnapshot } from './design-system/foundations/theme-snapshot'
 import { AgentInput } from './design-system/components/agent-input/agent-input'
 import { CardList } from './design-system/components/card-list/card-list'
+import { FileList } from './design-system/components/file-list/file-list'
 import { Button } from './design-system/components/button/button'
 import { ButtonGroup } from './design-system/components/button-group/button-group'
 import { ToggleGroup, ToggleGroupItem } from './design-system/components/toggle-group/toggle-group'
@@ -86,6 +88,7 @@ function Scope({ name, config }: { name: string; config: typeof theme }) {
       <TooltipProvider><Tooltip><TooltipTrigger render={<Button />}>独立提示</TooltipTrigger><TooltipContent>说明</TooltipContent></Tooltip></TooltipProvider>
     </div>
     <CardList items={[{id:'one',title:'卡片一'},{id:'two',title:'卡片二'}]} selectedIds={selected} onSelectionChange={setSelected} />
+    <FileList items={[{id:'file',name:'独立文件',type:'document',source:'手动上传',creator:'测试用户',updatedAt:'2026-08-19T10:42:00+08:00'}]} onPreview={file => setSent(file.name)} />
   </ThemeScope>
 }
 createRoot(document.getElementById('root')!).render(<><Scope name="默认方案" config={theme} /><Scope name="自定义方案" config={custom} /></>)

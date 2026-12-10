@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import {
   IconDeviceDesktop,
-  IconChevronRight,
-  IconChevronLeft,
+  IconMinus,
   IconAdjustmentsHorizontal,
+  IconSettings,
   IconDeviceMobile,
 } from '@tabler/icons-react'
 import { Button } from '@/design-system/components/button/button'
@@ -44,7 +44,19 @@ export default function DesignStudio() {
   const { config, message } = useDesignSystem()
   const [viewport, setViewport] = useState('fluid')
   const [panelCollapsed, setPanelCollapsed] = useState(false)
+  const collapseButton = useRef<HTMLButtonElement>(null)
+  const expandButton = useRef<HTMLButtonElement>(null)
+  const previousPanelCollapsed = useRef(panelCollapsed)
   const scrollArea = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (previousPanelCollapsed.current !== panelCollapsed) {
+      const button = panelCollapsed
+        ? expandButton.current
+        : collapseButton.current
+      button?.focus({ preventScroll: true })
+      previousPanelCollapsed.current = panelCollapsed
+    }
+  }, [panelCollapsed])
   useEffect(() => {
     scrollArea.current?.scrollTo(0, 0)
   }, [componentId])
@@ -61,27 +73,24 @@ export default function DesignStudio() {
         'relative h-full min-h-0 lg:grid',
         panelCollapsed
           ? 'lg:grid-cols-[minmax(0,1fr)]'
-          : 'lg:grid-cols-[minmax(0,1fr)_300px]',
+          : 'lg:grid-cols-[minmax(0,1fr)_324px]',
       )}
     >
       <Button
+        ref={expandButton}
         variant="outline"
-        size="icon-xs"
+        size="icon-lg"
         className={cn(
-          'absolute top-5 z-30 hidden rounded-full bg-card aria-expanded:bg-card lg:inline-flex',
-          panelCollapsed ? 'right-4 shadow-md' : 'right-[288px] shadow-sm',
+          'studio-parameter-fab absolute right-6 bottom-6 z-30 hidden size-12 rounded-full bg-card',
+          panelCollapsed && 'lg:inline-flex',
         )}
-        aria-label={panelCollapsed ? '展开视觉参数面板' : '收起视觉参数面板'}
-        title={panelCollapsed ? '展开视觉参数面板' : '收起视觉参数面板'}
-        aria-expanded={!panelCollapsed}
+        aria-label="展开视觉参数面板"
+        title="展开视觉参数面板"
+        aria-expanded={false}
         aria-controls="desktop-parameter-panel"
-        onClick={() => setPanelCollapsed((collapsed) => !collapsed)}
+        onClick={() => setPanelCollapsed(false)}
       >
-        {panelCollapsed ? (
-          <IconChevronLeft aria-hidden="true" />
-        ) : (
-          <IconChevronRight aria-hidden="true" />
-        )}
+        <IconSettings className="size-5" aria-hidden="true" />
       </Button>
       <div className="flex h-full min-h-0 min-w-0 flex-col">
         <div
@@ -199,9 +208,28 @@ export default function DesignStudio() {
       </div>
       <div
         id="desktop-parameter-panel"
-        className={cn('hidden min-h-0 border-l', !panelCollapsed && 'lg:block')}
+        className={cn(
+          'm-3 hidden min-h-0 overflow-hidden rounded-xl border bg-card shadow-sm',
+          !panelCollapsed && 'lg:block',
+        )}
       >
-        <ParameterPanel componentId={component.id} />
+        <ParameterPanel
+          componentId={component.id}
+          headerAction={
+            <Button
+              ref={collapseButton}
+              variant="ghost"
+              size="icon"
+              aria-label="收起视觉参数面板"
+              title="收起视觉参数面板"
+              aria-expanded
+              aria-controls="desktop-parameter-panel"
+              onClick={() => setPanelCollapsed(true)}
+            >
+              <IconMinus aria-hidden="true" />
+            </Button>
+          }
+        />
       </div>
     </div>
   )

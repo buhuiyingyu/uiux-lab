@@ -1,3 +1,11 @@
+/* 悬浮按钮的层级投影在键盘聚焦时保持，不作为焦点外圈。 */
+.studio-parameter-fab,
+.studio-parameter-fab:focus-visible {
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 24%),
+    0 2px 8px rgb(0 0 0 / 16%);
+}
+
 /* 浅色默认值来自平台颜色配置 reference.json；预览参数由 tokens.ts 管理。 */
 :root {
   --radius: 6px;

@@ -15,7 +15,7 @@
     "typecheck": "tsc -b",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --experimental-strip-types scripts/theme.test.mjs && node --experimental-strip-types scripts/design-system.test.mjs && node --experimental-strip-types scripts/assets.test.mjs && pnpm previews:check",
+    "test": "node --experimental-strip-types scripts/theme.test.mjs && node --experimental-strip-types scripts/design-system.test.mjs && node --experimental-strip-types scripts/assets.test.mjs && node --experimental-strip-types scripts/file-list.test.mjs && pnpm previews:check",
     "previews:build": "node --experimental-strip-types scripts/generate-visual-previews.mjs",
     "previews:check": "node --experimental-strip-types scripts/generate-visual-previews.mjs --check",
     "registry:build": "node --experimental-strip-types scripts/build-registry.mjs",

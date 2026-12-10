@@ -1,0 +1,22 @@
+{
+  "id": "file-list",
+  "name": "文件列表",
+  "description": "文件图标、名称与描述、来源、创建者列表，支持分页和图标操作。",
+  "kind": "composite",
+  "keywords": ["文件列表", "文件管理", "file-list"],
+  "entry": "file-list.tsx",
+  "exports": ["FileList", "FileListProps", "FileListItem", "FileListAction"],
+  "dependencies": [
+    "button",
+    "pagination",
+    "table",
+    "dropdown-menu",
+    "tooltip",
+    "skeleton",
+    "list-feedback"
+  ],
+  "styles": ["styles.css"],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}

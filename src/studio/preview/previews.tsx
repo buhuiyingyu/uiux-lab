@@ -10,6 +10,7 @@ import { CardListPreview } from '@/design-system/components/card-list/examples'
 import { SkillCardPreview } from '@/design-system/components/skill-card/examples'
 import { AgentInputPreview } from '@/design-system/components/agent-input/examples'
 import { TablePreview } from '@/design-system/components/table/examples'
+import { FileListPreview } from '@/design-system/components/file-list/examples'
 import { TabsPreview } from '@/design-system/components/tabs/examples'
 
 const previews: Record<ComponentId, ComponentType<PreviewProps>> = {
@@ -22,6 +23,7 @@ const previews: Record<ComponentId, ComponentType<PreviewProps>> = {
   'skill-card': SkillCardPreview,
   'agent-input': AgentInputPreview,
   table: TablePreview,
+  'file-list': FileListPreview,
   tabs: TabsPreview,
 }
 

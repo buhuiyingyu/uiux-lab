@@ -1,5 +1,10 @@
-import { useId, useState } from 'react'
-import { IconRotate2, IconSearch } from '@tabler/icons-react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
+import {
+  IconCheck,
+  IconCopy,
+  IconRotate2,
+  IconSearch,
+} from '@tabler/icons-react'
 import {
   Accordion,
   AccordionContent,
@@ -20,7 +25,6 @@ import {
 import { useDesignSystem } from '../context'
 import { componentDefinitions, type ComponentId } from '../catalog'
 import {
-  definitions,
   groups,
   resolvedValue,
   type TokenDefinition,
@@ -33,6 +37,13 @@ export function ParameterField({
 }) {
   const { config, baseline, setValue, announce } = useDesignSystem()
   const value = resolvedValue(config, item.id)
+  const [copiedValue, setCopiedValue] = useState<string | null>(null)
+  const [copying, setCopying] = useState(false)
+  useEffect(() => {
+    if (copiedValue === null) return
+    const timer = window.setTimeout(() => setCopiedValue(null), 2000)
+    return () => window.clearTimeout(timer)
+  }, [copiedValue])
   const [draft, setDraft] = useState<{
     base: string | number
     text: string
@@ -42,6 +53,20 @@ export function ParameterField({
   const changed = config.values[item.id] !== baseline.values[item.id]
   const fieldId = useId()
   const inputId = `parameter-${item.id}-${fieldId}`
+  async function copyColor() {
+    setCopying(true)
+    setCopiedValue(null)
+    const color = String(value)
+    try {
+      await navigator.clipboard.writeText(color)
+      setCopiedValue(color)
+      announce('')
+    } catch {
+      announce(`无法复制「${item.label}」，请选中颜色值手动复制。`)
+    } finally {
+      setCopying(false)
+    }
+  }
   function edit(raw: string) {
     const valid =
       item.kind === 'color'
@@ -60,7 +85,7 @@ export function ParameterField({
     } else setDraft({ base: value, text: raw })
   }
   return (
-    <div className="space-y-2.5 border-b py-4 last:border-0">
+    <div className="space-y-1.5 border-b py-2.5 last:border-0">
       <div className="flex items-center justify-between gap-2">
         <Label htmlFor={inputId} className="text-sm">
           {item.label}
@@ -82,6 +107,23 @@ export function ParameterField({
           >
             <IconRotate2 className="size-3" aria-hidden="true" />
           </Button>
+          {item.kind === 'color' && (
+            <Button
+              type="button"
+              size="icon-xs"
+              variant="ghost"
+              disabled={copying}
+              aria-label={`复制${item.label}颜色`}
+              title={copiedValue === String(value) ? '已复制' : '复制当前颜色'}
+              onClick={copyColor}
+            >
+              {copiedValue === String(value) ? (
+                <IconCheck className="size-3 text-primary" aria-hidden="true" />
+              ) : (
+                <IconCopy className="size-3" aria-hidden="true" />
+              )}
+            </Button>
+          )}
         </div>
       </div>
       {item.kind === 'select' ? (
@@ -104,7 +146,7 @@ export function ParameterField({
           </SelectContent>
         </Select>
       ) : (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {item.kind === 'color' ? (
             <Input
               type="color"
@@ -152,7 +194,6 @@ export function ParameterField({
                   announce(`「${item.label}」输入无效，已恢复上一个有效值。`)
                 }
               }}
-              aria-describedby={`${inputId}-hint`}
               className={`font-mono text-xs ${item.unit ? 'pr-8' : ''}`}
             />
             {item.unit && (
@@ -163,32 +204,17 @@ export function ParameterField({
           </div>
         </div>
       )}
-      <p
-        id={`${inputId}-hint`}
-        className="break-words font-mono text-[11px] leading-5 text-muted-foreground"
-      >
-        --{item.id}
-        {inherited && (
-          <span className="block font-sans">
-            继承{' '}
-            {item.id === 'menu-active-background'
-              ? '品牌浅色背景'
-              : definitions.find((entry) => entry.id === item.inherit)?.label}
-            {item.offset ? ` + ${item.offset}px` : ''}
-          </span>
-        )}
-        {item.kind === 'number' && !inherited && (
-          <span className="ml-2 font-sans">
-            {item.min}–{item.max}
-            {item.unit}
-          </span>
-        )}
-      </p>
     </div>
   )
 }
 
-export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
+export function ParameterPanel({
+  componentId,
+  headerAction,
+}: {
+  componentId: ComponentId
+  headerAction?: ReactNode
+}) {
   const [search, setSearch] = useState('')
   const [openGroups, setOpenGroups] = useState([
     'menu',
@@ -258,12 +284,14 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
       className="h-full min-h-0 min-w-0 overflow-y-auto bg-card"
       aria-label="视觉参数配置"
     >
-      <div className="sticky top-0 z-10 space-y-3 border-b bg-card p-5">
+      <div className="sticky top-0 z-10 space-y-2 border-b bg-card p-4">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">视觉参数</h2>
-          <span className="font-mono text-xs text-muted-foreground">
-            {relevant.length} TOKENS
-          </span>
+          {headerAction ?? (
+            <span className="font-mono text-xs text-muted-foreground">
+              {relevant.length} TOKENS
+            </span>
+          )}
         </div>
         <div className="relative">
           <IconSearch
@@ -289,11 +317,11 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
               )
         }
         onValueChange={setOpenGroups}
-        className="px-5"
+        className="px-4"
       >
         {shownGroups.map((group) => (
           <AccordionItem key={group.id} value={group.id}>
-            <AccordionTrigger className="text-sm">
+            <AccordionTrigger className="py-2 text-sm">
               <span className="inline-flex items-center gap-2">
                 {group.label}
                 <span className="font-mono text-xs text-muted-foreground">
@@ -302,9 +330,9 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              <p className="pb-2 text-xs leading-5 text-muted-foreground">
+              <div className="pb-1 text-xs leading-4 text-muted-foreground">
                 {group.description}
-              </p>
+              </div>
               {group.items.map((item) => (
                 <ParameterField key={item.id} definition={item} />
               ))}
@@ -313,13 +341,10 @@ export function ParameterPanel({ componentId }: { componentId: ComponentId }) {
         ))}
       </Accordion>
       {!shownGroups.length && (
-        <p role="status" className="p-6 text-sm text-muted-foreground">
+        <p role="status" className="p-4 text-sm text-muted-foreground">
           没有匹配的参数，试试「圆角」或「高度」。
         </p>
       )}
-      <p className="border-t px-5 py-4 text-xs leading-5 text-muted-foreground">
-        品牌配色、字体与字号统一在首页调整；组件颜色覆盖按方案保存，其他参数全局共用。
-      </p>
     </aside>
   )
 }

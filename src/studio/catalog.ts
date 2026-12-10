@@ -10,6 +10,7 @@ import {
   IconTable,
   IconLayoutNavbar,
   IconSparkles,
+  IconFiles,
 } from '@tabler/icons-react'
 import { definitions } from '@/design-system/foundations/config'
 
@@ -56,6 +57,12 @@ const menu = [
     label: '技能卡片',
     icon: IconSparkles,
     tokens: ['card-', 'button-'],
+  },
+  {
+    id: 'file-list',
+    label: '文件列表',
+    icon: IconFiles,
+    tokens: ['table-', 'button-', 'input-', 'drawer-', 'dialog-'],
   },
   {
     id: 'agent-input',

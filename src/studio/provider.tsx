@@ -52,7 +52,7 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(workbenchStorageKey, JSON.stringify(workbench))
       setSaved(JSON.stringify(workbench.schemes))
-      announce('各方案配色与全局共用参数已保存，刷新后恢复当前方案。')
+      announce('')
     } catch {
       announce('浏览器无法保存。修改仍保留在本次会话，请导出当前方案备份。')
     }

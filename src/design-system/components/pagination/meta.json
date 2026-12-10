@@ -1,0 +1,22 @@
+{
+  "id": "pagination",
+  "name": "分页",
+  "description": "shadcn Base Nova 分页，包含页码、前后翻页及省略号。",
+  "kind": "primitive",
+  "keywords": ["分页", "pagination"],
+  "entry": "pagination.tsx",
+  "exports": [
+    "Pagination",
+    "PaginationContent",
+    "PaginationEllipsis",
+    "PaginationItem",
+    "PaginationLink",
+    "PaginationNext",
+    "PaginationPrevious"
+  ],
+  "dependencies": ["button"],
+  "styles": [],
+  "tokens": null,
+  "docs": "README.md",
+  "examples": "examples.tsx"
+}
