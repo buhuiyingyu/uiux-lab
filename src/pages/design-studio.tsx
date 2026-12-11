@@ -32,6 +32,7 @@ import {
 } from '@/design-system/components/table/table'
 import { ComponentPreview } from '@/studio/preview/component-preview'
 import { ParameterPanel } from '@/studio/parameter-panel/parameter-panel'
+import { ComponentDownloads } from '@/studio/scheme-actions/component-downloads'
 import { useDesignSystem } from '@/studio/context'
 import { componentDefinitions, findComponent } from '@/studio/catalog'
 import { resolvedValue } from '@/design-system/foundations/config'
@@ -145,16 +146,19 @@ export default function DesignStudio() {
                 <TabsTrigger value="preview">实时预览</TabsTrigger>
                 <TabsTrigger value="tokens">参数映射</TabsTrigger>
               </TabsList>
-              <Tabs value={viewport} onValueChange={setViewport}>
-                <TabsList aria-label="预览画布宽度">
-                  <TabsTrigger value="fluid" aria-label="自适应画布">
-                    <IconDeviceDesktop className="size-4" />
-                  </TabsTrigger>
-                  <TabsTrigger value="mobile" aria-label="375px 画布">
-                    <IconDeviceMobile className="size-4" />
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
+              <div className="flex flex-wrap items-center gap-2">
+                <ComponentDownloads componentId={component.id} />
+                <Tabs value={viewport} onValueChange={setViewport}>
+                  <TabsList aria-label="预览画布宽度">
+                    <TabsTrigger value="fluid" aria-label="自适应画布">
+                      <IconDeviceDesktop className="size-4" />
+                    </TabsTrigger>
+                    <TabsTrigger value="mobile" aria-label="375px 画布">
+                      <IconDeviceMobile className="size-4" />
+                    </TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </div>
             </div>
             <TabsContent value="preview" className="m-0 min-h-0 min-w-0">
               <ComponentPreview

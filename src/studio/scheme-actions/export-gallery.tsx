@@ -1,9 +1,9 @@
-import { useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import {
   cssVariables,
   type DesignConfig,
 } from '@/design-system/foundations/config'
-import { ThemePortalContext } from '@/design-system/foundations/theme-context'
+import { ThemeScope } from '@/design-system/foundations/theme-scope'
 import { componentCatalog, type ComponentId } from '../catalog'
 import { PreviewContent } from '../preview/previews'
 
@@ -14,53 +14,57 @@ function ExportComponent({
   componentId: ComponentId
   config: DesignConfig
 }) {
-  const [portal, setPortal] = useState<HTMLDivElement | null>(null)
   return (
-    <ThemePortalContext value={portal}>
-      <div
-        className={`uiux-theme uiux-container ${componentId === 'sidebar' ? 'preview-sidebar-stage' : ''}`}
-        data-preview-stage=""
-        style={componentId === 'sidebar' ? { height: 720 } : undefined}
-      >
-        {portal && (
-          <PreviewContent
-            componentId={componentId}
-            config={config}
-            staticPreview
-          />
-        )}
-        <div ref={setPortal} />
-      </div>
-    </ThemePortalContext>
+    <ThemeScope
+      config={config}
+      className={componentId === 'sidebar' ? 'preview-sidebar-stage' : ''}
+      data-preview-stage=""
+      style={componentId === 'sidebar' ? { height: 720 } : undefined}
+    >
+      <PreviewContent componentId={componentId} config={config} />
+    </ThemeScope>
   )
 }
 
 export function ExportGallery({
   config,
   title,
+  componentId,
 }: {
   config: DesignConfig
   title: string
+  componentId?: ComponentId
 }) {
+  const components = componentId
+    ? componentCatalog.filter((item) => item.id === componentId)
+    : componentCatalog
   return (
     <main
       className="uiux-theme"
-      style={{ ...cssVariables(config), padding: 24 } as CSSProperties}
+      style={
+        {
+          ...cssVariables(config),
+          padding: 24,
+          maxWidth: 1200,
+          marginInline: 'auto',
+        } as CSSProperties
+      }
     >
       <header style={{ marginBottom: 32 }}>
         <h1 className="preview-heading">{title}</h1>
         <p className="preview-copy preview-muted" style={{ margin: '12px 0' }}>
-          当前视觉方案的全部组件静态预览，包含已调整参数。
+          当前视觉方案的{componentId ? '当前组件' : '全部组件'}
+          交互预览，包含已调整参数。
         </p>
         <nav aria-label="组件目录" className="flex flex-wrap gap-4">
-          {componentCatalog.map(({ id, label }) => (
+          {components.map(({ id, label }) => (
             <a key={id} href={`#component-${id}`}>
               {label}
             </a>
           ))}
         </nav>
       </header>
-      {componentCatalog.map(({ id, label }) => (
+      {components.map(({ id, label }) => (
         <section
           key={id}
           id={`component-${id}`}

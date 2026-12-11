@@ -87,8 +87,10 @@ function document(scheme) {
     section { padding-block:32px; border-bottom:1px solid var(--border); }
     .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
     .section-head p { font-size:13px; color:var(--muted-foreground); }
-    .brand-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    .brand-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
     .swatch-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .swatch-grid + .swatch-grid { margin-top:12px; }
+    .swatch-grid-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .swatch { min-width:0; overflow:hidden; border:1px solid var(--border); border-radius:var(--radius); }
     .swatch-color { height:52px; border-bottom:1px solid var(--border); }
     .brand-grid .swatch-color { height:76px; }
@@ -133,7 +135,7 @@ function document(scheme) {
     ${sharedStyles}
     @media(max-width:720px) {
       .shell { padding-inline:20px; }
-      .swatch-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .brand-grid,.swatch-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .type-grid,.demo-body { grid-template-columns:minmax(0,1fr); }
       .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
@@ -150,8 +152,10 @@ function document(scheme) {
   <main class="shell">
     <section id="palette" aria-labelledby="palette-title">
       <div class="section-head"><h2 id="palette-title">配色体系</h2><p>品牌色定义操作，语义色表达状态。</p></div>
-      <div class="brand-grid">${swatches(['brand-600', 'brand-700', 'brand-800'])}</div>
-      <div class="swatch-grid">${swatches(['background', 'card', 'foreground', 'muted-foreground', 'border', 'input', 'primary-foreground', 'active', 'success', 'warning', 'destructive'])}</div>
+      <div class="brand-grid">${swatches(['brand-600', 'brand-700', 'brand-800', 'active'])}</div>
+      <div class="swatch-grid">${swatches(['background', 'card', 'border', 'input'])}</div>
+      <div class="swatch-grid swatch-grid-three">${swatches(['foreground', 'muted-foreground', 'primary-foreground'])}</div>
+      <div class="swatch-grid swatch-grid-three">${swatches(['success', 'warning', 'destructive'])}</div>
     </section>
     <section id="typography" aria-labelledby="typography-title">
       <div class="section-head"><h2 id="typography-title">字体与排版</h2><p>三套方案共用字体与排版参数</p></div>

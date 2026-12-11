@@ -1,41 +1,29 @@
-import { createElement } from 'react'
-import { flushSync } from 'react-dom'
-import { createRoot } from 'react-dom/client'
 import type { DesignConfig } from '@/design-system/foundations/config'
-import { ExportGallery } from './export-gallery'
+import { findComponent, type ComponentId } from '../catalog'
 
-/** Render every catalog preview with the same configuration, independent of the active route. */
-export async function exportSchemeHtml(config: DesignConfig, label: string) {
-  const host = document.createElement('div')
-  host.style.cssText =
-    'position:fixed;left:-10000px;top:0;width:1200px;pointer-events:none;contain:layout style paint'
-  host.inert = true
-  host.setAttribute('aria-hidden', 'true')
-  document.body.append(host)
-  const root = createRoot(host)
-  const title = `全部组件 · ${label}`
-  try {
-    flushSync(() =>
-      root.render(createElement(ExportGallery, { config, title })),
-    )
-    // Allow portal targets and measured components (e.g. tab indicators) to commit.
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-    )
-    return exportPreviewHtml(host.firstElementChild as HTMLElement, title)
-  } finally {
-    root.unmount()
-    host.remove()
-  }
-}
+/** Package the original React previews, current parameters and CSS into one HTML. */
+export async function exportSchemeHtml(
+  config: DesignConfig,
+  label: string,
+  componentId?: ComponentId,
+) {
+  const title = `${componentId ? findComponent(componentId)!.label : '全部组件'} · ${label}`
+  // Snapshot before fetching so edits made during generation cannot change this export.
+  const data = JSON.stringify({ config, title, componentId }).replace(
+    /</g,
+    '\\u003c',
+  )
+  const response = await fetch(
+    `${import.meta.env.BASE_URL}interactive-export.js`,
+  )
+  if (!response.ok) throw new Error('无法加载组件交互代码，请稍后重试。')
+  const runtime = await response.text()
+  if (response.headers.get('content-type')?.includes('text/html'))
+    throw new Error('组件交互代码尚未生成，请重新构建应用。')
 
-/** Serialize a rendered preview with its styles as a standalone HTML document. */
-export function exportPreviewHtml(preview: HTMLElement, title: string) {
-  const source = preview.ownerDocument
-  const output = source.implementation.createHTMLDocument(title)
+  const output = document.implementation.createHTMLDocument(title)
   output.documentElement.lang = 'zh-CN'
-  output.documentElement.className = source.documentElement.className
-
+  output.documentElement.className = document.documentElement.className
   const charset = output.createElement('meta')
   charset.setAttribute('charset', 'utf-8')
   const viewport = output.createElement('meta')
@@ -43,9 +31,8 @@ export function exportPreviewHtml(preview: HTMLElement, title: string) {
   viewport.content = 'width=device-width, initial-scale=1'
   output.head.prepend(charset, viewport)
 
-  // Inline the compiled CSS so both Vite development and production exports work offline.
   const styles = output.createElement('style')
-  styles.textContent = Array.from(source.styleSheets)
+  styles.textContent = Array.from(document.styleSheets)
     .filter((sheet) => !sheet.disabled)
     .map((sheet) => {
       const css = Array.from(sheet.cssRules, (rule) => rule.cssText).join('\n')
@@ -57,42 +44,15 @@ export function exportPreviewHtml(preview: HTMLElement, title: string) {
     .replace(/<\/style/gi, '<\\/style')
   output.head.append(styles)
 
-  const clone = preview.cloneNode(true) as HTMLElement
-  // DOM properties (edited input values and selections) are not all serialized by cloneNode.
-  const fields = preview.querySelectorAll('input, textarea, option')
-  clone.querySelectorAll('input, textarea, option').forEach((field, index) => {
-    const original = fields[index]
-    if (
-      field instanceof HTMLInputElement &&
-      original instanceof HTMLInputElement
-    ) {
-      if (original.type !== 'file') field.setAttribute('value', original.value)
-      field.toggleAttribute('checked', original.checked)
-    } else if (
-      field instanceof HTMLTextAreaElement &&
-      original instanceof HTMLTextAreaElement
-    ) {
-      field.textContent = original.value
-    } else if (
-      field instanceof HTMLOptionElement &&
-      original instanceof HTMLOptionElement
-    ) {
-      field.toggleAttribute('selected', original.selected)
-    }
-  })
-
-  // The exported gallery displays overlay panels inline, without modal backdrops or focus traps.
-  clone
-    .querySelectorAll(
-      '[data-slot="dialog-overlay"], [data-slot="sheet-overlay"], [data-base-ui-focus-guard]',
-    )
-    .forEach((element) => element.remove())
-
-  clone.style.width = '100%'
-  clone.style.maxWidth = `${preview.getBoundingClientRect().width}px`
-  clone.style.marginInline = 'auto'
   output.body.className = 'uiux-theme'
-  output.body.setAttribute('style', preview.getAttribute('style') ?? '')
-  output.body.append(clone)
+  const root = output.createElement('div')
+  root.id = 'uiux-export-root'
+  const payload = output.createElement('script')
+  payload.id = 'uiux-export-data'
+  payload.type = 'application/json'
+  payload.textContent = data
+  const script = output.createElement('script')
+  script.textContent = runtime.replace(/<\/script/gi, '<\\/script')
+  output.body.append(root, payload, script)
   return `<!DOCTYPE html>\n${output.documentElement.outerHTML}`
 }

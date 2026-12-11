@@ -124,7 +124,7 @@ export function SchemeActions() {
                     'text/html;charset=utf-8',
                   )
                   announce(
-                    `已导出「${scheme.label}」的全部组件 HTML，可离线查看完整静态预览。`,
+                    `已导出「${scheme.label}」的全部组件 HTML，可离线体验组件交互。`,
                   )
                 } catch (error) {
                   announce(

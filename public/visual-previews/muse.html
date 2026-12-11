@@ -263,7 +263,7 @@
       }
       .brand-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
         margin-bottom: 12px;
       }
@@ -271,6 +271,12 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
+      }
+      .swatch-grid + .swatch-grid {
+        margin-top: 12px;
+      }
+      .swatch-grid-three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .swatch {
         min-width: 0;
@@ -788,6 +794,7 @@
         .shell {
           padding-inline: 20px;
         }
+        .brand-grid,
         .swatch-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -868,6 +875,18 @@
               ><small>--brand-800</small>
             </div>
           </div>
+          <div class="swatch" data-token="active">
+            <div
+              class="swatch-color"
+              style="background: var(--active)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>Active 选中背景</strong
+              ><code data-token-value="active">#F0F1FF</code
+              ><small>--active</small>
+            </div>
+          </div>
         </div>
         <div class="swatch-grid">
           <div class="swatch" data-token="background">
@@ -891,30 +910,6 @@
             <div class="swatch-copy">
               <strong>卡片背景</strong
               ><code data-token-value="card">#FFFFFF</code><small>--card</small>
-            </div>
-          </div>
-          <div class="swatch" data-token="foreground">
-            <div
-              class="swatch-color"
-              style="background: var(--foreground)"
-              aria-hidden="true"
-            ></div>
-            <div class="swatch-copy">
-              <strong>正文颜色</strong
-              ><code data-token-value="foreground">#18181B</code
-              ><small>--foreground</small>
-            </div>
-          </div>
-          <div class="swatch" data-token="muted-foreground">
-            <div
-              class="swatch-color"
-              style="background: var(--muted-foreground)"
-              aria-hidden="true"
-            ></div>
-            <div class="swatch-copy">
-              <strong>辅助文字</strong
-              ><code data-token-value="muted-foreground">#62626F</code
-              ><small>--muted-foreground</small>
             </div>
           </div>
           <div class="swatch" data-token="border">
@@ -941,6 +936,32 @@
               ><small>--input</small>
             </div>
           </div>
+        </div>
+        <div class="swatch-grid swatch-grid-three">
+          <div class="swatch" data-token="foreground">
+            <div
+              class="swatch-color"
+              style="background: var(--foreground)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>正文颜色</strong
+              ><code data-token-value="foreground">#18181B</code
+              ><small>--foreground</small>
+            </div>
+          </div>
+          <div class="swatch" data-token="muted-foreground">
+            <div
+              class="swatch-color"
+              style="background: var(--muted-foreground)"
+              aria-hidden="true"
+            ></div>
+            <div class="swatch-copy">
+              <strong>辅助文字</strong
+              ><code data-token-value="muted-foreground">#62626F</code
+              ><small>--muted-foreground</small>
+            </div>
+          </div>
           <div class="swatch" data-token="primary-foreground">
             <div
               class="swatch-color"
@@ -953,18 +974,8 @@
               ><small>--primary-foreground</small>
             </div>
           </div>
-          <div class="swatch" data-token="active">
-            <div
-              class="swatch-color"
-              style="background: var(--active)"
-              aria-hidden="true"
-            ></div>
-            <div class="swatch-copy">
-              <strong>Active 选中背景</strong
-              ><code data-token-value="active">#F0F1FF</code
-              ><small>--active</small>
-            </div>
-          </div>
+        </div>
+        <div class="swatch-grid swatch-grid-three">
           <div class="swatch" data-token="success">
             <div
               class="swatch-color"

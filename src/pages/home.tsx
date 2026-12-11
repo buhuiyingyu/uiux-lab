@@ -277,7 +277,7 @@ export default function Home() {
                 onClick={() => setEditing((value) => !value)}
               >
                 <IconPalette aria-hidden="true" />
-                {editing ? '收起编辑' : '修改颜色与字体'}
+                {editing ? '收起编辑' : '修改配置'}
               </Button>
               <Button
                 variant="outline"
@@ -445,7 +445,7 @@ export default function Home() {
               {[
                 [
                   '选择风格',
-                  '比较三套配色；点击修改颜色与字体，实时查看配色、排版和组件效果。',
+                  '比较三套配色；点击修改配置，实时查看配色、排版和组件效果。',
                 ],
                 [
                   '调整组件',
