@@ -244,6 +244,64 @@ test('tabs parameters migrate old schemes and preserve inheritance in CSS export
   assert.equal(css['--tabs-text-color'], undefined)
 })
 
+test('retired font selection uses system fonts and preserves other saved settings', () => {
+  const systemFont =
+    '"Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif'
+  assert.ok(!definitions.some((item) => item.id === 'font-sans'))
+  for (const font of ['system', 'geist', 'malicious']) {
+    const old = defaultWorkbench()
+    old.active = 'forest'
+    for (const config of Object.values(old.schemes))
+      config.values['font-sans'] = font
+    old.schemes.forest.values['brand-600'] = '#123456'
+    old.schemes.forest.values['text-body'] = 18
+    const restored = parseWorkbench(old)
+    assert.equal(restored.active, 'forest')
+    assert.equal(restored.schemes.forest.values['brand-600'], '#123456')
+    for (const config of Object.values(restored.schemes)) {
+      assert.equal(config.values['text-body'], 18)
+      assert.ok(!Object.hasOwn(config.values, 'font-sans'))
+      assert.equal(cssVariables(config)['--font-sans'], systemFont)
+      assert.ok(exportCss(config, '').includes(`--font-sans: ${systemFont};`))
+    }
+    assert.equal(cssVariables(old.schemes.forest)['--font-sans'], systemFont)
+  }
+})
+
+test('legacy action colors merge into editable brand colors without changing their appearance', () => {
+  const legacy = defaultWorkbench()
+  legacy.active = 'forest'
+  Object.assign(legacy.schemes.forest.values, {
+    primary: '#112233',
+    'primary-hover': '#223344',
+    'primary-active': '#334455',
+    ring: '#445566',
+    background: '#f0f0f0',
+  })
+  const restored = parseWorkbench(legacy)
+  const config = restored.schemes.forest
+  for (const [alias, brand] of [
+    ['primary', 'brand-600'],
+    ['primary-hover', 'brand-700'],
+    ['primary-active', 'brand-800'],
+  ]) {
+    assert.equal(config.values[brand], legacy.schemes.forest.values[alias])
+    assert.equal(config.values[alias], null)
+    assert.equal(
+      resolvedValue(config, alias),
+      resolvedValue(legacy.schemes.forest, alias),
+    )
+    config.values[brand] = '#abcdef'
+    assert.equal(resolvedValue(config, alias), '#abcdef')
+    assert.equal(cssVariables(config)[`--${alias}`], `var(--${brand})`)
+  }
+  assert.equal(config.values.ring, '#445566')
+  assert.equal(config.values.background, '#f0f0f0')
+  assert.deepEqual(restored.schemes.muse, legacy.schemes.muse)
+  assert.deepEqual(restored.schemes.mono, legacy.schemes.mono)
+  assert.deepEqual(parseWorkbench(restored), restored)
+})
+
 test('invalid imports are rejected without modifying defaults', () => {
   for (const input of [null, [], {}, { version: 2, values: {} }])
     assert.throws(() => parseConfig(input))
@@ -256,7 +314,6 @@ test('invalid imports are rejected without modifying defaults', () => {
     ['primary', 'red; } body { display:none'],
     ['card-shadow', 'url(https://example.com)'],
     ['unknown', 3],
-    ['font-sans', 'malicious'],
   ]) {
     const config = defaultConfig()
     config.values[key] = value
@@ -352,7 +409,6 @@ test('visual schemes share non-color parameters while preserving separate colors
     radius: 24,
     'space-6': 32,
     'control-default': 48,
-    'font-sans': 'geist',
     'card-shadow': 'none',
     'duration-base': 200,
     'button-radius': 20,
@@ -414,6 +470,7 @@ test('old saved schemes use the active scheme for shared values and retain all c
 
 test('existing 43-token exports gain defaults for new component parameters', () => {
   const original = defaultConfig()
+  original.values['font-sans'] = 'system'
   original.values.radius = 18
   original.values['button-height'] = null
   original.values['input-height'] = null
@@ -522,7 +579,7 @@ test('menu and page settings preserve inheritance, saved overrides and preset is
     resolvedValue(presetConfig('forest'), 'menu-active-background'),
     '#edf3f1',
   )
-  config.values.primary = '#000000'
+  config.values['brand-600'] = '#000000'
   assert.equal(resolvedValue(config, 'menu-active-background'), '#ebebeb')
   assert.equal(
     cssVariables(config)['--menu-active-background'],

@@ -13,8 +13,8 @@ export const DesignSystemContext = createContext<{
   setValue: (id: string, value: TokenValue) => void
   replaceConfig: (config: DesignConfig) => void
   reset: () => void
+  restoreDefaults: () => void
   save: () => void
-  message: string
   announce: (message: string) => void
   dirty: boolean
 } | null>(null)

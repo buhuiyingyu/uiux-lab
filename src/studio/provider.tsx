@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Toast } from '@base-ui/react/toast'
 import { DesignSystemContext } from './context'
 import {
   parseConfig,
@@ -42,7 +43,14 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(loadSaved)
   const [workbench, setWorkbench] = useState(initial.workbench)
   const [saved, setSaved] = useState(JSON.stringify(initial.workbench.schemes))
-  const [message, announce] = useState(initial.message)
+  const { add, close } = Toast.useToastManager()
+  useEffect(() => {
+    if (initial.message) add({ id: 'studio-notice', title: initial.message })
+  }, [add, initial.message])
+  function announce(message: string) {
+    if (message) add({ id: 'studio-notice', title: message })
+    else close('studio-notice')
+  }
   const preset = workbench.active
   const config = workbench.schemes[preset]
   function replaceConfig(next: DesignConfig) {
@@ -56,6 +64,19 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
     } catch {
       announce('浏览器无法保存。修改仍保留在本次会话，请导出当前方案备份。')
     }
+  }
+  function restoreDefaults() {
+    try {
+      localStorage.removeItem(storageKey)
+      localStorage.removeItem(workbenchStorageKey)
+    } catch {
+      announce('无法清除本地配置，当前方案未改变。请检查浏览器存储权限后重试。')
+      return
+    }
+    const defaults = defaultWorkbench()
+    setWorkbench(defaults)
+    setSaved(JSON.stringify(defaults.schemes))
+    announce('已清除本地配置，所有方案与共用参数已还原为默认数据。')
   }
   return (
     <DesignSystemContext
@@ -84,7 +105,7 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
           announce('当前方案配色与全局共用参数已恢复默认，其他方案配色保留。')
         },
         save,
-        message,
+        restoreDefaults,
         announce,
         dirty: JSON.stringify(workbench.schemes) !== saved,
       }}

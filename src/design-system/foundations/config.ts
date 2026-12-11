@@ -5,6 +5,7 @@ export type { DesignConfig, TokenDefinition, TokenValue } from './types'
 const original = reference.tokens as Record<string, string>
 // 已统一为公共样式的旧参数仅在读取旧方案时忽略，不再保存或导出。
 const retiredParameters = [
+  'font-sans',
   'button-height',
   'input-height',
   'tabs-text-color',
@@ -84,6 +85,17 @@ export function parseConfig(input: unknown): DesignConfig {
     if (!valid) throw new Error(`「${item.label}」的值无效，请检查类型或范围。`)
     clean.values[item.id] = value as TokenValue
   }
+  // 合并旧版操作色覆盖到品牌色，统一编辑入口并保留实际操作颜色。
+  for (const [alias, brand] of [
+    ['primary', 'brand-600'],
+    ['primary-hover', 'brand-700'],
+    ['primary-active', 'brand-800'],
+  ]) {
+    if (clean.values[alias] !== null) {
+      clean.values[brand] = clean.values[alias]
+      clean.values[alias] = null
+    }
+  }
   return clean
 }
 
@@ -127,17 +139,14 @@ export function cssVariables(config: DesignConfig): Record<string, string> {
       css = item.offset
         ? `calc(var(--${item.inherit}) + ${item.offset}px)`
         : `var(--${item.inherit})`
-    else if (item.id === 'font-sans')
-      css =
-        value === 'geist'
-          ? '"Geist Variable", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif'
-          : '"Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif'
     else if (item.id.endsWith('-shadow'))
       css = value === 'none' ? 'none' : `var(--shadow-${value})`
     else css = `${value}${item.unit ?? ''}`
     values[`--${item.id}`] = css
   }
   Object.assign(values, {
+    '--font-sans':
+      '"Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
     // Tailwind 文字工具类与组件 CSS 共用排版变量，保留原有默认行高比例。
     '--text-xs': 'var(--text-caption)',
     '--text-xs--line-height':

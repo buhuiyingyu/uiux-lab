@@ -41,7 +41,7 @@ import { cn } from '@/lib/utils'
 export default function DesignStudio() {
   const { componentId } = useParams()
   const component = findComponent(componentId)
-  const { config, message } = useDesignSystem()
+  const { config } = useDesignSystem()
   const [viewport, setViewport] = useState('fluid')
   const [panelCollapsed, setPanelCollapsed] = useState(false)
   const collapseButton = useRef<HTMLButtonElement>(null)
@@ -201,9 +201,6 @@ export default function DesignStudio() {
               </Table>
             </TabsContent>
           </Tabs>
-        </div>
-        <div role="status" aria-live="polite" className="sr-only">
-          {message}
         </div>
       </div>
       <div

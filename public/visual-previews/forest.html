@@ -199,7 +199,6 @@
       }
       html {
         color-scheme: light;
-        scroll-padding-top: 85px;
       }
       body {
         margin: 0;
@@ -207,16 +206,10 @@
         background: var(--background);
         font: var(--text-body)/1.7 var(--font-sans);
       }
-      h1,
       h2,
       h3,
       p {
         margin: 0;
-      }
-      h1 {
-        font-size: clamp(28px, 5vw, 42px);
-        line-height: 1.25;
-        letter-spacing: -0.04em;
       }
       h2 {
         font-size: var(--text-heading-2);
@@ -251,73 +244,6 @@
         width: min(1120px, 100%);
         margin: auto;
         padding-inline: 32px;
-      }
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        border-bottom: 1px solid var(--border);
-        background: var(--background);
-      }
-      .topbar-inner {
-        min-height: 64px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        padding-block: 12px;
-      }
-      .wordmark {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 600;
-      }
-      .mark {
-        width: 24px;
-        height: 24px;
-        border-radius: var(--radius);
-        background: var(--primary);
-      }
-      nav {
-        display: flex;
-        gap: 18px;
-        font-size: 14px;
-        color: var(--muted-foreground);
-      }
-      nav a {
-        padding-block: 8px;
-      }
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 28px;
-        align-items: center;
-        padding-block: 40px;
-        border-bottom: 1px solid var(--border);
-      }
-      .eyebrow {
-        color: var(--primary);
-        font-size: 12px;
-        letter-spacing: 0.12em;
-        margin-bottom: 12px;
-      }
-      .hero p {
-        max-width: 620px;
-        margin-top: 14px;
-        color: var(--muted-foreground);
-      }
-      .hero-color {
-        width: 140px;
-        height: 140px;
-        border-radius: var(--radius);
-        background: var(--primary);
-        color: var(--primary-foreground);
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
       }
       section {
         padding-block: 32px;
@@ -862,16 +788,6 @@
         .shell {
           padding-inline: 20px;
         }
-        .hero {
-          padding-block: 28px;
-          gap: 16px;
-        }
-        .hero-color {
-          width: 100px;
-          height: 110px;
-          padding: 12px;
-          font-size: 12px;
-        }
         .swatch-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -887,15 +803,6 @@
         .shell {
           padding-inline: 16px;
         }
-        .hero {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .hero-color {
-          width: 100%;
-          height: 64px;
-          flex-direction: row;
-          align-items: center;
-        }
         .brand-grid {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -906,12 +813,6 @@
         .brand-grid .swatch-color {
           height: 100%;
           border-bottom: 0;
-        }
-        .topbar-inner {
-          gap: 4px;
-        }
-        nav {
-          gap: 16px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -924,31 +825,7 @@
     </style>
   </head>
   <body class="uiux-theme" data-preset="forest">
-    <header class="topbar">
-      <div class="shell topbar-inner">
-        <div class="wordmark">
-          <span class="mark" aria-hidden="true"></span>UIUX
-          <span class="muted">/ 自然青绿</span>
-        </div>
-        <nav aria-label="视觉规范目录">
-          <a href="#palette">配色</a><a href="#typography">字体</a
-          ><a href="#dimensions">尺寸</a><a href="#components">组件</a>
-        </nav>
-      </div>
-    </header>
     <main class="shell">
-      <div class="hero">
-        <div>
-          <div class="eyebrow">自然 · 柔和 · 有序</div>
-          <h1>自然青绿</h1>
-          <p>
-            以深青绿搭配带有自然色调的文字与边界，让信息密集的界面保持安静、清晰。
-          </p>
-        </div>
-        <div class="hero-color">
-          <span>品牌主色</span><code data-token-value="primary">#216B50</code>
-        </div>
-      </div>
       <section id="palette" aria-labelledby="palette-title">
         <div class="section-head">
           <h2 id="palette-title">配色体系</h2>
@@ -1133,7 +1010,7 @@
         </div>
         <div class="type-grid">
           <div class="specimen">
-            <span class="muted" data-token-value="font-sans">系统无衬线</span>
+            <span class="muted">系统无衬线</span>
             <p class="specimen-title">让信息清晰，让界面有序。</p>
             <p class="specimen-body">
               好的设计，始于一致的细节。<br />Design with clarity. Build with
